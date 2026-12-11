@@ -2,7 +2,7 @@
 
 Matthijs's design system, published at https://fabric.technischepartij.nl/.
 
-It holds the design tokens, the UI rules, one page per component with a live sample, the preferred stack, how we test, and a starter kit for new projects. People browse it, and agents read it. Every page is also raw markdown: add `.md` to its path. https://fabric.technischepartij.nl/llms.txt lists every page, with one line on what it holds.
+It holds the design tokens, the UI rules, a page per component with a live sample, the preferred stack, how we test, and a starter kit for new projects. People browse it, and agents read it. Every page is also raw markdown: add `.md` to its path. https://fabric.technischepartij.nl/llms.txt lists every page with one line on what it holds.
 
 ## Layout
 
@@ -23,4 +23,4 @@ npm run build   # into dist/
 
 ## Why the site uses Starlight
 
-Starlight builds a docs site from markdown, with search, navigation, and light and dark themes. Its React integration runs the live samples on the same pages. Astro endpoints add the raw `.md` pages and `llms.txt` in a few lines each.
+Starlight builds a docs site from markdown, with search, navigation, and light and dark themes. Its React integration runs the live samples on the same pages. A few lines of Astro endpoint each add the raw `.md` pages and `llms.txt`.
