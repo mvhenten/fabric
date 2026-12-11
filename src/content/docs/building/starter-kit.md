@@ -10,7 +10,7 @@ The starter kit is the [`starter-kit/`](https://github.com/mvhenten/fabric/tree/
 It holds:
 
 - Vite, React and TypeScript.
-- TanStack Router, with the search kept in the URL so a link opens what the user sees (rule 8).
+- TanStack Router, with the search kept in the URL.
 - TanStack Query, with the app-wide defaults: no refetch on focus or reconnect, no automatic retry.
 - shadcn/ui in the `base-nova` style, on Base UI, so ReUI's components fit in.
 - Tailwind with the [design tokens](/foundations/tokens/) in `src/styles/tokens.css`, and the light, dark and system themes.

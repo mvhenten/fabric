@@ -19,7 +19,7 @@ const STEPS = [
 const errorsOf = (draft: Draft): Partial<Record<keyof Draft, string>> => ({
   ...(draft.name.trim() === "" && { name: "Enter a name, for example Website relaunch." }),
   ...(!/^[\w.-]+\/[\w.-]+$/.test(draft.repository) && {
-    repository: "Enter an owner and a name, for example mvhenten/fabric.",
+    repository: "Enter an owner and a name, for example acme/website.",
   }),
 })
 
@@ -42,9 +42,9 @@ export default function WizardSample() {
   if (created)
     return (
       <div className="grid min-h-[480px] place-content-center gap-3 p-6 text-center">
-        <p>The wizard closed. The new project now shows in the project list.</p>
+        <p>Project created. It now shows in your project list.</p>
         <Button variant="secondary" onClick={() => setCreated(false)}>
-          Open the wizard again
+          Create another project
         </Button>
       </div>
     )

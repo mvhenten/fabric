@@ -11,7 +11,7 @@ Every new web app starts from this stack. The [starter kit](/building/starter-ki
 | --- | --- |
 | [React](https://react.dev) | The UI library. |
 | [Vite](https://vite.dev) | Dev server and build. |
-| [TanStack Router](https://tanstack.com/router) | Type-safe routing, with search params as typed state, so every page can be shared as a link (rule 8). |
+| [TanStack Router](https://tanstack.com/router) | Type-safe routing, with search params as typed state. |
 | [TanStack Query](https://tanstack.com/query) | All data loading, used the plain way (see the [frontend and UX rules](/rules/frontend-ux-rules/)). |
 | [TanStack Table](https://tanstack.com/table) | The [table view](/components/table-view/), with sorting, paging and filters run on the server. |
 | [shadcn/ui](https://ui.shadcn.com) | The components, copied into the app and themed by the tokens. Includes the AI Elements for chat. |

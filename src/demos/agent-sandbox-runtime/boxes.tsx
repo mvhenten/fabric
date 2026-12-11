@@ -59,7 +59,7 @@ const FACETS: Array<{ key: BoxFacet; param: string; label: string }> = [
 const PAGE_SIZE = 15
 
 // The Table layout: a collapsible filter panel on the left, a large table on the right.
-// The pretend server searches, filters, sorts and pages; the link holds all of it (rule 8).
+// The pretend server searches, filters, sorts and pages; the link holds all of it.
 export function Boxes({ params }: { params: URLSearchParams }) {
   // Filters start open on laptops and up, and closed on phones, where they would push the table down.
   const [filtersOpen, setFiltersOpen] = useState(() => window.matchMedia("(min-width: 64rem)").matches)

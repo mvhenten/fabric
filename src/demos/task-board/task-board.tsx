@@ -75,8 +75,8 @@ const SECTIONS = [
 
 const NO_FILTERS: Record<Facet, string[]> = { stage: [], priority: [], assignee: [] }
 
-// The link holds the view, the search, filters, sort, page and the selected task
-// (rule 8); never an open edit.
+// The link holds the view, the search, filters, sort, page and the selected task;
+// never an open edit.
 function readUrl() {
   const params = new URLSearchParams(window.location.search)
   const list = (key: string) => params.get(key)?.split(",").filter(Boolean) ?? []
@@ -209,7 +209,7 @@ export default function TaskBoardApp() {
                     {collapsed ? <span className="sr-only">{item.label}</span> : item.label}
                   </TooltipTrigger>
                   <TooltipContent side="right">
-                    {current ? item.label : `${item.label} is not part of this demo`}
+                    {current ? item.label : `${item.label} isn't available yet`}
                   </TooltipContent>
                 </Tooltip>
               )

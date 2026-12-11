@@ -59,7 +59,6 @@ Spacing uses Tailwind's 4px scale. The shell follows recall's rhythm:
 - Navigation items are 40px tall pills.
 - The top bar is 56px tall.
 - Page content is padded 16px on phones and 40px from the md breakpoint, with 20px and 36px above it.
-- Pages fill from the left and are never centred.
 
 ## Radius
 
@@ -79,7 +78,7 @@ Corners are set by size on a 5/7/11/15 scale, and nothing is rounder than 15px.
 
 ## Themes
 
-Light and dark are both required (rule 10). Dark mode turns on with a `dark` class or a `data-theme="dark"` attribute on `<html>`. The starter kit keeps the reader's choice of System, Light or Dark in the browser, the way recall does. Motion respects the system's reduced-motion setting (rule 17): the tokens file cuts animations and transitions to nothing when it is on.
+Dark mode turns on with a `dark` class or a `data-theme="dark"` attribute on `<html>`. The starter kit keeps the reader's choice of System, Light or Dark in the browser, the way recall does. When the system asks for reduced motion, the tokens file cuts animations and transitions to nothing.
 
 ## What recall has that Fabric leaves out
 

@@ -31,7 +31,7 @@ const saveCell = async (change: Failed) => {
 }
 
 // A spreadsheet-style grid on ReUI's Data Grid. Each cell edit saves at once, as one
-// atomic change (rule 4). A failed save shows on the cell, with a retry.
+// atomic change. A failed save shows on the cell, with a retry.
 export default function TableEditorSample() {
   const [lines, setLines] = useState(LINES)
   const [failed, setFailed] = useState<Failed[]>([])
@@ -85,7 +85,7 @@ export default function TableEditorSample() {
   return (
     <div className="grid gap-3 p-6">
       <p className="text-sm text-muted-foreground">
-        Double-click a cell, or select it and start typing. Try a quantity over 99 to see a failed save.
+        Double-click a cell, or select it and start typing.
       </p>
       <DataGrid
         table={table}

@@ -61,7 +61,7 @@ export default function ErrorsAndSavingSample() {
         )}
       </Field>
       <p className="text-sm text-muted-foreground">
-        Change the name and leave the field. Put "fail" in the name to see a failed save.
+        Changes save when you leave the field.
       </p>
     </div>
   )

@@ -1,5 +1,5 @@
 // Made-up mail and calendar data, and a pretend server that searches, filters, sorts
-// and pages it the way a real API does (rule 2). Everything is relative to today, so
+// and pages it the way a real API does. Everything is relative to today, so
 // the demo always looks current.
 import { addDays, setHours, setMinutes, startOfDay, startOfWeek, subDays, subHours, subMinutes } from "date-fns"
 

@@ -27,7 +27,7 @@ const FILTERS: Array<SessionState | "All"> = ["All", "Running", "Needs you", "Fa
 const SPEAKER = { you: "You", agent: "Agent", tool: "Tool", foreman: "Foreman" }
 
 // Sessions: the list beside the selected session's live transcript (Three-column).
-// Details and actions open in the right-hand panel (rule 21).
+// Details and actions open in the right-hand panel.
 export function SessionsSection() {
   const { sessions, link, setLink } = useHarness()
   const search = link.get("q") ?? ""
@@ -220,7 +220,7 @@ function Transcript({ session }: { session: Session }) {
 }
 
 // Sends the next prompt, or steers the turn that runs now. A stopped session shows
-// the box disabled, with the reason (rule 15).
+// the box disabled, with the reason.
 function Composer({ session }: { session: Session }) {
   const { setCrews } = useHarness()
   const update = useUpdate(session.id)

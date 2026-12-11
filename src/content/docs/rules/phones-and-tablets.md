@@ -1,11 +1,11 @@
 ---
 title: "Phones and tablets"
-description: "How phones and tablets get their own native layouts instead of a shrunk desktop design (rule 7)."
+description: "How phones and tablets get their own native layouts instead of a shrunk desktop design."
 sidebar:
   order: 2
 ---
 
-From ui-tenets, version 5. See rule 7 on the [UI tenets](/rules/ui-tenets/) page.
+From ui-tenets, version 5: the details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 
 ## Phones
 
@@ -23,6 +23,6 @@ Phones follow Apple's Human Interface Guidelines on iOS and Material Design on A
 
 A tablet is never a big phone.
 
-- **Portrait:** the floating tab bar replaces the sidebar, and the content uses the full width. Items and edits still open in the right-hand panel.
+- **Portrait:** the floating tab bar replaces the sidebar, and the content uses the full width.
 - **Landscape:** the tablet works like a laptop, with the sidebar collapsed to its icon strip and the right-hand panels.
 - Navigation never needs repeated taps.
