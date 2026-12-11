@@ -4,7 +4,7 @@ import {
   FlexRender,
   type PaginationState,
   type SortingState,
-  type VisibilityState,
+  type ColumnVisibilityState,
   columnVisibilityFeature,
   rowPaginationFeature,
   rowSortingFeature,
@@ -49,7 +49,7 @@ function ProjectTable() {
   const [search, setSearch] = useState("")
   const [sorting, setSorting] = useState<SortingState>([{ id: "name", desc: false }])
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 })
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
+  const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({})
   const [selected, setSelected] = useState<Project | null>(null)
   const query = {
     search,

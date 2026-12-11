@@ -35,6 +35,15 @@
   button {
     cursor: pointer;
   }
+  .not-content :is(ul, ol) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .not-content a {
+    color: inherit;
+    text-decoration: inherit;
+  }
 }
 
 /* Starlight, coloured with the tokens. The palette switches with data-theme. */
