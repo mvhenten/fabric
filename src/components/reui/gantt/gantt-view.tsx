@@ -2431,7 +2431,7 @@ function GanttView({
               >
                 {/* today reads as a soft pill, not just tinted text */}
                 {unit.isToday ? (
-                  <span className="bg-primary/10 truncate rounded-full px-1.5 py-px">
+                  <span className="bg-primary/10 truncate rounded-md px-1.5 py-px">
                     {unit.label}
                   </span>
                 ) : (

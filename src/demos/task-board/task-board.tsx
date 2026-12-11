@@ -199,7 +199,7 @@ export default function TaskBoardApp() {
                         aria-current={current ? "page" : undefined}
                         aria-disabled={!current || undefined}
                         className={cn(
-                          "flex h-10 items-center gap-3 rounded-full px-3 text-sm text-muted-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs aria-disabled:cursor-not-allowed aria-disabled:opacity-60",
+                          "flex h-10 items-center gap-3 rounded-md px-3 text-sm text-muted-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs aria-disabled:cursor-not-allowed aria-disabled:opacity-60",
                           collapsed && "justify-center px-0"
                         )}
                       />
@@ -323,7 +323,7 @@ export default function TaskBoardApp() {
                 className={cn("flex min-h-0 min-w-0 flex-1 flex-col", filtersOpen && "hidden @5xl:flex")}
               >
                 {result.total === 0 ? (
-                  <Empty className="rounded-xl border border-dashed">
+                  <Empty className="rounded-lg border border-dashed">
                     <EmptyHeader>
                       <EmptyTitle>No tasks match</EmptyTitle>
                       <EmptyDescription>Nothing in this project fits the search and filters you picked.</EmptyDescription>
@@ -358,7 +358,7 @@ export default function TaskBoardApp() {
         {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
         <nav
           aria-label="Sections"
-          className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-full bg-card p-1 shadow-float @3xl:hidden"
+          className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-lg bg-card p-1 shadow-float @3xl:hidden"
         >
           {[...SECTIONS.slice(0, 4), { label: "More", icon: MoreHorizontalIcon }].map((item) => (
             <button
@@ -366,7 +366,7 @@ export default function TaskBoardApp() {
               type="button"
               aria-current={item.label === "Projects" ? "page" : undefined}
               aria-disabled={item.label !== "Projects" || undefined}
-              className="flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground aria-disabled:opacity-60"
+              className="flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground aria-disabled:opacity-60"
             >
               <item.icon className="size-5" aria-hidden="true" />
               {item.label}

@@ -64,7 +64,7 @@ export function StateLabel({ state, className }: { state: string; className?: st
   const { color, icon: Icon } = STATES[state]
   return (
     <span
-      className={cn("tint inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs", className)}
+      className={cn("tint inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-xs", className)}
       style={{ "--c": color } as React.CSSProperties}
     >
       <Icon className={cn("size-3.5", state === "Running" && "motion-safe:animate-pulse")} aria-hidden="true" />
@@ -148,7 +148,7 @@ export function ListRow({ selected, onClick, children }: { selected: boolean; on
         type="button"
         aria-current={selected ? "true" : undefined}
         onClick={onClick}
-        className="grid w-full grid-cols-[minmax(0,1fr)] gap-1 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
+        className="grid w-full grid-cols-[minmax(0,1fr)] gap-1 rounded-md px-3 py-2.5 text-left text-sm hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
       >
         {children}
       </button>
