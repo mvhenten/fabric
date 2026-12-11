@@ -111,7 +111,7 @@ export function Section({
   children: React.ReactNode
 }) {
   return (
-    <section className="grid gap-3 border-t pt-4">
+    <section className="grid gap-3 pt-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="font-label">{title}</h3>

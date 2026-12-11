@@ -51,7 +51,7 @@ export default function WizardSample() {
 
   return (
     <div className="@container flex min-h-[480px] flex-col bg-background">
-      <header className="flex items-center gap-3 border-b px-6 py-3">
+      <header className="flex items-center gap-3 px-6 py-3">
         <span className="text-sm text-muted-foreground">New project</span>
         <Button
           variant="ghost"
@@ -67,7 +67,7 @@ export default function WizardSample() {
         </Button>
       </header>
       <div className="flex flex-1 flex-col @lg:flex-row">
-        <ol className="flex gap-1 border-b p-4 @lg:w-72 @lg:flex-col @lg:border-r @lg:border-b-0">
+        <ol className="flex gap-1 p-4 @lg:w-72 @lg:flex-col">
           {STEPS.map((s, index) => (
             <li key={s.title} className="flex-1 @lg:flex-none">
               <button

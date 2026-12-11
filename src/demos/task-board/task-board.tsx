@@ -37,7 +37,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
@@ -481,7 +480,6 @@ function TopBar({
               <DropdownMenuRadioItem value="auto">Match the system</DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </DropdownMenuGroup>
-          <DropdownMenuSeparator />
           <DropdownMenuItem render={<a href="/settings/" />}>Preferences</DropdownMenuItem>
           <DropdownMenuItem render={<a href="/" />}>Back to Fabric</DropdownMenuItem>
         </DropdownMenuContent>

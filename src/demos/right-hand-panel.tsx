@@ -5,7 +5,6 @@ import { RightPanel } from "@/components/shell/RightPanel"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
 import { cn } from "cn"
 
 // The right-hand panel itself lives in the shared app shell.
@@ -26,8 +25,7 @@ export function PanelSection({
 }) {
   const [editing, setEditing] = useState(false)
   return (
-    <section className="grid gap-3">
-      <Separator />
+    <section className="grid gap-3 pt-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="font-label">{title}</h3>

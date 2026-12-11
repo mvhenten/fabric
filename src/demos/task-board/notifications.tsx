@@ -1,7 +1,6 @@
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { cn } from "cn"
 
 import { RightPanel } from "../right-hand-panel"
@@ -35,8 +34,7 @@ export function NotificationsPanel({
       {days.map((day) => {
         const notes = NOTES.filter((note) => note.day === day)
         return (
-          <section key={day} className="grid gap-3">
-            <Separator />
+          <section key={day} className="grid gap-3 pt-4">
             <div className="flex items-center">
               <h3 className="font-label">{day}</h3>
               <Button variant="ghost" size="sm" className="ml-auto" onClick={() => markRead(notes.map((note) => note.id))}>
