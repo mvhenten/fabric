@@ -1,0 +1,19 @@
+---
+title: "Chat"
+description: "Every chat or agent interface uses the AI Elements inside shadcn/ui: Message, Bubble and Message Scroller."
+sidebar:
+  order: 10
+---
+import Sample from "../../../components/Sample.astro";
+import Chat from "../../../demos/chat";
+
+We use AI Elements from shadcn/ui for every chat interface. We use the copy inside shadcn/ui, not the old standalone AI Elements project.
+
+**Use it** for any chat or agent interface.
+**Don't use it** for comments or notifications.
+
+The shadcn/ui registry ships these as `message`, `bubble` and `message-scroller`, added with `npx shadcn@latest add message bubble message-scroller`.
+
+## Sample
+
+<Sample file="chat"><Chat client:only="react" /></Sample>

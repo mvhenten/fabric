@@ -1,0 +1,25 @@
+---
+title: "Filter panel and facets"
+description: "The collapsible left panel of the Table layout: facets with counts, active filters on top with a way to clear them."
+sidebar:
+  order: 6
+---
+import Sample from "../../../components/Sample.astro";
+import FilterPanel from "../../../demos/filter-panel";
+
+The left panel of the Table layout.
+
+**Use it** on tables with 10 items or more.
+**Don't use it** on short lists.
+
+## How it works
+
+- The panel collapses.
+- Each facet shows a count beside it, such as "Open (12)".
+- Active filters show at the top, with a way to clear them.
+
+## Sample
+
+The counts come from the server, with the results.
+
+<Sample file="filter-panel"><FilterPanel client:only="react" /></Sample>
