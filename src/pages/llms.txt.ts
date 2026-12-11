@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { DEMO_APPS } from "../lib/demo-apps.mjs";
 import { pageUrl } from "../lib/markdown";
 
 // The index an agent reads first: every page as raw markdown, with one line on what it holds.
@@ -32,5 +33,8 @@ export const GET: APIRoute = async ({ site }) => {
     for (const page of pages) lines.push(`- [${page.data.title}](${pageUrl(page.id, site, true)}): ${page.data.description}`);
     lines.push("");
   }
+  lines.push("## Demos", "", "Whole apps built from these parts. Each is an HTML page.", "");
+  for (const demo of DEMO_APPS) lines.push(`- [${demo.label}](${new URL(demo.link, site).href})`);
+  lines.push("");
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

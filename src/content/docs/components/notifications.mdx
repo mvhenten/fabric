@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import Notifications from "../../../demos/notifications";
 
+<Sample file="notifications"><Notifications client:only="react" /></Sample>
+
+The sample shows the panel's content on its own. In an app it sits in the right-hand panel; see [App shell](/components/app-shell/).
+
 The right-hand panel that opens from the bell in the top bar.
 
 ## How it works
@@ -24,9 +28,3 @@ The right-hand panel that opens from the bell in the top bar.
 ## Don't
 
 - List every event as its own card.
-
-## Sample
-
-The sample shows the panel's content on its own. In an app it sits in the right-hand panel; see [App shell](/components/app-shell/).
-
-<Sample file="notifications"><Notifications client:only="react" /></Sample>

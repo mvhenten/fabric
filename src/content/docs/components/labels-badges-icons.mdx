@@ -7,11 +7,9 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import LabelsBadgesIcons from "../../../demos/labels-badges-icons";
 
+<Sample file="labels-badges-icons"><LabelsBadgesIcons client:only="react" /></Sample>
+
 - Labels and badges use shadcn's components as they come.
 - Icons use Lucide, shadcn's default: simple, single-colour line icons.
 
 The status chips beside the badges use the tokens' `tint` utility, with an icon and a word, so colour never carries the meaning alone.
-
-## Sample
-
-<Sample file="labels-badges-icons"><LabelsBadgesIcons client:only="react" /></Sample>
