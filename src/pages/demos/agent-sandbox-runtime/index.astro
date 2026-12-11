@@ -1,0 +1,51 @@
+---
+// The agent sandbox runtime demo: a whole app built only from Fabric's parts. It runs
+// full page, in its own app shell, outside the documentation layout.
+import "../../../styles/global.css";
+import AgentSandboxRuntime from "../../../demos/agent-sandbox-runtime/app";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent sandbox runtime · Fabric demo</title>
+    <meta name="description" content="A sample app for the hosts and boxes that run agent sessions, built from Fabric's components." />
+    <!-- Apply the theme the site stored, or the system's, before the first paint. -->
+    <script is:inline>
+      const stored = localStorage.getItem("starlight-theme");
+      const dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    </script>
+  </head>
+  <body>
+    <AgentSandboxRuntime client:only="react" />
+  </body>
+</html>
+
+<style is:global>
+  /* Starlight's reset isn't loaded on this page, so set what it would have, in the base
+     layer, so Tailwind's utilities still win. */
+  @layer base {
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+    }
+    h1, h2, h3, h4, p, dl, dd, ol, ul, figure, fieldset, button {
+      margin: 0;
+      padding: 0;
+    }
+    h1, h2, h3, h4 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--fabric-ink);
+    }
+  }
+</style>
