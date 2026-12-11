@@ -98,7 +98,7 @@ export function Facts({ items }: { items: Array<[string, React.ReactNode]> }) {
   )
 }
 
-// A titled group of data with a one-line description, divided by a thin separator.
+// A titled group of data with a one-line description.
 export function Section({
   title,
   description,

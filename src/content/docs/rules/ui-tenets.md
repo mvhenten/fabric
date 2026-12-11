@@ -7,7 +7,7 @@ sidebar:
 
 These tenets, rules, layouts and components apply to every UI we build on shadcn/ui and Tailwind.
 
-This page carries over the Recall artifact "ui-tenets", version 5, word for word. The rest of that artifact lives on [App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages. [Inline documentation](/rules/inline-documentation/) adds a rule that came after version 5: help text sits behind an (i) button and opens in the right-hand panel. [Collapsible, resizable panes](/rules/resizable-panes/) adds another: every sidebar and panel collapses and resizes, and remembers both per viewer. The [App shell](/components/app-shell/) adds that the sidebar owns the left edge: it runs the full height of the window, holds the logo, name and collapse button at its top, and the top bar sits to its right. [No decorative separators](/rules/no-decorative-separators/) adds the last: no lines between regions or sections, only where a line does a job, such as a resize handle.
+This page carries over the Recall artifact "ui-tenets", version 5, word for word. The rest of that artifact lives on [App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages. The rules that came after version 5 each have their own page: [Inline documentation](/rules/inline-documentation/), [Collapsible, resizable panes](/rules/resizable-panes/), [No decorative separators](/rules/no-decorative-separators/) and [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/).
 
 ## Foundational tenets
 
