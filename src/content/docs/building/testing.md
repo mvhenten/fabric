@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Matthijs prefers Node.js's built-in test runner, so we don't use Vitest. We use two tools:
+We use Node.js's built-in test runner, not Vitest. We use two tools:
 
 - **`node:test`** for logic: formatting, parsing, selection rules, query keys, anything in a plain `.ts` file.
 - **Playwright** for browser behaviour: the shell, panels, forms, drag and drop, themes, phone layouts.

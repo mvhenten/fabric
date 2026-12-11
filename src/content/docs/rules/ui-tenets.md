@@ -1,13 +1,13 @@
 ---
 title: "UI tenets and rules"
-description: "The five foundational tenets and the 22 UI rules every interface follows (ui-tenets, version 5)."
+description: "The five foundational tenets and the 22 UI rules every interface follows."
 sidebar:
   order: 1
 ---
 
 These tenets, rules, layouts and components apply to every UI we build on shadcn/ui and Tailwind.
 
-This page comes from the Recall artifact "ui-tenets", version 5. The rest of that artifact lives on [App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages. Each later rule has its own page: [Inline documentation](/rules/inline-documentation/), [Collapsible, resizable panes](/rules/resizable-panes/), [No decorative separators](/rules/no-decorative-separators/) and [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/).
+[App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages hold the details. Each later rule has its own page: [Inline documentation](/rules/inline-documentation/), [Collapsible, resizable panes](/rules/resizable-panes/), [No decorative separators](/rules/no-decorative-separators/) and [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/).
 
 ## Foundational tenets
 
@@ -79,7 +79,7 @@ A link never holds an open panel, such as the edit overlay or notifications, and
 
 ### 9. Everything is accessible
 
-All buttons and links meet accessibility standards.
+Every button and link works with a keyboard and a screen reader.
 
 ### 10. Every UI supports themes
 
@@ -94,7 +94,7 @@ Every UI has a light mode and a dark mode at least.
 - Submit validates on the client first for fast feedback, then on the server.
 - A field error is one sentence, with an example of valid input.
 
-### 12. Waiting follows Nielsen's limits
+### 12. Waiting has four limits
 
 - Under 0.1 seconds: no indicator. The result appears.
 - Up to 1 second: the form shows progress and locks.
@@ -125,9 +125,9 @@ Motion only shows a change, such as a panel opening. It always respects the syst
 
 The UI is ready for other languages and regions: no hard-coded strings, and dates and numbers formatted by locale. We add translations when we need them.
 
-### 19. UI text follows Apple's writing guidance
+### 19. UI text is short and plain
 
-UI text follows Apple's Human Interface Guidelines on writing: short, plain and friendly words, no jargon, and one name for a thing everywhere.
+UI text uses short, plain and friendly words, no jargon, and one name for a thing everywhere.
 
 ### 20. The data picks the layout
 
@@ -145,9 +145,9 @@ We never build our own calendar, Gantt chart, board, data grid or chat UI. We ad
 
 - Design tokens: the spacing scale, type sizes and colours behind the white-space rhythm. Not yet defined.
 
-Fabric's [Design tokens](/foundations/tokens/) page is the first answer, taken from the recall dashboard.
+Fabric's [Design tokens](/foundations/tokens/) page is the first answer.
 
-## Sources
+## Libraries
 
-- [ReUI on GitHub](https://github.com/keenthemes/reui): Event Calendar, Gantt, Kanban and Data Grid. MIT licence, about 4.4k stars, active as of 2026-12-07.
+- [ReUI](https://github.com/keenthemes/reui): Event Calendar, Gantt, Kanban and Data Grid.
 - [AI Elements in shadcn/ui](https://ui.shadcn.com/docs/components)

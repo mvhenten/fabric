@@ -5,11 +5,11 @@ sidebar:
   order: 2
 ---
 
-From ui-tenets, version 5: the details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
+The details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 
 ## Phones
 
-Phones follow Apple's Human Interface Guidelines on iOS and Material Design on Android.
+Phones use the native patterns of iOS and Android.
 
 - Every view is a full-screen page. Sheets are the only pop-ups or overlays.
 - A floating tab bar sits just above the bottom edge and holds the top-level sections, with a "More" tab for the rest.

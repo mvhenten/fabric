@@ -1,6 +1,6 @@
 ---
 title: Design tokens
-description: "Colour, type, spacing, radius, shadows, and the light and dark themes, taken from the recall dashboard; one CSS file."
+description: "Colour, type, spacing, radius, shadows, and the light and dark themes, in one CSS file."
 sidebar:
   order: 1
 ---
@@ -11,9 +11,9 @@ import Tokens from "../../../demos/tokens";
 
 Switch the site's theme in the header to see both palettes.
 
-The tokens come from the recall dashboard (`dashboard/src/styles.css` in [mvhenten/recall](https://github.com/mvhenten/recall)). They live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css), which this site and every new project import. The file holds the values. This page explains them.
+The tokens live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css), which this site and every new project import. The file holds the values. This page explains them.
 
-The file has three parts. The palette holds recall's colours, prefixed `--fabric-` to keep them apart from shadcn/ui's names. shadcn/ui's semantic variables (`--background`, `--primary`, `--border` and the rest) point at the palette, so every shadcn/ui component takes on the look as it comes. A Tailwind `@theme` turns both into utilities such as `bg-card`, `text-faint` and `shadow-soft`.
+The file has three parts. The palette holds Fabric's colours, prefixed `--fabric-` to keep them apart from shadcn/ui's names. shadcn/ui's semantic variables (`--background`, `--primary`, `--border` and the rest) point at the palette, so every shadcn/ui component takes on the look as it comes. A Tailwind `@theme` turns both into utilities such as `bg-card`, `text-faint` and `shadow-soft`.
 
 ## Colour
 
@@ -37,7 +37,7 @@ The file has three parts. The palette holds recall's colours, prefixed `--fabric
 
 The `wash` utility paints the page background: three wide radial gradients of chart colours 1, 7 and 3 over `--fabric-bg`, fixed to the window. The `tint` utility gives a status chip a pastel fill and deep text from the colour in `--c`: `class="tint [--c:var(--fabric-good)]"`.
 
-A status colour always comes with an icon and a word. The dark chart colours are recall's light pastels, so a chart in dark mode keeps its labels and legend readable.
+A status colour always comes with an icon and a word. The dark chart colours are light pastels, so a chart in dark mode keeps its labels and legend readable.
 
 ## Type
 
@@ -53,7 +53,7 @@ A status colour always comes with an icon and a word. The dark chart colours are
 
 ## Spacing and layout
 
-Spacing uses Tailwind's 4px scale. The shell follows recall's sizes:
+Spacing uses Tailwind's 4px scale. The shell uses these sizes:
 
 - The sidebar is 248px wide, and 76px when it collapses to icons.
 - Navigation items are 40px tall.
@@ -78,8 +78,4 @@ Corner radius grows with size on a 5/7/11/15 scale. Nothing is rounder than 15px
 
 ## Themes
 
-A `dark` class or a `data-theme="dark"` attribute on `<html>` turns on dark mode. Like recall, the starter kit keeps the reader's choice of System, Light or Dark in the browser. When the system asks for reduced motion, the tokens file turns animations and transitions off.
-
-## What recall has that Fabric leaves out
-
-Recall also has tokens for its own data: memory types (`--t-*`), project-management states, lanes and columns (`--pm-*`), heat-map steps (`--h0` to `--h5`) and a few older series colours.
+A `dark` class or a `data-theme="dark"` attribute on `<html>` turns on dark mode. The starter kit keeps the reader's choice of System, Light or Dark in the browser. When the system asks for reduced motion, the tokens file turns animations and transitions off.
