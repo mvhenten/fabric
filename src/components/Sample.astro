@@ -1,6 +1,9 @@
 ---
-// A live sample: the component itself, then its source.
+// A live sample: the component itself, a button that opens it full screen on its own
+// route, /samples/<file>/ (see src/pages/samples/[file].astro), then its source.
 import { Code } from "@astrojs/starlight/components";
+import { Maximize2 } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { demoSource } from "../lib/demos";
 
 interface Props {
@@ -12,6 +15,12 @@ const code = demoSource(file);
 ---
 
 <figure class="not-content sample">
+  <div class="sample-bar">
+    <a class={buttonVariants({ variant: "outline", size: "sm" })} href={`/samples/${file}/`}>
+      <Maximize2 aria-hidden="true" size={14} strokeWidth={1.75} />
+      Open full screen
+    </a>
+  </div>
   <div class="sample-frame"><slot /></div>
   <details>
     <summary>Source: src/demos/{file}.tsx</summary>
@@ -22,6 +31,11 @@ const code = demoSource(file);
 <style>
   .sample {
     margin-block: 1.5rem;
+  }
+  .sample-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
   }
   .sample-frame {
     position: relative;
