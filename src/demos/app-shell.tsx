@@ -46,8 +46,8 @@ const SECTIONS = [
 ]
 
 // The shell every page sits in: a sidebar that collapses to icons, and a top bar with
-// the one search, the primary action, notifications and the account menu. The page
-// header names the open project, the one thing the layout doesn't show.
+// the app-wide search, the primary action, notifications and the account menu. The
+// open project is a detail page, so its title bar carries the trail and the views.
 // Open, the viewer drags the sidebar's edge to resize it; width and collapsed state persist.
 // The sample answers to its own width: below the md container size it shows the
 // phone layout, with a floating tab bar instead of the sidebar.
@@ -146,7 +146,7 @@ export default function AppShellSample() {
             <header className="flex h-14 shrink-0 items-center gap-2 px-4 @md:px-10">
               <div className="relative max-w-md flex-1">
                 <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input aria-label="Search Website relaunch" placeholder="Search Website relaunch" className="pl-9" />
+                <Input aria-label="Search" placeholder="Search" className="pl-9" />
               </div>
               <PrimaryActionButton action={newTask} className="ml-auto hidden @md:inline-flex" />
               <Button
@@ -169,15 +169,33 @@ export default function AppShellSample() {
               </DropdownMenu>
             </header>
             <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-24 @md:px-10 @md:pt-9">
-              <PageHeader title="Website relaunch" />
-              <Tabs defaultValue="board" className="mt-3">
-                <TabsList>
-                  <TabsTrigger value="board">Board</TabsTrigger>
-                  <TabsTrigger value="list">List</TabsTrigger>
-                  <TabsTrigger value="gantt">Gantt</TabsTrigger>
-                  <TabsTrigger value="calendar">Calendar</TabsTrigger>
-                </TabsList>
-              </Tabs>
+              <PageHeader
+                title="Website relaunch"
+                trail={[{ label: "Projects" }]}
+                views={
+                  <Tabs defaultValue="board">
+                    <TabsList>
+                      <TabsTrigger value="board">Board</TabsTrigger>
+                      <TabsTrigger value="list">List</TabsTrigger>
+                      <TabsTrigger value="gantt">Gantt</TabsTrigger>
+                      <TabsTrigger value="calendar">Calendar</TabsTrigger>
+                    </TabsList>
+                  </Tabs>
+                }
+              >
+                <Button size="sm" variant="secondary" className="hidden @md:inline-flex" onClick={newTask.onClick}>
+                  <PlusIcon /> New task
+                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="More project actions" />}>
+                    <MoreHorizontalIcon />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem>Rename the project</DropdownMenuItem>
+                    <DropdownMenuItem>Archive the project</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </PageHeader>
               <div className="mt-6 grid gap-4 @lg:grid-cols-3">
                 {["Open tasks", "Due this week", "Done"].map((label, i) => (
                   <div key={label} className="rounded-2xl bg-card p-5 shadow-soft">
