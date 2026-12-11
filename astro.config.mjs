@@ -15,6 +15,7 @@ export default defineConfig({
       description: "Matthijs's design system: tokens, UI rules, components and a starter kit.",
       customCss: ["./src/styles/global.css"],
       components: {
+        Header: "./src/components/shell/Header.astro",
         Sidebar: "./src/components/shell/Sidebar.astro",
         PageTitle: "./src/components/shell/PageTitle.astro",
         PageSidebar: "./src/components/shell/PageSidebar.astro",

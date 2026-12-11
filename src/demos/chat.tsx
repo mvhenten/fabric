@@ -60,7 +60,7 @@ export default function ChatSample() {
         </MessageScroller>
       </MessageScrollerProvider>
       <form
-        className="flex items-end gap-2 border-t p-4"
+        className="flex items-end gap-2 p-4"
         onSubmit={(event) => {
           event.preventDefault()
           send()

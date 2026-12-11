@@ -10,7 +10,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
 import { cn } from "cn"
 
 import type { Crew, Session, Turn } from "./data"
@@ -123,7 +122,7 @@ export function ThreeColumn({
     <div className="flex h-full min-h-0">
       <section
         className={cn(
-          "min-h-0 w-full flex-col gap-3 overflow-y-auto px-4 pt-5 pb-24 @3xl:flex @3xl:w-80 @3xl:shrink-0 @3xl:border-r @3xl:pb-6 @md:px-6",
+          "min-h-0 w-full flex-col gap-3 overflow-y-auto px-4 pt-5 pb-24 @3xl:flex @3xl:w-80 @3xl:shrink-0 @3xl:pb-6 @md:px-6",
           selected ? "hidden" : "flex"
         )}
       >
@@ -174,8 +173,7 @@ export function Facts({ facts }: { facts: Record<string, ReactNode> }) {
 // A panel section without an edit button, for data the user cannot change.
 export function ReadSection({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
-    <section className="grid gap-3">
-      <Separator />
+    <section className="grid gap-3 pt-4">
       <div>
         <h3 className="font-label">{title}</h3>
         <p className="text-xs text-faint">{description}</p>

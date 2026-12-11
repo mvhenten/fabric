@@ -98,9 +98,17 @@ h1#_top {
 }
 
 /* The app shell. The page's section list sits left of the content, so there is no
-   mobile table of contents bar to make room for. */
+   mobile table of contents bar to make room for. No lines divide the regions; white
+   space and type do that (see No decorative separators). */
 :root {
   --sl-mobile-toc-height: 0rem;
+}
+.page > .header,
+.content-panel + .content-panel,
+.mobile-preferences,
+.sl-markdown-content :is(th, td) {
+  border-bottom: 0;
+  border-top: 0;
 }
 @media (min-width: 50rem) {
   /* The viewer's own sidebar width, restored by the head script in astro.config.mjs. */
@@ -117,6 +125,21 @@ h1#_top {
   }
   :root[data-sidebar="collapsed"] .sidebar-content {
     padding-inline: 0.75rem;
+  }
+  /* The sidebar owns the left edge: it runs the full height of the window, and the
+     top bar starts to its right. */
+  .page > .header {
+    inset-inline-start: var(--sl-sidebar-width);
+    width: auto;
+    inset-inline-end: 0;
+  }
+  .sidebar-pane {
+    inset-block: 0;
+    border-inline-end: 0;
+  }
+  /* The logo row lines up with the top bar beside it. */
+  .sidebar-content {
+    padding-top: calc((var(--sl-nav-height) - 2.5rem) / 2);
   }
 }
 

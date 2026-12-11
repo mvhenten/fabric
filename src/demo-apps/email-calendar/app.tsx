@@ -27,7 +27,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -149,7 +148,7 @@ function App() {
             )}
           </div>
         </nav>
-        <div className="mt-auto grid gap-1 border-t pt-3">
+        <div className="mt-auto grid gap-1 pt-3">
           <SideLink label="Back to Fabric" icon={ArrowLeftIcon} collapsed={collapsed} href="/" />
           <SideLink label="Settings" icon={SettingsIcon} collapsed={collapsed} href="/settings/" />
         </div>
@@ -349,7 +348,6 @@ function AccountMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
         <DropdownMenuItem render={<a href="/settings/" />}>Preferences</DropdownMenuItem>
-        <DropdownMenuSeparator />
         {THEMES.map((theme) => (
           <DropdownMenuItem key={theme.label} onClick={() => choose(theme.choice)}>
             <theme.icon />

@@ -25,7 +25,6 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -91,7 +90,7 @@ export function MailPage({
       </section>
       <section
         aria-label="Reading pane"
-        className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto bg-card md:rounded-tl-2xl md:border-t md:border-l", !selected && "hidden md:block")}
+        className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto bg-card md:rounded-tl-2xl", !selected && "hidden md:block")}
       >
         {selected ? (
           <ReadingPane id={selected} navigate={navigate} events={events} onCompose={onCompose} />
@@ -247,7 +246,7 @@ function MessageList({ params, navigate, onCompose }: UrlState & { onCompose: (d
       </div>
 
       {data && data.total > PAGE_SIZE && (
-        <nav aria-label="Pages" className="flex items-center gap-2 border-t px-4 py-2 text-sm text-muted-foreground md:px-6">
+        <nav aria-label="Pages" className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground md:px-6">
           <span className="tabular-nums">
             {query.page * PAGE_SIZE + 1}–{Math.min((query.page + 1) * PAGE_SIZE, data.total)} of {data.total}
           </span>
@@ -410,8 +409,7 @@ function ReadingPane({
         </div>
       )}
 
-      <Separator />
-      <div className="grid gap-4 text-[15px] leading-relaxed">
+      <div className="grid gap-4 pt-4 text-[15px] leading-relaxed">
         {m.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
       </div>
     </article>

@@ -26,7 +26,8 @@ const code = demoSource(file);
   .sample-frame {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--fabric-line);
+    /* A soft shadow lifts the live sample off the page; no outline (see No decorative separators). */
+    box-shadow: var(--shadow-soft);
     border-radius: 18px;
     background: var(--fabric-bg);
     color: var(--fabric-ink);

@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
-import { cn } from "cn"
 
 type Theme = "auto" | "light" | "dark"
 
@@ -108,10 +107,10 @@ export function Settings() {
               <h2 className="mb-2 font-label">{category}</h2>
               {shown
                 .filter((s) => s.category === category)
-                .map((s, i) => {
+                .map((s) => {
                   const id = s.label.toLowerCase().replace(/\W+/g, "-")
                   return (
-                    <div key={s.label} className={cn("flex flex-wrap items-center gap-x-6 gap-y-2 py-3", i > 0 && "border-t")}>
+                    <div key={s.label} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
                       <div className="min-w-0 flex-1">
                         <Label htmlFor={id}>{s.label}</Label>
                         <p className="text-xs text-muted-foreground">{s.help}</p>
