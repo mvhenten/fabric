@@ -3,10 +3,10 @@ import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
-// Pages serves the site from https://technischepartij.nl/fabric/ (the Pages html_url).
+// Pages serves the site from https://fabric.technischepartij.nl/ (its custom domain).
 export default defineConfig({
-  site: "https://technischepartij.nl",
-  base: "/fabric",
+  site: "https://fabric.technischepartij.nl",
+  base: "/",
   trailingSlash: "ignore",
   integrations: [
     starlight({

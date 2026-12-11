@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-From ui-tenets, version 5. See rule 7 on the [UI tenets](/fabric/rules/ui-tenets/) page.
+From ui-tenets, version 5. See rule 7 on the [UI tenets](/rules/ui-tenets/) page.
 
 ## Phones
 

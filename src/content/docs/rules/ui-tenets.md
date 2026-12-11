@@ -7,7 +7,7 @@ sidebar:
 
 These tenets, rules, layouts and components apply to every UI we build on shadcn/ui and Tailwind.
 
-This page carries over the Recall artifact "ui-tenets", version 5, word for word. The rest of that artifact lives on [App shell](/fabric/components/app-shell/), [Phones and tablets](/fabric/rules/phones-and-tablets/), [Layouts](/fabric/rules/layouts/) and the component pages.
+This page carries over the Recall artifact "ui-tenets", version 5, word for word. The rest of that artifact lives on [App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages.
 
 ## Foundational tenets
 
@@ -21,7 +21,7 @@ This page carries over the Recall artifact "ui-tenets", version 5, word for word
 
 ### 1. Every error offers an action
 
-An error always comes with an action, such as retry, report this bug or get help. Errors are easy to see. The user can always dismiss an error, unless the page cannot go on and must be reloaded. Errors never stack on each other, and the same error shows only once. Errors never appear as toasts (see [Errors and saving](/fabric/components/errors-and-saving/)).
+An error always comes with an action, such as retry, report this bug or get help. Errors are easy to see. The user can always dismiss an error, unless the page cannot go on and must be reloaded. Errors never stack on each other, and the same error shows only once. Errors never appear as toasts (see [Errors and saving](/components/errors-and-saving/)).
 
 ### 2. Tables can be searched, filtered and sorted
 
@@ -49,7 +49,7 @@ We never use modals, blocking overlays or full-screen views to show or edit data
 
 ### 6. Complex flows are wizards
 
-A flow with several steps or complex interactions is a multi-step wizard that takes over the whole screen. Examples are onboarding and the first setup of a new item. Creating an item always uses a wizard, so pages never hold a plain "New" form. See the [Wizard](/fabric/components/wizard/) component.
+A flow with several steps or complex interactions is a multi-step wizard that takes over the whole screen. Examples are onboarding and the first setup of a new item. Creating an item always uses a wizard, so pages never hold a plain "New" form. See the [Wizard](/components/wizard/) component.
 
 ### 7. Responsive means native to each device
 
@@ -61,7 +61,7 @@ We never shrink the desktop design onto a phone. We design at least four or five
 - Desktop: uses the extra room to show more.
 - Large window: leans on keyboard shortcuts.
 
-See [Phones and tablets](/fabric/rules/phones-and-tablets/) for the details.
+See [Phones and tablets](/rules/phones-and-tablets/) for the details.
 
 ### 8. Every page can be shared as a link
 
@@ -131,11 +131,11 @@ UI text follows Apple's Human Interface Guidelines on writing: short, plain and 
 
 ### 20. The data picks the layout
 
-We pick a page's layout first, from the shape of its data (see [Layouts](/fabric/rules/layouts/)). The editor never depends on the layout: editing uses the right-hand overlay (rule 3), and creating uses a wizard (rule 6).
+We pick a page's layout first, from the shape of its data (see [Layouts](/rules/layouts/)). The editor never depends on the layout: editing uses the right-hand overlay (rule 3), and creating uses a wizard (rule 6).
 
 ### 21. Items open in the right-hand panel
 
-From any list, board, table or card grid, a selected item opens in the [right-hand panel](/fabric/components/right-hand-panel/). An item gets its own detail page only when it is too complex to fit there. We avoid detail pages where we can.
+From any list, board, table or card grid, a selected item opens in the [right-hand panel](/components/right-hand-panel/). An item gets its own detail page only when it is too complex to fit there. We avoid detail pages where we can.
 
 ### 22. Use proven components, never build our own
 
@@ -145,7 +145,7 @@ We never build our own calendar, Gantt chart, board, data grid or chat UI. We ad
 
 - Design tokens: the spacing scale, type sizes and colours behind the white-space rhythm. Not yet defined.
 
-Fabric's [Design tokens](/fabric/foundations/tokens/) page is the first answer to this open point, taken from the recall dashboard.
+Fabric's [Design tokens](/foundations/tokens/) page is the first answer to this open point, taken from the recall dashboard.
 
 ## Sources
 

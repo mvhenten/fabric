@@ -9,7 +9,7 @@ From ui-tenets, version 5. We pick a page's layout first, from the shape of its 
 
 ## Dashboard
 
-A grid of tiles: key numbers, charts and recent activity (see [Dashboard tiles](/fabric/components/dashboard-tiles/)).
+A grid of tiles: key numbers, charts and recent activity (see [Dashboard tiles](/components/dashboard-tiles/)).
 
 **Use it** as the first page of every top-level section.
 **Don't use it** to show or edit a single item, or as the place to work through a list.
@@ -55,7 +55,7 @@ Don't:
 - Edit inside cells, unless the page uses the table editor.
 - Show columns that no one sorts or compares; put them in the detail.
 
-See [Table view](/fabric/components/table-view/), [Filter panel and facets](/fabric/components/filter-panel/) and [Table editor](/fabric/components/table-editor/).
+See [Table view](/components/table-view/), [Filter panel and facets](/components/filter-panel/) and [Table editor](/components/table-editor/).
 
 ## Board
 
@@ -73,7 +73,7 @@ Don't:
 - Put more than a title and a few key fields on a card.
 - Type into a card: field edits open the right-hand overlay.
 
-See [Board](/fabric/components/board/), [Gantt chart](/fabric/components/gantt/) and [Calendar](/fabric/components/calendar/).
+See [Board](/components/board/), [Gantt chart](/components/gantt/) and [Calendar](/components/calendar/).
 
 ## Cards
 
@@ -123,4 +123,4 @@ Don't:
 
 ## Wizard
 
-A full-screen flow of numbered steps. See the [Wizard](/fabric/components/wizard/) component.
+A full-screen flow of numbered steps. See the [Wizard](/components/wizard/) component.

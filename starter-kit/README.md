@@ -2,7 +2,7 @@
 
 A new web app on the Fabric design system: Vite, React, TanStack Router and Query, shadcn/ui, Tailwind, the Fabric tokens, the app shell with its sidebar and top bar, and the test setup.
 
-Docs: https://technischepartij.nl/fabric/building/starter-kit/
+Docs: https://fabric.technischepartij.nl/building/starter-kit/
 
 ## Use it
 

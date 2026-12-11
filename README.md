@@ -1,8 +1,8 @@
 # Fabric
 
-Matthijs's design system, published at https://technischepartij.nl/fabric/.
+Matthijs's design system, published at https://fabric.technischepartij.nl/.
 
-It holds the design tokens, the UI rules, one page per component with a live sample, the preferred stack, how we test, and a starter kit for new projects. People browse it; agents read it. Every page is also served as raw markdown (add `.md` to its path), and https://technischepartij.nl/fabric/llms.txt lists every page with one line on what it holds.
+It holds the design tokens, the UI rules, one page per component with a live sample, the preferred stack, how we test, and a starter kit for new projects. People browse it; agents read it. Every page is also served as raw markdown (add `.md` to its path), and https://fabric.technischepartij.nl/llms.txt lists every page with one line on what it holds.
 
 ## Layout
 
@@ -17,7 +17,7 @@ It holds the design tokens, the UI rules, one page per component with a live sam
 
 ```sh
 npm install
-npm run dev     # http://localhost:4321/fabric/
+npm run dev     # http://localhost:4321/
 npm run build   # into dist/
 ```
 
