@@ -1,0 +1,28 @@
+---
+title: "Form fields"
+description: "Fields state what they expect, look like what they take, explain blocked keys, and show one-sentence errors on submit."
+sidebar:
+  order: 13
+---
+import Sample from "../../../components/Sample.astro";
+import FormFields from "../../../demos/form-fields";
+
+Form fields follow common practice and rule 11.
+
+- A field error is one sentence, with an example of valid input: "Enter 8 digits, for example 12345678."
+- Fields never show errors while the user is still typing.
+
+Rule 11, Forms state what they expect:
+
+- A form states up front what each field expects.
+- Where input has limits, the field shows it. An 8-digit number looks like an 8-digit field.
+- If the field blocks a key, the user sees why. Typing letters in a phone field never just does nothing.
+- We never show alarming errors while the user is still filling in the form.
+- Submit runs validation: on the client first for fast feedback, then on the server.
+- A field error is one sentence, with an example of valid input.
+
+## Sample
+
+Type a letter into the number field, then press Continue with the fields empty.
+
+<Sample file="form-fields"><FormFields client:only="react" /></Sample>

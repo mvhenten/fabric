@@ -1,0 +1,36 @@
+---
+title: "Selection and bulk actions"
+description: "Checkboxes on cards and rows, select all or none, shift and command clicks, and a bulk bar that replaces search and filters."
+sidebar:
+  order: 17
+---
+import Sample from "../../../components/Sample.astro";
+import Selection from "../../../demos/selection";
+
+**Use it** in card grids and tables where users act on several items at once.
+**Don't use it** where users only ever act on one item.
+
+## How it works
+
+- Selectable cards and rows get a checkbox.
+- The top of the list has Select all and Select none.
+- Shift-click selects a range, and Command-click adds or removes one item.
+- On a phone, a long press starts selection mode.
+- While items are selected, the bulk action bar replaces the search, sort and filter bar at the top of the list. Clearing the selection brings them back.
+- A bulk one-way action, such as delete, needs the typed confirmation (rule 13).
+
+## Do
+
+- Show how many items are selected.
+- Keep the bar at the top of the list.
+
+## Don't
+
+- Show search and filters while items are selected.
+- Put bulk actions in a floating bar.
+
+## Sample
+
+Click a card, then shift-click another. Delete asks you to type the count first.
+
+<Sample file="selection"><Selection client:only="react" /></Sample>
