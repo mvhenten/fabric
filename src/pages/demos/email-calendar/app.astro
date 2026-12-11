@@ -1,0 +1,11 @@
+---
+// The email and calendar demo, full window: a whole app built from Fabric's parts. The
+// app brings its own shell.
+import DemoApp from "../../../components/demo/DemoApp.astro";
+import EmailCalendar from "../../../demo-apps/email-calendar/app";
+import "../../../demo-apps/email-calendar/app.css";
+---
+
+<DemoApp title="Email and calendar" description="A sample mail and calendar app built only from Fabric's components.">
+  <EmailCalendar client:only="react" />
+</DemoApp>

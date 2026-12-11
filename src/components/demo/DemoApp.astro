@@ -1,0 +1,66 @@
+---
+// A demo app on its own, full window, at /demos/<name>/app/: no sidebar, page header or
+// site nav around it, only a small link back to the demo's page in the site. The same
+// route fills the frame on that page, where the link hides and links that leave the
+// app open in the whole window.
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const page = Astro.url.pathname.replace(/app\/?$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Fabric demo</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      // The site's theme pick, stored or the system's, applied before the first paint.
+      const theme = localStorage.getItem("starlight-theme");
+      const light = matchMedia("(prefers-color-scheme: light)").matches;
+      document.documentElement.dataset.theme = theme || (light ? "light" : "dark");
+      if (window.top !== window.self) document.documentElement.dataset.framed = "";
+    </script>
+  </head>
+  <body>
+    <slot />
+    <a class="demo-back" href={page}>Back to the {title} page</a>
+  </body>
+</html>
+
+<script>
+  // In the demo page's frame, a link out of the app opens in the whole window.
+  if (window.top !== window.self) {
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (link instanceof HTMLAnchorElement && !link.target && !link.pathname.startsWith(location.pathname)) link.target = "_top";
+    });
+  }
+</script>
+
+<style>
+  .demo-back {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 100;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--fabric-line);
+    border-radius: 999px;
+    background: var(--background);
+    color: var(--fabric-ink);
+    font: 12px/1.5 var(--font-sans);
+    text-decoration: none;
+  }
+  .demo-back:hover {
+    text-decoration: underline;
+  }
+  :global([data-framed]) .demo-back {
+    display: none;
+  }
+</style>

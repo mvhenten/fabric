@@ -1,0 +1,40 @@
+---
+// The agent super harness demo, full window: one place to run and steer many coding
+// agents, built only from Fabric's components.
+import DemoApp from "../../../components/demo/DemoApp.astro";
+import "../../../styles/global.css";
+import AgentSuperHarness from "../../../demos/agent-super-harness/app";
+---
+
+<DemoApp title="Agent super harness" description="A sample app to run and steer many coding agents, built from Fabric's components.">
+  <AgentSuperHarness client:only="react" />
+</DemoApp>
+
+<style is:global>
+  /* The page sits outside Starlight, so it resets the few browser defaults the app meets. */
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--fabric-wash);
+    color: var(--foreground);
+  }
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+  :where(h1, h2, h3, p, dl, dd, ol, ul, figure, fieldset) {
+    margin: 0;
+    padding: 0;
+  }
+  :where(ol, ul) {
+    list-style: none;
+  }
+  :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where(fieldset) {
+    min-width: 0;
+  }
+</style>

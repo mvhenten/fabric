@@ -1,27 +1,7 @@
 ---
-// The email and calendar demo: a whole app built from Fabric's parts, on a page of
-// its own. The app brings its own shell, so it skips the site's Starlight frame.
-import EmailCalendar from "../../../demo-apps/email-calendar/app";
-import "../../../demo-apps/email-calendar/app.css";
+// The email and calendar demo in the site: the app embedded, with a button that opens it
+// full screen at ./app/.
+import DemoPage from "../../../components/demo/DemoPage.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Email and calendar · Fabric demo</title>
-    <meta name="description" content="A sample mail and calendar app built only from Fabric's components." />
-    {/* The same theme pick as the rest of the site, set before the first paint. */}
-    <script is:inline>
-      (() => {
-        const kept = localStorage.getItem("starlight-theme");
-        const theme = kept || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
-      })();
-    </script>
-  </head>
-  <body>
-    <EmailCalendar client:only="react" />
-  </body>
-</html>
+<DemoPage title="Email and calendar" description="A sample mail and calendar app built only from Fabric's components." />

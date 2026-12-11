@@ -1,0 +1,45 @@
+---
+// A demo's page in the site: the app embedded in the site shell, and a button that
+// opens it full screen on its own route, /demos/<name>/app/ (see DemoApp.astro).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { Maximize2 } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const app = `${Astro.url.pathname.replace(/\/?$/, "/")}app/`;
+---
+
+<StarlightPage frontmatter={{ title, description, tableOfContents: false }}>
+  <div class="not-content demo">
+    <p>{description}</p>
+    <a class={buttonVariants({ variant: "outline", size: "sm" })} href={app}>
+      <Maximize2 aria-hidden="true" size={14} strokeWidth={1.75} />
+      Open full screen
+    </a>
+  </div>
+  <iframe class="not-content frame" src={app} title={title}></iframe>
+</StarlightPage>
+
+<style>
+  .demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .frame {
+    display: block;
+    width: 100%;
+    height: calc(100dvh - 12rem);
+    min-height: 32rem;
+    margin-top: 1rem;
+    border: 1px solid var(--fabric-line);
+    border-radius: 0.5rem;
+  }
+</style>
