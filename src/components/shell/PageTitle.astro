@@ -1,18 +1,51 @@
 ---
-// The page's title, with no breadcrumbs: the sidebar shows every layer of this site at
-// once (see App shell). On a docs page the title heads the article itself.
-const { entry } = Astro.locals.starlightRoute;
+// The page title with its breadcrumb trail on the same line, right before it (see App
+// shell). This site's pages sit deep enough to need a trail; the title is its last step.
+// Phones leave the trail out.
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import type { StarlightRouteData } from "@astrojs/starlight/route-data";
+
+type Entry = StarlightRouteData["sidebar"][number];
+
+const { entry, sidebar, id } = Astro.locals.starlightRoute;
+const holds = (e: Entry): boolean => (e.type === "link" ? e.isCurrent : e.entries.some(holds));
+const section = id === "" ? undefined : sidebar.find(holds);
+const home = import.meta.env.BASE_URL;
 ---
 
 <div class="page-header not-content">
+  {id !== "" && (
+    <Breadcrumb className="trail">
+      <BreadcrumbList className="flex-nowrap">
+        <BreadcrumbItem><BreadcrumbLink href={home}>Fabric</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        {section && section.label !== "Start here" && (
+          <>
+            <BreadcrumbItem>{section.label}</BreadcrumbItem>
+            <BreadcrumbSeparator />
+          </>
+        )}
+      </BreadcrumbList>
+    </Breadcrumb>
+  )}
   <h1 id="_top">{entry.data.title}</h1>
 </div>
 
 <style>
   .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.375rem;
     padding-top: 0.25rem;
   }
+  @media (max-width: 50rem) {
+    .page-header :global(.trail) {
+      display: none;
+    }
+  }
   h1 {
+    margin: 0;
     font-size: 1.5rem;
     line-height: 1.25;
     font-weight: 400;
