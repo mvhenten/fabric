@@ -399,7 +399,7 @@ function EventCalendarViewShortcut({ children }: { children: ReactNode }) {
     <kbd
       data-slot="event-calendar-view-shortcut"
       className={cn(
-        "text-muted-foreground ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-sm border font-sans text-xs",
+        "text-muted-foreground ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-md border font-sans text-xs",
         viewConfig.classNames?.viewShortcut
       )}
     >

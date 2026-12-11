@@ -144,7 +144,7 @@ export default function AgentSuperHarness() {
                           aria-current={item.id === section ? "page" : undefined}
                           onClick={() => go(item.id)}
                           className={cn(
-                            "flex h-10 items-center gap-3 rounded-full px-3 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs",
+                            "flex h-10 items-center gap-3 rounded-md px-3 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs",
                             collapsed && "justify-center px-0"
                           )}
                         />
@@ -210,7 +210,7 @@ export default function AgentSuperHarness() {
             {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
             <nav
               aria-label="Sections"
-              className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-full bg-card p-1 shadow-float @md:hidden"
+              className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-lg bg-card p-1 shadow-float @md:hidden"
             >
               {SECTIONS.map((item) => (
                 <button
@@ -218,7 +218,7 @@ export default function AgentSuperHarness() {
                   type="button"
                   aria-current={item.id === section ? "page" : undefined}
                   onClick={() => go(item.id)}
-                  className="flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
+                  className="flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
                 >
                   <item.icon className="size-5" aria-hidden="true" />
                   {item.label}

@@ -68,7 +68,7 @@ const TONE: Record<BoxState | HostState, string> = {
 // A state as a pastel pill, the way Labels, badges and icons shows it.
 export function StatePill({ state, className }: { state: BoxState | HostState; className?: string }) {
   return (
-    <span className={cn("tint inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs whitespace-nowrap", TONE[state], className)}>
+    <span className={cn("tint inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs whitespace-nowrap", TONE[state], className)}>
       <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
       {state}
     </span>

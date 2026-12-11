@@ -111,7 +111,7 @@ export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => 
                 >
                   <span
                     className={cn(
-                      "grid size-6 shrink-0 place-content-center rounded-full border text-xs",
+                      "grid size-6 shrink-0 place-content-center rounded-md border text-xs",
                       index === step && "border-primary bg-primary text-primary-foreground",
                       failed && "border-destructive bg-destructive/10 text-destructive"
                     )}

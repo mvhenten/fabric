@@ -74,7 +74,7 @@ function SideLink({ to, label, icon: Icon, collapsed }: { to: string; label: str
             to={to}
             activeOptions={{ exact: to === "/", includeSearch: false }}
             className={cn(
-              "flex h-10 items-center gap-3 rounded-full px-3 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground data-[status=active]:bg-card data-[status=active]:text-foreground data-[status=active]:shadow-xs",
+              "flex h-10 items-center gap-3 rounded-md px-3 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground data-[status=active]:bg-card data-[status=active]:text-foreground data-[status=active]:shadow-xs",
               collapsed && "justify-center px-0"
             )}
           />
@@ -154,14 +154,14 @@ export function Shell() {
       </div>
       <nav
         aria-label="Sections"
-        className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex justify-around rounded-full bg-card p-1 shadow-float md:hidden"
+        className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 flex justify-around rounded-lg bg-card p-1 shadow-float md:hidden"
       >
         {[...SECTIONS, { to: "/settings", label: "Settings", icon: SettingsIcon }].map((section) => (
           <Link
             key={section.to}
             to={section.to}
             activeOptions={{ exact: section.to === "/", includeSearch: false }}
-            className="flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] text-muted-foreground data-[status=active]:text-foreground"
+            className="flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground data-[status=active]:text-foreground"
           >
             <section.icon className="size-5" aria-hidden="true" />
             {section.label}

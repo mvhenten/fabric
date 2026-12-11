@@ -88,7 +88,7 @@ export function RightPanel({
         />
         <aside
           aria-label={title}
-          className="flex h-full flex-col gap-4 overflow-y-auto bg-card p-6 shadow-float"
+          className="flex h-full flex-col gap-4 overflow-y-auto rounded-l-xl bg-card p-6 shadow-float"
         >
           <header className="flex items-start gap-3">
             <div className="min-w-0 flex-1">

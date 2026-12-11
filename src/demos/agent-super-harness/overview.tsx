@@ -32,7 +32,7 @@ export function OverviewSection() {
             key={tile.label}
             type="button"
             onClick={() => go("sessions", { state: tile.state, session: null })}
-            className="grid gap-1 rounded-lg bg-card p-5 text-left shadow-soft hover:shadow-lift"
+            className="grid gap-1 rounded-2xl bg-card p-5 text-left shadow-soft hover:shadow-lift"
           >
             <span className="text-xs text-faint">{tile.label}</span>
             <span className="flex items-center gap-3 text-3xl font-title">
@@ -43,7 +43,7 @@ export function OverviewSection() {
         <button
           type="button"
           onClick={() => go("turns", { sort: "cost.desc" })}
-          className="grid gap-1 rounded-lg bg-card p-5 text-left shadow-soft hover:shadow-lift"
+          className="grid gap-1 rounded-2xl bg-card p-5 text-left shadow-soft hover:shadow-lift"
         >
           <span className="text-xs text-faint">Spend across sessions</span>
           <span className="text-3xl font-title">{money.format(spend)}</span>

@@ -8,7 +8,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { searchEverything } from "./data"
 
 const groupClass = "px-3 pt-2 pb-1 text-xs font-medium text-faint"
-const resultClass = "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+const resultClass = "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
 
 // The top bar search finds messages and events. Results group by type, and clicking
 // one opens that item.
@@ -50,7 +50,7 @@ export function TopSearch({ goTo }: { goTo: (patch: Record<string, string | null
         onChange={(e) => setText(e.target.value)}
       />
       {open && term.length >= 2 && (
-        <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-[70vh] overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-float ring-1 ring-foreground/10">
+        <div className="absolute inset-x-0 top-full z-30 mt-1 max-h-[70vh] overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-float ring-1 ring-foreground/10">
           {data === undefined ? (
             <p className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground"><Spinner /> Searching</p>
           ) : data.messages.length + data.events.length === 0 ? (

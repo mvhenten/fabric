@@ -90,7 +90,7 @@ export function MailPage({
       </section>
       <section
         aria-label="Reading pane"
-        className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto bg-card md:rounded-tl-2xl", !selected && "hidden md:block")}
+        className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto bg-card md:rounded-tl-xl", !selected && "hidden md:block")}
       >
         {selected ? (
           <ReadingPane id={selected} navigate={navigate} events={events} onCompose={onCompose} />
@@ -210,7 +210,7 @@ function MessageList({ params, navigate, onCompose }: UrlState & { onCompose: (d
         ) : data === undefined ? (
           <ul className="grid gap-1" aria-label="Loading messages">
             {Array.from({ length: 8 }, (_, i) => (
-              <li key={i} className="grid gap-2 rounded-xl px-3 py-3">
+              <li key={i} className="grid gap-2 rounded-md px-3 py-3">
                 <Skeleton className="h-3.5 w-1/3" />
                 <Skeleton className="h-3.5 w-4/5" />
                 <Skeleton className="h-3 w-full" />
@@ -271,7 +271,7 @@ function MessageRow({ message: m, folder, current, onSelect }: { message: Messag
       type="button"
       aria-current={current ? "true" : undefined}
       onClick={onSelect}
-      className="grid w-full gap-0.5 rounded-xl px-3 py-2.5 text-left hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
+      className="grid w-full gap-0.5 rounded-md px-3 py-2.5 text-left hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
     >
       <span className="flex items-center gap-2">
         {m.unread && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
@@ -391,8 +391,8 @@ function ReadingPane({
       </header>
 
       {invite && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border p-4" style={{ "--c": invite.color } as React.CSSProperties}>
-          <span className="flex size-9 items-center justify-center rounded-lg tint"><CalendarDaysIcon className="size-4" /></span>
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border p-4" style={{ "--c": invite.color } as React.CSSProperties}>
+          <span className="flex size-9 items-center justify-center rounded-md tint"><CalendarDaysIcon className="size-4" /></span>
           <div className="min-w-0 flex-1 text-sm">
             <p className="font-medium">{invite.title}</p>
             <p className="text-muted-foreground">

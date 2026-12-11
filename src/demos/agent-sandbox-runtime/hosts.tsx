@@ -47,7 +47,7 @@ export function Hosts({ params, onHelp }: { params: URLSearchParams; onHelp: () 
                 type="button"
                 aria-current={host.id === selectedId ? "true" : undefined}
                 onClick={() => navigate({ host: host.id }, true)}
-                className="grid gap-2 rounded-lg px-3 py-2.5 text-left hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
+                className="grid gap-2 rounded-md px-3 py-2.5 text-left hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
               >
                 <span className="flex items-center gap-2">
                   <span className="font-label">{host.id}</span>
@@ -95,7 +95,7 @@ function HostDetail({ host, selectedBox }: { host: HostRow; selectedBox: string 
   const cpus = boxes.filter((b) => b.state !== "Stopped").reduce((sum, b) => sum + b.cpus, 0)
   const memory = boxes.filter((b) => b.state !== "Stopped").reduce((sum, b) => sum + b.memoryGb, 0)
   return (
-    <article aria-label={host.id} className="grid gap-5 rounded-xl bg-card p-5 shadow-soft @3xl:p-6">
+    <article aria-label={host.id} className="grid gap-5 rounded-lg bg-card p-5 shadow-soft @3xl:p-6">
       <header className="grid gap-1">
         <Button variant="ghost" size="sm" className="w-fit @3xl:hidden" onClick={() => navigate({ host: null }, true)}>
           <ArrowLeftIcon /> Hosts

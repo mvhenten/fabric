@@ -132,7 +132,7 @@ function App() {
               <fieldset className="grid gap-1 pl-[2.125rem]">
                 <legend className="sr-only">Calendars to show</legend>
                 {CALENDARS.map((calendar) => (
-                  <label key={calendar.id} className="flex h-8 items-center gap-2.5 rounded-full px-3 text-sm text-muted-foreground hover:text-foreground">
+                  <label key={calendar.id} className="flex h-8 items-center gap-2.5 rounded-md px-3 text-sm text-muted-foreground hover:text-foreground">
                     <Checkbox
                       checked={shown.includes(calendar.id)}
                       onCheckedChange={(checked) =>
@@ -183,14 +183,14 @@ function App() {
       </div>
 
       {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
-      <nav aria-label="Sections" className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-full bg-card p-1 shadow-float md:hidden">
+      <nav aria-label="Sections" className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-lg bg-card p-1 shadow-float md:hidden">
         {[
           { label: "Mail", icon: MailIcon, current: section === "mail", patch: { section: null, message: null } },
           { label: "Calendar", icon: CalendarDaysIcon, current: section === "calendar", patch: { section: "calendar", message: null } },
           { label: "Settings", icon: SettingsIcon, current: false, href: "/settings/" },
         ].map((item) => {
           const className =
-            "flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
+            "flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
           const body = (
             <>
               <item.icon className="size-5" aria-hidden="true" />
@@ -257,7 +257,7 @@ function FolderLinks({
                     aria-current={current ? "page" : undefined}
                     onClick={() => goTo({ folder: f.id === "inbox" ? null : f.id, message: null, q: null, filter: null, page: null })}
                     className={cn(
-                      "flex h-8 w-full items-center gap-2.5 rounded-full px-3 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:bg-card aria-[current=page]:font-medium aria-[current=page]:text-foreground aria-[current=page]:shadow-xs",
+                      "flex h-8 w-full items-center gap-2.5 rounded-md px-3 text-sm text-muted-foreground hover:text-foreground aria-[current=page]:bg-card aria-[current=page]:font-medium aria-[current=page]:text-foreground aria-[current=page]:shadow-xs",
                       collapsed && "justify-center px-0"
                     )}
                   />
@@ -298,7 +298,7 @@ function SideLink({
   onClick?: () => void
 }) {
   const className = cn(
-    "flex h-9 w-full items-center gap-3 rounded-full px-3 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs",
+    "flex h-9 w-full items-center gap-3 rounded-md px-3 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs",
     collapsed && "justify-center px-0"
   )
   const body: ReactNode = (
