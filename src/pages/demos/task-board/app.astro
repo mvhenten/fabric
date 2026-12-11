@@ -1,0 +1,28 @@
+---
+// The task board demo, full window: a whole sample app on its own route.
+import DemoApp from "../../../components/demo/DemoApp.astro";
+import "../../../styles/global.css";
+import TaskBoardApp from "../../../demos/task-board/task-board";
+---
+
+<DemoApp title="Task board" description="A sample project app: the same tasks as a board, a list, a Gantt chart and a calendar.">
+  <TaskBoardApp client:only="react" />
+</DemoApp>
+
+<style is:global>
+  /* Outside the docs shell, so the page brings the bit of reset the components
+     expect, in the base layer so every utility still wins. */
+  @layer base {
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--background);
+      font-family: var(--font-sans);
+    }
+  }
+</style>
