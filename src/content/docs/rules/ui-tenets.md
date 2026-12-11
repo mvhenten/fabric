@@ -7,7 +7,7 @@ sidebar:
 
 These tenets, rules, layouts and components apply to every UI we build on shadcn/ui and Tailwind.
 
-This page carries over the Recall artifact "ui-tenets", version 5, word for word. The rest of that artifact lives on [App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages. [Inline documentation](/rules/inline-documentation/) adds a rule that came after version 5: help text sits behind an (i) button and opens in the right-hand panel.
+This page carries over the Recall artifact "ui-tenets", version 5, word for word. The rest of that artifact lives on [App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages. [Inline documentation](/rules/inline-documentation/) adds a rule that came after version 5: help text sits behind an (i) button and opens in the right-hand panel. [Collapsible, resizable panes](/rules/resizable-panes/) adds another: every sidebar and panel collapses and resizes, and remembers both per viewer.
 
 ## Foundational tenets
 

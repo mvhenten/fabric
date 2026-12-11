@@ -9,7 +9,7 @@ import RightHandPanel from "../../../demos/right-hand-panel";
 
 <Sample file="right-hand-panel"><RightHandPanel client:only="react" /></Sample>
 
-Pick a person. The panel opens read-only; each section has its own edit button, and each field saves when you leave it.
+Pick a person. The panel opens read-only; each section has its own edit button, and each field saves when you leave it. Drag the panel's left edge to resize it, or collapse it with the button beside Close.
 
 The panel that shows a selected item, and edits it.
 
@@ -22,10 +22,13 @@ The panel that shows a selected item, and edits it.
 - Its content is split into sections of data that belong together.
 - Each section has a short description, and a thin separator divides the sections.
 - When the sections don't fit a laptop screen, they move into tabs at the top of the panel.
+- The viewer resizes it by dragging its left edge, or with the arrow keys on that edge.
+- A collapse button beside Close shrinks it to a strip at the right edge, and the page behind it is free to use. The strip has buttons to expand or close it.
+- It remembers its width and whether it is collapsed, per viewer (see [Collapsible, resizable panes](/rules/resizable-panes/)).
 
 Only one right-hand panel is open at a time. Opening the notifications panel closes the edit overlay, and the other way round. Nothing is lost, because edits save as the user makes them (rule 4).
 
-The overlay covers one third or two thirds of the page, as the task needs. The page behind it stays visible. Clicking the page behind the overlay cancels the edit, the same as the cancel button (rule 3).
+The overlay starts at one third or two thirds of the page, as the task needs. The page behind it stays visible. Clicking the page behind the overlay cancels the edit, the same as the cancel button (rule 3).
 
 ## Do
 
