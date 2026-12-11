@@ -55,7 +55,7 @@ export default function ErrorsAndSavingSample() {
           <FieldError className="flex items-center gap-2">
             We couldn't save the name.
             <Button size="xs" variant="secondary" onClick={() => save(value)}>
-              Retry
+              Try again
             </Button>
           </FieldError>
         )}

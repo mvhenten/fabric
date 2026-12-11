@@ -9,15 +9,15 @@ import AppShell from "../../../demos/app-shell";
 
 <Sample file="app-shell"><AppShell client:only="react" /></Sample>
 
-The sample answers to its own width. Make the window narrow to see the phone layout with its floating tab bar.
+The sample follows its own width. Make the window narrow to see the phone layout with its floating tab bar.
 
 Every page sits inside the same shell. These rules shape it: [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/), [No decorative separators](/rules/no-decorative-separators/), [Collapsible, resizable panes](/rules/resizable-panes/) and [Phones and tablets](/rules/phones-and-tablets/).
 
 ## Sidebar
 
 - The left sidebar lists the top-level sections.
-- Collapsed to icons, hovering an icon shows its name.
-- The collapse button sits to the right of the title, so collapsing folds the title away and the button stays as the first icon.
+- When the sidebar is collapsed to icons, hovering an icon shows its name.
+- The collapse button sits to the right of the title.
 - It starts open on laptop and desktop.
 - A settings link sits at its bottom left.
 
@@ -35,8 +35,8 @@ Only one right-hand panel is open at a time. Opening the notifications panel clo
 
 - Every page has a small title and a breadcrumb trail.
 - Pages with several views of their data add tabs under the breadcrumbs.
-- The header stays compact and never takes much room.
-- White space sets a steady vertical and horizontal rhythm. The design feels spacious without wasting room.
+- The header stays compact.
+- White space sets a steady rhythm, across and down, so the page feels spacious without wasting room.
 
 ## Breadcrumbs
 
@@ -47,8 +47,8 @@ Breadcrumbs follow Carbon's breadcrumb guidance.
 
 ## Preferences
 
-Account-wide and user preferences have their own page: a simple left sidebar of categories and an overview. It uses the Settings layout.
+Account and user preferences have their own page, in the [Settings layout](/rules/layouts/#settings): a left list of categories and an overview.
 
 ## Where recall's shell differs
 
-The shell's look and sizes come from the recall dashboard: a sidebar that starts at 248px and collapses to 76px, pill-shaped navigation items, and content padded 16px on phones and 40px from md up. This shell drops three things recall has: its Command-K quick switcher, its toaster, and its phone top bar with a navigation sheet.
+The shell's look and sizes come from the recall dashboard (see [Spacing and layout](/foundations/tokens/#spacing-and-layout)). It drops three things recall has: the Command-K quick switcher, the toaster, and the phone top bar with its navigation sheet.

@@ -182,7 +182,7 @@ export function Boxes({ params }: { params: URLSearchParams }) {
           <Empty className="border bg-card">
             <EmptyHeader>
               <EmptyTitle>No boxes match</EmptyTitle>
-              <EmptyDescription>No box fits this search and these filters.</EmptyDescription>
+              <EmptyDescription>Try other words, or clear the filters.</EmptyDescription>
             </EmptyHeader>
             <Button variant="secondary" onClick={clear}>
               Clear the search and filters

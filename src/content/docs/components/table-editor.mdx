@@ -13,19 +13,11 @@ Enter a quantity over 99 to see a failed save.
 
 ReUI's Data Grid is installed with the shadcn CLI: `npx shadcn@latest add @reui/data-grid`, with `"@reui": "https://reui.io/r/{name}.json"` under `registries` in `components.json`.
 
-A spreadsheet-style grid where users edit cells in place. We use ReUI's Data Grid.
+A spreadsheet-style grid where users edit cells in place, on ReUI's Data Grid.
 
-**Use it** only when we decide a screen needs data-sheet work.
-**Don't use it** as the default table.
+**Use it** only when we decide a screen needs data-sheet work: data people edit cell by cell.
+**Don't use it** as the default table, or to show data that is mostly read.
 
 ## How it works
 
 - Errors show on the cell, with a retry.
-
-## Do
-
-- Use it for data people edit cell by cell.
-
-## Don't
-
-- Use it to show data that is mostly read.

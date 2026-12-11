@@ -11,7 +11,7 @@ import TableView from "../../../demos/table-view";
 
 The sample's server is a function with a short delay (`src/demos/sample-data.ts`). TanStack Query loads each page the plain way; TanStack Table renders it with manual sorting and paging.
 
-A read-only table, and the default for every table. We build it ourselves on TanStack Table.
+The table view is read-only, and the default for every table. We build it ourselves on TanStack Table.
 
 **Use it** for any table of data, including cards switched to a table.
 **Don't use it** when users must edit many cells in a row, like a spreadsheet (use the [table editor](/components/table-editor/)).
@@ -19,15 +19,11 @@ A read-only table, and the default for every table. We build it ourselves on Tan
 ## How it works
 
 - With more than five or six columns, users can show and hide columns.
-- A table too wide for its layout scrolls on its own, not the page.
+- A table too wide for its layout scrolls inside itself, and the page stays put.
 - The header row stays pinned when users scroll down.
-- When users scroll sideways, the row number column stays pinned, and the other columns scroll.
+- When users scroll sideways, the row number column stays pinned. Every other column scrolls, the first data column included.
 
 ## Do
 
 - Sort by what users scan for.
 - Keep the row number column on every wide table.
-
-## Don't
-
-- Pin the first data column on sideways scrolls.

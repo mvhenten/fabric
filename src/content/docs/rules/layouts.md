@@ -71,9 +71,9 @@ See [Board](/components/board/), [Gantt chart](/components/gantt/) and [Calendar
 
 ## Cards
 
-A grid of cards for large items that group a lot of information, such as workspaces or personas.
+A grid of cards for big items that hold a lot of information, such as workspaces or personas.
 
-**Use it** when each item is big, and users recognise it at a glance.
+**Use it** when users recognise each item at a glance.
 **Don't use it** for many small items that users compare (use Table).
 
 Do:
