@@ -344,12 +344,9 @@ export async function sendMessage(draft: { to: string; subject: string; body: st
   ]
 }
 
-export async function searchEverything(search: string) {
+export async function searchEvents(search: string) {
   await wait(150)
-  return {
-    messages: messages.filter((m) => m.folder !== "trash" && matches(m, search)).slice(0, 5),
-    events: EVENTS.filter((e) => e.title.toLowerCase().includes(search.toLowerCase())).slice(0, 5),
-  }
+  return EVENTS.filter((e) => e.title.toLowerCase().includes(search.toLowerCase())).slice(0, 5)
 }
 
 // The calendars, each with its own colour.

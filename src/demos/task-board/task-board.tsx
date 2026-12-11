@@ -18,7 +18,8 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import { PageHeader, type PrimaryAction } from "@/components/shell/PageHeader"
+import { PageHeader } from "@/components/shell/PageHeader"
+import { type PrimaryAction, PrimaryActionButton } from "@/components/shell/PrimaryAction"
 import { TabBar } from "@/components/shell/TabBar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -42,7 +43,7 @@ import { cn } from "cn"
 
 import { BoardView } from "./board"
 import { CalendarTasks } from "./calendar"
-import { type Facet, PEOPLE, SAMPLE_TASKS, type Task, type TaskQuery, matches, queryTasks } from "./data"
+import { type Facet, SAMPLE_TASKS, type Task, type TaskQuery, matches, queryTasks } from "./data"
 import { GanttTasks } from "./gantt"
 import { ListTasks } from "./list"
 import { NewTaskWizard } from "./new-task-wizard"
@@ -224,16 +225,16 @@ export default function TaskBoardApp() {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar
-            tasks={tasks}
+            search={query.search}
+            onSearch={(search) => patchQuery({ search })}
+            action={newTask}
             theme={theme}
             onTheme={setTheme}
-            onOpen={open}
-            onPerson={(person) => patchQuery({ filters: { ...NO_FILTERS, assignee: [person] }, search: "" })}
             onNotifications={() => setPanel({ kind: "notifications" })}
           />
 
           <main className="flex min-h-0 flex-1 flex-col px-4 pt-3 pb-24 @3xl:px-8 @3xl:pb-6">
-            <PageHeader trail={[{ label: "Projects" }]} title="Website relaunch" action={newTask} />
+            <PageHeader title="Website relaunch" />
             <Tabs value={view} onValueChange={(next) => setView(next as View)} className="mt-3">
               <TabsList>
                 {Object.entries(VIEWS).map(([value, label]) => (
@@ -244,7 +245,7 @@ export default function TaskBoardApp() {
               </TabsList>
             </Tabs>
 
-            {/* The same search and filters hold across all four views. */}
+            {/* The top bar's search and these filters hold across all four views. */}
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <Button
                 variant="secondary"
@@ -253,16 +254,6 @@ export default function TaskBoardApp() {
               >
                 {filtersOpen ? <PanelLeftCloseIcon /> : <SlidersHorizontalIcon />} Filters
               </Button>
-              <div className="relative w-full max-w-64 min-w-40 flex-1">
-                <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  aria-label="Search tasks"
-                  placeholder="Search tasks"
-                  className="pl-9"
-                  value={query.search}
-                  onChange={(event) => patchQuery({ search: event.target.value })}
-                />
-              </div>
               {active.map(({ facet, value }) => (
                 <Badge
                   key={facet + value}
@@ -358,86 +349,38 @@ export default function TaskBoardApp() {
   )
 }
 
-// The top bar: search across the app, notifications and the account menu. Search
-// results group by type; a task opens in the panel, a person filters the board.
+// The top bar: the one search, which filters this project's tasks in every view, the
+// primary action, notifications and the account menu.
 function TopBar({
-  tasks,
+  search,
+  onSearch,
+  action,
   theme,
   onTheme,
-  onOpen,
-  onPerson,
   onNotifications,
 }: {
-  tasks: Task[]
+  search: string
+  onSearch: (search: string) => void
+  action: PrimaryAction
   theme: Theme
   onTheme: (theme: Theme) => void
-  onOpen: (id: string) => void
-  onPerson: (person: string) => void
   onNotifications: () => void
 }) {
-  const [text, setText] = useState("")
-  const term = text.trim().toLowerCase()
-  const groups = term
-    ? [
-        {
-          label: "Tasks",
-          items: tasks
-            .filter((t) => t.title.toLowerCase().includes(term))
-            .slice(0, 5)
-            .map((t) => ({ key: t.id, label: t.title, hint: t.stage, pick: () => onOpen(t.id) })),
-        },
-        {
-          label: "People",
-          items: PEOPLE.filter((p) => p.toLowerCase().includes(term)).map((p) => ({
-            key: p,
-            label: p,
-            hint: `${tasks.filter((t) => t.assignee === p).length} tasks`,
-            pick: () => onPerson(p),
-          })),
-        },
-      ].filter((group) => group.items.length > 0)
-    : []
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 px-4 @3xl:px-8">
       <div className="relative max-w-md flex-1">
         <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
-          aria-label="Search everything"
-          placeholder="Search tasks and people"
+          type="search"
+          aria-label="Search tasks"
+          placeholder="Search tasks"
           className="pl-9"
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          onKeyDown={(event) => event.key === "Escape" && setText("")}
-          onBlur={() => setText("")}
+          value={search}
+          onChange={(event) => onSearch(event.target.value)}
         />
-        {term && (
-          <div className="absolute inset-x-0 top-full z-30 mt-1 grid gap-2 rounded-lg border bg-popover p-2 text-sm shadow-float">
-            {groups.length === 0 && <p className="p-2 text-muted-foreground">Nothing found for “{text.trim()}”.</p>}
-            {groups.map((group) => (
-              <div key={group.label}>
-                <p className="px-2 py-1 text-xs tracking-label text-faint uppercase">{group.label}</p>
-                {group.items.map((item) => (
-                  <button
-                    key={item.key}
-                    type="button"
-                    // Keeps the input's blur from closing the list before the click lands.
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => {
-                      item.pick()
-                      setText("")
-                    }}
-                    className="flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-muted"
-                  >
-                    {item.label}
-                    <span className="ml-auto text-xs text-muted-foreground">{item.hint}</span>
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
       </div>
-      <Button variant="ghost" size="icon" className="ml-auto" aria-label="Notifications" onClick={onNotifications}>
+      <PrimaryActionButton action={action} className="ml-auto hidden @3xl:inline-flex" />
+      <Button variant="ghost" size="icon" className="ml-auto @3xl:ml-0" aria-label="Notifications" onClick={onNotifications}>
         <BellIcon />
       </Button>
       <DropdownMenu>

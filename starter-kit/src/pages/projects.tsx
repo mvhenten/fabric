@@ -1,24 +1,21 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { getRouteApi } from "@tanstack/react-router"
-import { FolderIcon, SearchIcon } from "lucide-react"
+import { FolderIcon } from "lucide-react"
 import { useState } from "react"
 
-import { PageHeader } from "@/components/page-header.tsx"
 import { RightPanel } from "@/components/right-panel.tsx"
 import { Badge } from "@/components/ui/badge"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
-import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
 
 import { type Project, fetchProjects } from "../api.ts"
 
 const route = getRouteApi("/projects")
 
-// A short list: fewer than 10 items, so it keeps search simple. The search is in the URL,
+// A short list: fewer than 10 items. The top bar's search filters it through the URL,
 // data comes through TanStack Query, and an item opens in the right-hand panel.
 export function Projects() {
   const { q = "" } = route.useSearch()
-  const navigate = route.useNavigate()
   const [open, setOpen] = useState<Project | null>(null)
   const projects = useQuery({
     queryKey: ["projects", q],
@@ -27,17 +24,6 @@ export function Projects() {
   })
   return (
     <>
-      <PageHeader title="Projects" trail={[{ label: "Overview", to: "/" }]} />
-      <div className="relative mb-4 max-w-sm">
-        <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          aria-label="Search projects"
-          placeholder="Search projects"
-          className="pl-9"
-          value={q}
-          onChange={(event) => navigate({ search: { q: event.target.value || undefined }, replace: true })}
-        />
-      </div>
       {projects.isPending ? (
         <div className="grid max-w-2xl gap-2">
           {Array.from({ length: 4 }, (_, i) => (

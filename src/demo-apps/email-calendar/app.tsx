@@ -22,7 +22,7 @@ import {
 } from "lucide-react"
 import { type ComponentType, type ReactNode, useState } from "react"
 
-import type { PrimaryAction } from "@/components/shell/PageHeader"
+import { type PrimaryAction, PrimaryActionButton } from "@/components/shell/PrimaryAction"
 import { Sheet } from "@/components/shell/Sheet"
 import { TabBar } from "@/components/shell/TabBar"
 import { Button } from "@/components/ui/button"
@@ -41,7 +41,7 @@ import { CalendarPage } from "./calendar"
 import { CALENDARS, type CalendarId, EVENTS, fetchUnreadCounts, FOLDERS, type FolderId } from "./data"
 import { ComposePanel, type Draft, MailPage, MailSearch } from "./mail"
 import { NotificationsPanel } from "./notifications"
-import { TopSearch } from "./search"
+import { EventSearch } from "./search"
 import { type Section, useUrlState } from "./url-state"
 
 const FOLDER_ICONS: Record<FolderId, ComponentType<{ className?: string }>> = {
@@ -167,13 +167,15 @@ function App() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 shrink-0 items-center gap-2 px-4 md:px-6">
-          {/* On a phone the one search in the top bar searches the current list. */}
-          {section === "mail" && <MailSearch params={params} navigate={navigate} className="flex-1 md:hidden" />}
-          <TopSearch goTo={goTo} className={cn(section === "mail" && "hidden md:block")} />
-          <Button variant="ghost" size="icon" className="ml-auto" aria-label="Notifications" onClick={() => open({ kind: "notifications" })}>
-            <BellIcon />
-          </Button>
-          <AccountMenu />
+          {/* The one search, for the current section: the open folder, or the calendar. */}
+          {section === "mail" ? <MailSearch params={params} navigate={navigate} className="max-w-md flex-1" /> : <EventSearch goTo={goTo} />}
+          <div className="ml-auto flex items-center gap-2">
+            {section === "mail" && <PrimaryActionButton action={newMessage} className="hidden md:inline-flex" />}
+            <Button variant="ghost" size="icon" aria-label="Notifications" onClick={() => open({ kind: "notifications" })}>
+              <BellIcon />
+            </Button>
+            <AccountMenu />
+          </div>
         </header>
         <main className="min-h-0 flex-1 pb-20 md:pb-0">
           {section === "mail" ? (
@@ -181,7 +183,6 @@ function App() {
               params={params}
               navigate={navigate}
               events={events}
-              newMessage={newMessage}
               onCompose={(draft) => open({ kind: "compose", draft })}
               onFolders={() => open({ kind: "folders" })}
             />

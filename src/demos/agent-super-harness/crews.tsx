@@ -9,6 +9,7 @@ import {
   KanbanItemHandle,
   KanbanOverlay,
 } from "@/components/reui/kanban"
+import { PageHeader } from "@/components/shell/PageHeader"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -16,7 +17,7 @@ import { Progress } from "@/components/ui/progress"
 
 import { PanelSection } from "../right-hand-panel"
 import type { Crew, Task, TaskStatus } from "./data"
-import { Facts, ListRow, PageHeader, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
+import { Facts, ListRow, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
 
 const COLUMNS: TaskStatus[] = ["Open", "Blocked", "Done"]
 
@@ -37,7 +38,6 @@ export function CrewsSection() {
       onBack={() => setLink({ crew: null })}
       list={
         <>
-          <PageHeader trail={[]} title="Crews" />
           <p className="hidden text-sm text-muted-foreground @md:block">A foreman session and the sessions it starts, working toward one goal.</p>
           <ul className="grid gap-1">
             {crews.map((crew) => {
@@ -81,7 +81,7 @@ function CrewBoard({ crew }: { crew: Crew }) {
   const { setCrews, openPanel, panel } = useHarness()
   return (
     <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto px-4 pt-3 pb-24 @md:px-8 @3xl:pt-6 @3xl:pb-8">
-      <PageHeader trail={[["Crews", "crews"]]} title={crew.name}>
+      <PageHeader title={crew.name}>
         <Button variant="secondary" aria-expanded={panel?.kind === "crew"} onClick={() => openPanel({ kind: "crew", id: crew.id })}>
           <PanelRightOpenIcon /> Details and actions
         </Button>

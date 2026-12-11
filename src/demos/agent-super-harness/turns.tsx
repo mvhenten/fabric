@@ -9,7 +9,7 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table"
-import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, PanelLeftCloseIcon, PanelLeftOpenIcon, RotateCwIcon, SearchIcon, XIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, PanelLeftCloseIcon, PanelLeftOpenIcon, RotateCwIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
@@ -21,13 +21,12 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 import { type Turn, ago, fetchTurns, money, number } from "./data"
-import { Facts, PageHeader, ReadSection, StateLabel, useHarness } from "./parts"
+import { Facts, ReadSection, StateLabel, useHarness } from "./parts"
 
 const features = tableFeatures({ columnVisibilityFeature, rowSortingFeature, rowPaginationFeature })
 const PAGE_SIZE = 12
@@ -89,7 +88,6 @@ export function TurnsSection() {
   const active = FACETS.flatMap(([key]) => list(key).map((value) => ({ key, value })))
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-24 @md:gap-5 @md:px-10 @md:pt-8 @md:pb-8">
-      <PageHeader trail={[["Overview", "overview"]]} title="Turns" />
       <div className="flex min-h-0 gap-6">
         {filtersOpen && (
           <aside aria-label="Filters" className="hidden w-52 shrink-0 content-start gap-5 @3xl:grid">
@@ -119,16 +117,6 @@ export function TurnsSection() {
                 <PanelLeftOpenIcon /> Filters
               </Button>
             )}
-            <div className="relative w-full max-w-xs">
-              <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                aria-label="Search turns"
-                placeholder="Search prompts and sessions"
-                className="pl-9"
-                value={search}
-                onChange={(event) => setLink({ tq: event.target.value, page: null })}
-              />
-            </div>
             {active.map(({ key, value }) => (
               <Badge key={key + value} variant="secondary" render={<button type="button" onClick={() => toggle(key, value)} />}>
                 {value} <XIcon />

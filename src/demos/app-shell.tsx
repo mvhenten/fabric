@@ -9,6 +9,7 @@ import {
   MoreHorizontalIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
+  PlusIcon,
   SearchIcon,
   SettingsIcon,
   UserIcon,
@@ -17,6 +18,7 @@ import {
 import { type CSSProperties, useEffect, useRef, useState } from "react"
 
 import { PageHeader } from "@/components/shell/PageHeader"
+import { type PrimaryAction, PrimaryActionButton } from "@/components/shell/PrimaryAction"
 import { resizable, storeCollapsed, storedCollapsed, storedWidth } from "@/components/shell/pane"
 import { TabBar } from "@/components/shell/TabBar"
 import { Button } from "@/components/ui/button"
@@ -43,8 +45,9 @@ const SECTIONS = [
   { label: "Files", icon: FileIcon },
 ]
 
-// The shell every page sits in: a sidebar that collapses to icons, a top
-// bar with search, notifications and the account menu, and a compact page header.
+// The shell every page sits in: a sidebar that collapses to icons, and a top bar with
+// the one search, the primary action, notifications and the account menu. The page
+// header names the open project, the one thing the layout doesn't show.
 // Open, the viewer drags the sidebar's edge to resize it; width and collapsed state persist.
 // The sample answers to its own width: below the md container size it shows the
 // phone layout, with a floating tab bar instead of the sidebar.
@@ -70,6 +73,7 @@ export default function AppShellSample() {
   }, [collapsed])
   const [section, setSection] = useState("Projects")
   const [notifications, setNotifications] = useState(false)
+  const newTask: PrimaryAction = { label: "New task", icon: PlusIcon, onClick: () => {} }
   return (
     <TooltipProvider delay={300}>
       <div className="@container relative h-[560px] wash">
@@ -142,12 +146,13 @@ export default function AppShellSample() {
             <header className="flex h-14 shrink-0 items-center gap-2 px-4 @md:px-10">
               <div className="relative max-w-md flex-1">
                 <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input aria-label="Search" placeholder="Search projects, people and files" className="pl-9" />
+                <Input aria-label="Search Website relaunch" placeholder="Search Website relaunch" className="pl-9" />
               </div>
+              <PrimaryActionButton action={newTask} className="ml-auto hidden @md:inline-flex" />
               <Button
                 variant="ghost"
                 size="icon"
-                className="ml-auto"
+                className="ml-auto @md:ml-0"
                 aria-label="Notifications"
                 onClick={() => setNotifications(true)}
               >
@@ -164,7 +169,7 @@ export default function AppShellSample() {
               </DropdownMenu>
             </header>
             <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-24 @md:px-10 @md:pt-9">
-              <PageHeader trail={[{ label: section }]} title="Website relaunch" />
+              <PageHeader title="Website relaunch" />
               <Tabs defaultValue="board" className="mt-3">
                 <TabsList>
                   <TabsTrigger value="board">Board</TabsTrigger>
@@ -192,6 +197,7 @@ export default function AppShellSample() {
             current: item.label === section,
             onClick: () => setSection(item.label),
           }))}
+          action={newTask}
         />
         {notifications && (
           <RightPanel title="Notifications" onClose={() => setNotifications(false)}>

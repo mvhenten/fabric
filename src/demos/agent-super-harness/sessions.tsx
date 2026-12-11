@@ -1,6 +1,7 @@
-import { ArrowRightLeftIcon, BotIcon, PanelRightOpenIcon, RotateCwIcon, SearchIcon, SendIcon, XIcon } from "lucide-react"
+import { ArrowRightLeftIcon, BotIcon, PanelRightOpenIcon, RotateCwIcon, SendIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
+import { PageHeader } from "@/components/shell/PageHeader"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import { Button } from "@/components/ui/button"
@@ -21,7 +22,7 @@ import { cn } from "cn"
 
 import { PanelSection } from "../right-hand-panel"
 import { type Session, type SessionState, ago, money, number } from "./data"
-import { Facts, ListRow, PageHeader, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
+import { Facts, ListRow, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
 
 const FILTERS: Array<SessionState | "All"> = ["All", "Running", "Needs you", "Failed", "Idle", "Stopped"]
 const SPEAKER = { you: "You", agent: "Agent", tool: "Tool", foreman: "Foreman" }
@@ -44,17 +45,6 @@ export function SessionsSection() {
       onBack={() => setLink({ session: null })}
       list={
         <>
-          <PageHeader trail={[]} title="Sessions" />
-          <div className="relative">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              aria-label="Search sessions"
-              placeholder="Search sessions"
-              className="pl-9"
-              value={search}
-              onChange={(event) => setLink({ q: event.target.value })}
-            />
-          </div>
           <div role="group" aria-label="Filter by state" className="flex flex-wrap gap-1">
             {FILTERS.map((state) => (
               <Button
@@ -144,7 +134,7 @@ function SessionView({ session }: { session: Session }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 pt-3 @md:px-8 @3xl:pt-6">
-        <PageHeader trail={[["Sessions", "sessions"]]} title={session.title}>
+        <PageHeader title={session.title}>
           <Button
             variant="secondary"
             aria-expanded={panel?.kind === "session"}

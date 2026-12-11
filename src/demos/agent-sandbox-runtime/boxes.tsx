@@ -9,7 +9,7 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table"
-import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, PanelLeftCloseIcon, PanelLeftOpenIcon, SearchIcon, XIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, PanelLeftCloseIcon, PanelLeftOpenIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
@@ -22,7 +22,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -135,16 +134,6 @@ export function Boxes({ params }: { params: URLSearchParams }) {
               <PanelLeftOpenIcon /> Filters
             </Button>
           )}
-          <div className="relative w-full max-w-xs">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              aria-label="Search boxes"
-              placeholder="Search by box, task, repository or persona"
-              className="pl-9"
-              value={query.search}
-              onChange={(event) => navigate({ q: event.target.value, page: null })}
-            />
-          </div>
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="secondary" className="ml-auto" />}>
               <Columns3Icon /> Columns

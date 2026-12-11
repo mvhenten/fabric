@@ -14,7 +14,6 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import { PageHeader } from "@/components/shell/PageHeader"
 import { TabBar } from "@/components/shell/TabBar"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -33,12 +32,12 @@ import { Settings, applyTheme } from "./settings"
 
 type SectionId = "overview" | "hosts" | "boxes" | "settings"
 
-const SECTIONS: Array<{ id: SectionId; label: string; icon: LucideIcon; title: string }> = [
-  { id: "overview", label: "Overview", icon: HomeIcon, title: "Overview" },
-  { id: "hosts", label: "Hosts", icon: ServerIcon, title: "Hosts" },
-  { id: "boxes", label: "Boxes", icon: BoxIcon, title: "Boxes and sessions" },
+const SECTIONS: Array<{ id: SectionId; label: string; icon: LucideIcon }> = [
+  { id: "overview", label: "Overview", icon: HomeIcon },
+  { id: "hosts", label: "Hosts", icon: ServerIcon },
+  { id: "boxes", label: "Boxes", icon: BoxIcon },
 ]
-const SETTINGS = { id: "settings" as const, label: "Settings", icon: SettingsIcon, title: "Settings" }
+const SETTINGS = { id: "settings" as const, label: "Settings", icon: SettingsIcon }
 const ALL = [...SECTIONS, SETTINGS]
 
 const client = new QueryClient({
@@ -58,14 +57,13 @@ export default function AgentSandboxRuntime() {
 const go = (section: SectionId) => navigate({ section: section === "overview" ? null : section }, true, true)
 
 // The app shell: a sidebar that collapses Outlook-style, a top bar with search,
-// notifications and the account menu, a compact page header, and one right-hand panel
-// at a time. Below the md container size, a floating tab bar replaces the sidebar.
+// notifications and the account menu, and one right-hand panel at a time. No page
+// header: the sidebar already names the section. Below the md container size, a floating tab bar replaces the sidebar.
 function Shell() {
   const params = useUrl()
   const section = ALL.find((s) => s.id === params.get("section")) ?? SECTIONS[0]
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem("fabric-sidebar") === "collapsed")
   const [panel, setPanel] = useState<"notifications" | "help" | null>(null)
-  const [search, setSearch] = useState("")
   const box = params.get("box")
 
   // Only one right-hand panel is open at a time: picking a box closes help or notifications.
@@ -124,23 +122,23 @@ function Shell() {
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex h-14 shrink-0 items-center gap-2 px-4 @md:px-10">
-            <form
-              role="search"
-              className="relative max-w-md flex-1"
-              onSubmit={(event) => {
-                event.preventDefault()
-                navigate({ section: "boxes", q: search }, true, true)
-              }}
-            >
+            {/* The one search. Settings searches the settings; anywhere else it searches
+                the boxes, and typing there moves to the Boxes section. */}
+            <div role="search" className="relative max-w-md flex-1">
               <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                aria-label="Search boxes and sessions"
-                placeholder="Search boxes, tasks and repositories"
+                type="search"
+                aria-label={section.id === "settings" ? "Search settings" : "Search boxes"}
+                placeholder={section.id === "settings" ? "Search settings" : "Search boxes, tasks and repositories"}
                 className="pl-9"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                value={params.get("q") ?? ""}
+                onChange={(event) =>
+                  section.id === "settings" || section.id === "boxes"
+                    ? navigate({ q: event.target.value, page: null })
+                    : navigate({ section: "boxes", q: event.target.value }, true, true)
+                }
               />
-            </form>
+            </div>
             <Button
               variant="ghost"
               size="icon"
@@ -162,11 +160,10 @@ function Shell() {
             </DropdownMenu>
           </header>
           <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-24 @md:px-10 @md:pt-7 @md:pb-10">
-            <PageHeader trail={[{ label: "Sandbox runtime", onClick: () => go("overview") }]} title={section.title} className="mb-3 @md:mb-6" />
             {section.id === "overview" && <Overview onHelp={() => openPanel("help")} />}
             {section.id === "hosts" && <Hosts params={params} onHelp={() => openPanel("help")} />}
             {section.id === "boxes" && <Boxes params={params} />}
-            {section.id === "settings" && <Settings />}
+            {section.id === "settings" && <Settings search={params.get("q") ?? ""} />}
           </main>
         </div>
       </div>
