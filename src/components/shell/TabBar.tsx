@@ -2,7 +2,7 @@ import type { ComponentType } from "react"
 
 import { cn } from "cn"
 
-import type { PrimaryAction } from "./PageHeader"
+import type { PrimaryAction } from "./PrimaryAction"
 
 export type Tab = {
   label: string
@@ -19,7 +19,7 @@ const tabClass =
 // The floating tab bar that replaces the sidebar on phones and portrait tablets. It is
 // fixed just above the bottom edge whatever the content's height, so the content keeps
 // bottom padding to clear it. The caller hides it from the width where the sidebar
-// shows, through className. On a phone it also holds the page's primary action, the
+// shows, through className. On a phone it also holds the app's primary action, the
 // last item in the bar.
 export function TabBar({ tabs, action, className }: { tabs: Tab[]; action?: PrimaryAction; className: string }) {
   return (

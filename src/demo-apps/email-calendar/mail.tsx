@@ -18,7 +18,6 @@ import {
 import { useState } from "react"
 
 import type { CalendarEvent } from "@/components/reui/event-calendar/event-calendar-types"
-import { PageHeader, type PrimaryAction } from "@/components/shell/PageHeader"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -79,12 +78,10 @@ export function MailPage({
   params,
   navigate,
   events,
-  newMessage,
   onCompose,
   onFolders,
 }: UrlState & {
   events: CalendarEvent<EventData>[]
-  newMessage: PrimaryAction
   onCompose: (draft: Draft) => void
   onFolders: () => void
 }) {
@@ -95,7 +92,7 @@ export function MailPage({
         aria-label="Messages"
         className={cn("flex min-h-0 w-full flex-col md:w-[22rem] md:shrink-0 lg:w-[26rem]", selected && "hidden md:flex")}
       >
-        <MessageList params={params} navigate={navigate} newMessage={newMessage} onCompose={onCompose} onFolders={onFolders} />
+        <MessageList params={params} navigate={navigate} onCompose={onCompose} onFolders={onFolders} />
       </section>
       <section
         aria-label="Reading pane"
@@ -120,10 +117,9 @@ export function MailPage({
 function MessageList({
   params,
   navigate,
-  newMessage,
   onCompose,
   onFolders,
-}: UrlState & { newMessage: PrimaryAction; onCompose: (draft: Draft) => void; onFolders: () => void }) {
+}: UrlState & { onCompose: (draft: Draft) => void; onFolders: () => void }) {
   const folder = (params.get("folder") ?? "inbox") as FolderId
   const query: MailQuery = {
     folder,
@@ -137,20 +133,17 @@ function MessageList({
   const result = useQuery({ queryKey: ["messages", query], queryFn: () => fetchMessages(query), placeholderData: keepPreviousData })
   const data = result.data
   const filtered = query.search !== "" || query.filter !== "all"
-  // Rule 2: a folder with fewer than 10 messages skips search and filters, and keeps sorting.
+  // Rule 2: a folder with fewer than 10 messages skips the filters, and keeps sorting.
   const small = data !== undefined && !filtered && data.counts.all < 10
   const pages = data ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : 1
 
   return (
     <>
       <div className="grid gap-3 px-4 pt-2 pb-3 md:px-6">
-        <PageHeader trail={[{ label: "Northwind" }, { label: "Mail" }]} title={label} action={newMessage} />
-        {/* On a phone the top bar searches this list. */}
-        {!small && <MailSearch params={params} navigate={navigate} className="hidden md:block" />}
         <div className="flex flex-wrap items-center gap-2">
-          {/* On wider screens the sidebar lists the folders. */}
-          <Button variant="secondary" size="sm" className="md:hidden" onClick={onFolders}>
-            <FolderIcon /> Folders
+          {/* On wider screens the sidebar lists the folders. On a phone this button names the open one. */}
+          <Button variant="secondary" size="sm" className="md:hidden" aria-label={`Folders, ${label} open`} onClick={onFolders}>
+            <FolderIcon /> {label}
           </Button>
           {!small && (
             <Tabs value={query.filter} onValueChange={(value) => navigate({ filter: value === "all" ? null : value, page: null })}>
@@ -266,7 +259,7 @@ function MessageRow({ message: m, folder, current, onSelect }: { message: Messag
   )
 }
 
-// Search in the current folder. On a phone it sits in the top bar.
+// The top bar's search in mail: it searches the open folder.
 export function MailSearch({ params, navigate, className }: UrlState & { className?: string }) {
   const folder = (params.get("folder") ?? "inbox") as FolderId
   const label = FOLDERS.find((f) => f.id === folder)!.label

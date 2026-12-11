@@ -14,7 +14,7 @@ test("phones get a floating tab bar instead of the sidebar", async ({ page, isMo
   await page.goto("/")
   await expect(page.getByRole("button", { name: "Collapse the sidebar" })).toBeHidden()
   await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Projects" }).click()
-  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible()
+  await expect(page).toHaveURL(/\/projects/)
 })
 
 test("the search lives in the link, and an item opens in the right-hand panel", async ({ page }) => {
