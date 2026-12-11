@@ -1,6 +1,6 @@
 ---
 title: "Table view"
-description: "The read-only default table, built on TanStack Table: server-side search, sort and paging, pinned header and row numbers."
+description: "The read-only default table, built on TanStack Table, with a pinned header and row numbers."
 sidebar:
   order: 4
 ---
@@ -18,12 +18,10 @@ A read-only table, and the default for every table. We build it ourselves on Tan
 
 ## How it works
 
-- Search, filters and sorting run on the server (rule 2).
 - With more than five or six columns, users can show and hide columns.
 - A table too wide for its layout scrolls on its own, not the page.
 - The header row stays pinned when users scroll down.
 - When users scroll sideways, the row number column stays pinned, and the other columns scroll.
-- A selected row opens in the right-hand panel.
 
 ## Do
 
@@ -32,5 +30,4 @@ A read-only table, and the default for every table. We build it ourselves on Tan
 
 ## Don't
 
-- Edit inside cells.
 - Pin the first data column on sideways scrolls.

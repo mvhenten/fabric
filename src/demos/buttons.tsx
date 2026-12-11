@@ -6,8 +6,7 @@ import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
 // One primary button per area; every other action is secondary. Red is only for
-// one-way actions, which ask for the item's name first (rule 13). A control the user
-// can't use stays visible, disabled, with its reason (rule 15).
+// one-way actions.
 export default function ButtonsSample() {
   const name = "Website relaunch"
   const [confirming, setConfirming] = useState(false)

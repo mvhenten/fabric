@@ -1,6 +1,6 @@
 ---
 title: "App shell"
-description: "The shell every page sits in: a collapsible sidebar that owns the left edge, full height with the logo, name and collapse button at its top; a top bar to its right with search, notifications and account menu; a compact page header with breadcrumbs; and no decorative lines between them."
+description: "The shell every page sits in: a collapsible sidebar, a top bar with search, notifications and account menu, and a compact page header with breadcrumbs."
 sidebar:
   order: 1
 ---
@@ -11,36 +11,24 @@ import AppShell from "../../../demos/app-shell";
 
 The sample answers to its own width. Make the window narrow to see the phone layout with its floating tab bar.
 
-Every page sits inside the same shell. Two rules shape it.
-
-**The sidebar owns the left edge.** The left sidebar runs the full height of the window, from the very top. The top bar sits to the right of the sidebar and never stretches over it. The logo, the product name and the collapse button live at the top of the sidebar itself. The recall dashboard is the reference.
-
-**No decorative separators.** No line, border or divider splits the sidebar, the top bar and the content, or one section from the next. White space and type hierarchy do that. A line is allowed only where it does a job, such as the resize handle on a pane's edge (see [No decorative separators](/rules/no-decorative-separators/)).
+Every page sits inside the same shell. These rules shape it: [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/), [No decorative separators](/rules/no-decorative-separators/), [Collapsible, resizable panes](/rules/resizable-panes/) and [Phones and tablets](/rules/phones-and-tablets/).
 
 ## Sidebar
 
-- The left sidebar runs the full height of the window and lists the top-level sections.
-- Its top holds the logo, the product name and the collapse button. Collapsed, the logo is gone and the expand button is the first icon at the very top.
-- It collapses Outlook-style to a narrow strip of icons. Hovering an icon shows its name.
-- Open, it resizes when the viewer drags its right edge, or uses the arrow keys on that edge.
-- It remembers its width and whether it is collapsed, per viewer, across pages and visits (see [Collapsible, resizable panes](/rules/resizable-panes/)).
+- The left sidebar lists the top-level sections.
+- Collapsed to icons, hovering an icon shows its name.
 - It starts open on laptop and desktop.
 - A settings link sits at its bottom left.
-- Phones and portrait tablets replace it with a floating tab bar (see [Phones and tablets](/rules/phones-and-tablets/)).
 
 ## Top bar
 
-- The top bar starts at the sidebar's right edge and spans the rest of the width. It never covers the sidebar.
-- No line sits under it; the content starts below it with white space.
 - The top bar holds search, notifications and the account menu.
 - Notifications open a right-hand panel (see [Notifications](/components/notifications/)).
 - The account menu links to preferences, the same page as the sidebar's settings link.
 
 ## Right-hand panels
 
-Only one right-hand panel is open at a time. Opening the notifications panel closes the edit overlay, and the other way round. Nothing is lost, because edits save as the user makes them (rule 4).
-
-Every pane beside the content collapses and resizes: the sidebar, a page's section list and the right-hand panel. Each remembers its width and collapsed state per viewer (see [Collapsible, resizable panes](/rules/resizable-panes/)).
+Only one right-hand panel is open at a time. Opening the notifications panel closes the edit overlay, and the other way round.
 
 ## Page header
 
@@ -58,8 +46,8 @@ Breadcrumbs follow Carbon's breadcrumb guidance.
 
 ## Preferences
 
-Account-wide and user preferences have their own page: a simple left sidebar of categories and an overview. It uses the Settings layout, and has its own search for settings.
+Account-wide and user preferences have their own page: a simple left sidebar of categories and an overview. It uses the Settings layout.
 
 ## Where recall's shell differs
 
-The shell's look and sizes come from the recall dashboard: a sidebar that starts at 248px and collapses to 76px, pill-shaped navigation items, and content padded 16px on phones and 40px from md up. Where recall breaks the tenets, the tenets win, so this shell drops three things recall has. Recall's Command-K quick switcher goes, because search has no Command-K palette. Recall's toaster goes, because errors never appear as toasts. Recall's phone top bar with a navigation sheet goes, because phones get a floating tab bar.
+The shell's look and sizes come from the recall dashboard: a sidebar that starts at 248px and collapses to 76px, pill-shaped navigation items, and content padded 16px on phones and 40px from md up. This shell drops three things recall has: its Command-K quick switcher, its toaster, and its phone top bar with a navigation sheet.

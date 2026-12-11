@@ -17,8 +17,8 @@ import { Textarea } from "@/components/ui/textarea"
 type Turn = { id: string; from: "you" | "agent"; text: string }
 
 const FIRST: Turn[] = [
-  { id: "1", from: "you", text: "Which pages use the Table layout?" },
-  { id: "2", from: "agent", text: "Projects, People and Invoices. Each has more than ten rows and a filter panel." },
+  { id: "1", from: "you", text: "Which projects are over budget?" },
+  { id: "2", from: "agent", text: "Billing revamp and Search cleanup. Both went over budget this month." },
 ]
 
 // Every chat or agent interface uses the AI Elements that ship inside shadcn/ui:
@@ -32,7 +32,7 @@ export default function ChatSample() {
     setTurns((all) => [
       ...all,
       { id, from: "you", text: draft },
-      { id: `${id}-reply`, from: "agent", text: "This sample has no agent behind it, so it only echoes: " + draft },
+      { id: `${id}-reply`, from: "agent", text: "I can't look that up yet. You asked: " + draft },
     ])
     setDraft("")
   }
@@ -68,7 +68,7 @@ export default function ChatSample() {
       >
         <Textarea
           aria-label="Message"
-          placeholder="Ask about the design system"
+          placeholder="Ask about your projects"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {

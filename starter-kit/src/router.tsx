@@ -9,7 +9,7 @@ const rootRoute = createRootRoute({ component: Shell })
 
 const overviewRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", component: Overview })
 
-// The search box lives in the URL, so a shared link opens the same list (rule 8).
+// The search box lives in the URL, so a shared link opens the same list.
 const projectsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/projects",

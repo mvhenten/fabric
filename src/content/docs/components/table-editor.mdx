@@ -1,6 +1,6 @@
 ---
 title: "Table editor"
-description: "The spreadsheet-style grid on ReUI's Data Grid, for screens that need data-sheet work; each cell edit saves at once."
+description: "The spreadsheet-style grid on ReUI's Data Grid, for screens that need data-sheet work."
 sidebar:
   order: 5
 ---
@@ -8,6 +8,8 @@ import Sample from "../../../components/Sample.astro";
 import TableEditor from "../../../demos/table-editor";
 
 <Sample file="table-editor"><TableEditor client:only="react" /></Sample>
+
+Enter a quantity over 99 to see a failed save.
 
 ReUI's Data Grid is installed with the shadcn CLI: `npx shadcn@latest add @reui/data-grid`, with `"@reui": "https://reui.io/r/{name}.json"` under `registries` in `components.json`.
 
@@ -18,7 +20,6 @@ A spreadsheet-style grid where users edit cells in place. We use ReUI's Data Gri
 
 ## How it works
 
-- Each cell edit saves at once, as one atomic change (rule 4).
 - Errors show on the cell, with a retry.
 
 ## Do

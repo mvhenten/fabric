@@ -221,7 +221,7 @@ export default function AppShellSample() {
         </nav>
         {notifications && (
           <RightPanel title="Notifications" onClose={() => setNotifications(false)}>
-            <p className="text-sm text-muted-foreground">See the Notifications component for the full panel.</p>
+            <p className="text-sm text-muted-foreground">You're all caught up.</p>
           </RightPanel>
         )}
       </div>

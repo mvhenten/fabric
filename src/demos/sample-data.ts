@@ -1,5 +1,5 @@
 // Made-up data for the samples, and a pretend server that searches, filters, sorts and
-// pages it, the way a real API does (rule 2).
+// pages it, the way a real API does.
 export type Project = {
   id: number
   name: string

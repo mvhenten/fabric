@@ -29,7 +29,7 @@ type Harness = {
   setSessions: (update: (all: Session[]) => Session[]) => void
   crews: Crew[]
   setCrews: (update: (all: Crew[]) => Crew[]) => void
-  // What the link holds (rule 8): the section, the selected item, search, filters, sort and page.
+  // What the link holds: the section, the selected item, search, filters, sort and page.
   link: URLSearchParams
   setLink: (patch: Record<string, string | null>) => void
   go: (section: Section, patch?: Record<string, string | null>) => void

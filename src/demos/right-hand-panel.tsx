@@ -39,7 +39,7 @@ export function PanelSection({
         Object.entries(fields).map(([name, value]) => (
           <Field key={name}>
             <FieldLabel htmlFor={`field-${name}`}>{name}</FieldLabel>
-            {/* Each field saves on its own when it loses focus (rule 4). */}
+            {/* Each field saves on its own when it loses focus. */}
             <Input
               id={`field-${name}`}
               defaultValue={value}

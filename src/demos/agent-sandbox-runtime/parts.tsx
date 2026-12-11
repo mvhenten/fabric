@@ -6,7 +6,7 @@ import { cn } from "cn"
 
 import { type BoxState, type HostState, NOW } from "./data"
 
-// The link holds the section, view, search, filters, sort, page and selected item (rule 8).
+// The link holds the section, view, search, filters, sort, page and selected item.
 // Panels such as notifications and help stay out of it.
 const listeners = new Set<() => void>()
 const subscribe = (listener: () => void) => {
@@ -98,7 +98,7 @@ export function Facts({ items }: { items: Array<[string, React.ReactNode]> }) {
   )
 }
 
-// A titled group of data with a one-line description, divided by a thin separator.
+// A titled group of data with a one-line description.
 export function Section({
   title,
   description,

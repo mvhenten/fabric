@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-From ui-tenets, version 5. We pick a page's layout first, from the shape of its data (rule 20).
+From ui-tenets, version 5.
 
 ## Dashboard
 
@@ -20,7 +20,6 @@ Do:
 - Show an empty state on each tile with no data.
 
 Don't:
-- Edit data on the dashboard.
 - Fill it with every metric you have.
 
 ## Three-column
@@ -37,7 +36,6 @@ Do:
 
 Don't:
 - Put more than a few fields in each list row.
-- Edit in the item column: edits open the right-hand overlay.
 
 ## Table
 
@@ -47,12 +45,9 @@ A collapsible filter panel on the left, and a large table on the right.
 **Don't use it** for fewer than 10 items (use a simple sorted list or Cards), or for work that moves through stages (use Board).
 
 Do:
-- Run search, filters and sorting on the server, with page navigation (rule 2).
 - Show active filters, with a way to clear them.
-- Open an item's detail and editing in the right-hand overlay.
 
 Don't:
-- Edit inside cells, unless the page uses the table editor.
 - Show columns that no one sorts or compares; put them in the detail.
 
 See [Table view](/components/table-view/), [Filter panel and facets](/components/filter-panel/) and [Table editor](/components/table-editor/).
@@ -66,12 +61,11 @@ Columns of cards that move through stages, like Kanban or Scrum. The same cards 
 
 Do:
 - Keep the same filters across all four views.
-- Let users drag cards between columns and bars along the Gantt chart; each move saves at once.
+- Let users drag cards between columns and bars along the Gantt chart.
 - Use the Gantt chart for progress over time, and the calendar for dated items.
 
 Don't:
 - Put more than a title and a few key fields on a card.
-- Type into a card: field edits open the right-hand overlay.
 
 See [Board](/components/board/), [Gantt chart](/components/gantt/) and [Calendar](/components/calendar/).
 
@@ -88,21 +82,18 @@ Do:
 
 Don't:
 - Make cards that differ in size or layout.
-- Edit on the card: edits open the right-hand overlay.
 
 ## Detail page
 
 One item shown full width, its data grouped into sections.
 
-**Use it** only when one item is too complex for the right-hand panel (rule 21).
+**Use it** only when one item is too complex for the right-hand panel.
 **Don't use it** when the item fits in the right-hand panel, or when users move between items quickly (use Three-column).
 
 Do:
-- Give each section its own edit button (rule 3).
 - Use tabs when the item has several views.
 
 Don't:
-- Edit in place on the page.
 - Put every field in one long section.
 
 ## Settings
@@ -110,16 +101,13 @@ Don't:
 A left list of categories and a form area on the right.
 
 **Use it** for preferences and configuration.
-**Don't use it** for the first setup of a new item (use a wizard, rule 6).
+**Don't use it** for the first setup of a new item (use a [wizard](#wizard)).
 
 Do:
-- Save each setting the moment the user changes it (rule 4).
 - Offer a search that finds a setting and jumps straight to it.
-- Show a disabled setting with its reason (rule 15).
 
 Don't:
 - Add a "save all" button.
-- Hide settings the user cannot change.
 
 ## Wizard
 

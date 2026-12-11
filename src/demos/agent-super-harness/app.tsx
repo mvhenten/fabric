@@ -49,7 +49,7 @@ const client = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false } },
 })
 
-// The link holds what the user sees (rule 8). Open panels never go in it.
+// The link holds what the user sees. Open panels never go in it.
 function useLink() {
   const [link, setLinkState] = useState(() => new URLSearchParams(window.location.search))
   const setLink = (patch: Record<string, string | null>) => {

@@ -57,7 +57,7 @@ export default function BoardSample() {
       </Kanban>
       {open && (
         <RightPanel title={open.title} onClose={() => setOpen(null)}>
-          <PanelSection title="Card" description="What the card is and who owns it." fields={{ Title: open.title, Owner: open.owner }} onSave={() => {}} />
+          <PanelSection title="Task" description="What the task is and who owns it." fields={{ Title: open.title, Owner: open.owner }} onSave={() => {}} />
         </RightPanel>
       )}
     </div>

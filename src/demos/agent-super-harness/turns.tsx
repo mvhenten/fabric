@@ -51,7 +51,7 @@ const FACETS: Array<[Facet, "state" | "model", string]> = [
 ]
 
 // Turns: every turn of every session in the Table layout. The pretend server searches,
-// filters, sorts and pages; all of it sits in the link (rule 8).
+// filters, sorts and pages; all of it sits in the link.
 export function TurnsSection() {
   const { link, setLink, openPanel } = useHarness()
   const [filtersOpen, setFiltersOpen] = useState(true)

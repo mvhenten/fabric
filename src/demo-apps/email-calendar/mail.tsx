@@ -469,7 +469,7 @@ export function ComposePanel({ draft, onChange, onSent }: { draft: Draft; onChan
           {submitted && toError ? (
             <FieldError>{toError}</FieldError>
           ) : (
-            <FieldDescription>One email address. Try one ending in .invalid to see a send error.</FieldDescription>
+            <FieldDescription>One email address.</FieldDescription>
           )}
         </Field>
         <Field data-invalid={submitted && subjectError !== null}>

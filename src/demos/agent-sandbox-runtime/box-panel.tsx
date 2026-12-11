@@ -31,7 +31,7 @@ import { Facts, Section, StatePill, ago, clock, dateTime, navigate, number, perc
 const TABS = ["overview", "snapshots", "logs"] as const
 type Tab = (typeof TABS)[number]
 
-// A selected box opens here, from the boxes table or a host's list (rule 21). The panel
+// A selected box opens here, from the boxes table or a host's list. The panel
 // opens read-only; its sections don't fit a laptop screen, so they sit in tabs. The
 // chosen tab goes into the link, so a shared link opens the same view.
 export function BoxPanel({ id, tab, onClose }: { id: string; tab: string | null; onClose: () => void }) {
@@ -82,7 +82,7 @@ export function BoxPanel({ id, tab, onClose }: { id: string; tab: string | null;
   )
 }
 
-// Why a box can't take an action right now, or null when it can (rule 15).
+// Why a box can't take an action right now, or null when it can.
 function blocked(box: Box) {
   const host = HOSTS.find((h) => h.id === box.host)!
   if (host.state === "Unreachable") return `${host.id} is not answering, so this box can't take commands.`
@@ -199,7 +199,7 @@ function Overview({ box, onDestroyed }: { box: Box; onDestroyed: () => void }) {
   )
 }
 
-// Destroying is one-way, so the user types the box's name first (rule 13). It happens
+// Destroying is one-way, so the user types the box's name first. It happens
 // right here in the panel, with no modal.
 function Destroy({ box, onDestroyed }: { box: Box; onDestroyed: () => void }) {
   const client = useQueryClient()

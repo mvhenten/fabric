@@ -32,7 +32,7 @@ const errorsOf = (draft: Draft) => ({
         : null,
 })
 
-// Creating a task is a full-screen wizard (rule 6). Users move freely between steps;
+// Creating a task is a full-screen wizard. Users move freely between steps;
 // Create stays disabled, with its reason, until every step is valid. Exit throws the
 // draft away at once.
 export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => void; onExit: () => void }) {
@@ -49,7 +49,7 @@ export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => 
   })
   const errors = errorsOf(draft)
   const blocking = Object.entries(errors).filter(([, error]) => error !== null)
-  // A step shows its errors only once the user has moved past it (rule 11).
+  // A step shows its errors only once the user has moved past it.
   const shown = (index: 0 | 2) => (visited.has(index + 1) || visited.has(3) ? errors[index] : null)
   const go = (index: number) => {
     setVisited((seen) => new Set(seen).add(index))

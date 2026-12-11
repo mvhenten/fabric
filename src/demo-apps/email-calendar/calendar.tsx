@@ -20,7 +20,7 @@ const isoDay = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`
 
 // The week calendar is ReUI's Event Calendar, as it comes. Dragging or resizing an
-// event saves at once (rule 3); a selected event opens in the right-hand panel.
+// event saves at once; a selected event opens in the right-hand panel.
 export function CalendarPage({
   params,
   navigate,
@@ -117,7 +117,7 @@ function EventPanel({
         </div>
         <p className="text-sm">{when(event)}</p>
       </section>
-      {/* Each field saves on its own as the user leaves it (rule 4). */}
+      {/* Each field saves on its own as the user leaves it. */}
       <PanelSection
         key={`${event.id}-details`}
         title="Details"
