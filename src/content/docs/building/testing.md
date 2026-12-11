@@ -5,18 +5,18 @@ sidebar:
   order: 2
 ---
 
-Matthijs prefers the test runner built into Node.js over Vitest. We use two tools:
+Matthijs prefers the test runner built into Node.js over Vitest, so we don't use Vitest. We use two tools:
 
 - **`node:test`** for logic: formatting, parsing, selection rules, query keys, anything in a plain `.ts` file.
 - **Playwright** for browser behaviour: the shell, panels, forms, drag and drop, themes, phone layouts.
 
-We don't use Vitest. The [starter kit](/building/starter-kit/) ships with both tools set up.
+The [starter kit](/building/starter-kit/) ships with both set up.
 
 ## What node:test does with TypeScript
 
-Node runs `.ts` files as they are, with no build step and no loader. It strips the types and runs what is left. This is on by default from Node 22.18 and 23.6. The checks below ran on Node 26.13.1.
+Node runs `.ts` files as they are, with no build step and no loader: it strips the types and runs what is left. This is on by default from Node 22.18 and 23.6. The checks below ran on Node 26.13.1.
 
-Three things follow from how Node strips types:
+Three things follow from that:
 
 - Import with the real extension: `import { describeChange } from "./format.ts"`. Vite reads these imports too, so app code and tests share them. Set `allowImportingTsExtensions` in `tsconfig.json`.
 - Only syntax that can be erased works. Enums, namespaces and constructor parameter properties fail. Set `erasableSyntaxOnly` so the type checker catches them first.
@@ -46,11 +46,11 @@ TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".tsx"
 
 Node has no DOM either: there is no `document` or `window`.
 
-Both can be added, and we checked that it works. A loader such as `tsx` compiles JSX (`node --import tsx --test`). `@happy-dom/global-registrator` puts a fake DOM on the global object; register it before React DOM loads, so the test imports React DOM and Testing Library with `await import()` after the call. With `@testing-library/react`, a render-and-find test then passes.
+Both can be added, and we checked that this works. A loader such as `tsx` compiles JSX (`node --import tsx --test`). `@happy-dom/global-registrator` puts a fake DOM on the global object; register it before React DOM loads, so the test imports React DOM and Testing Library with `await import()` after the call. With `@testing-library/react`, a render-and-find test then passes.
 
-We still don't test components that way. A fake DOM has no layout, so sizes and positions read as zero. It has no real pointer events, so drag and drop (ReUI's board and Gantt) and Base UI's positioned popups don't behave as they do in a browser. It doesn't apply Tailwind's CSS, media queries or container queries, so it can't see the phone layout or the dark theme. Those are the behaviours that break, and only a browser shows them.
+We still don't test components that way. A fake DOM has no layout, so sizes and positions read as zero. It has no real pointer events, so drag and drop (ReUI's board and Gantt) and Base UI's positioned popups behave differently than in a browser. It doesn't apply Tailwind's CSS, media queries or container queries, so it can't see the phone layout or the dark theme. Those are the behaviours that break, and only a browser shows them.
 
-So the rule is simple. Keep logic out of components, in `.ts` files, and test it with node:test. Test what the user sees and does in a real browser with Playwright.
+So keep logic out of components, in `.ts` files, and test it with node:test. Test what the user sees and does in a real browser, with Playwright.
 
 ## Playwright
 
@@ -82,7 +82,7 @@ test("the search lives in the link, and an item opens in the right-hand panel", 
 })
 ```
 
-Playwright also has component testing, but it is still marked experimental and brings its own build. Tests against the running app cover the same ground without it.
+Playwright's component testing is still marked experimental and brings its own build. Tests against the running app cover the same ground.
 
 ## Commands
 

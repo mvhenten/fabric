@@ -9,7 +9,7 @@ import Wizard from "../../../demos/wizard";
 
 <Sample file="wizard"><Wizard client:only="react" /></Sample>
 
-Jump to Review, then back to Project: the step list marks the errors, and Create stays disabled with its reason.
+Jump to Review, then back to Project. The step list marks the errors, and Create stays disabled with its reason.
 
 **Use it** to create an item, for onboarding, and for any flow with several steps or complex choices.
 **Don't use it** to edit an existing item (use the right-hand overlay), or for a single short form.
@@ -22,19 +22,9 @@ Jump to Review, then back to Project: the step list marks the errors, and Create
 - A step the user can skip is marked "Optional".
 - Users move forward and back freely, and can jump to any step at any time.
 - A step that needs earlier choices shows a skeleton of its content, or says which step to finish first.
-- A step holds at most three form fields, grouped together. For example: a project's name, its repository and its description.
+- A step holds at most three form fields that belong together, such as a project's name, repository and description.
 - The last step always shows a summary of every choice, with a Create button.
 - Create stays disabled, with the reason, until every required step is valid.
 - After Create, the user lands on the list the item belongs to and sees it appear there: a skeleton card in Cards, a new row in a table, the item in place on a calendar.
 - Exit closes the wizard at once, with no confirmation, and throws the draft away.
 - On a phone, the top shows "Step 2 of 4". Tapping it opens the full step list in a sheet.
-
-## Do
-
-- Keep steps short, with at most three fields each.
-- Let users move between steps without friction.
-
-## Don't
-
-- Ask for confirmation on Exit.
-- Lock users into a fixed order of steps.
