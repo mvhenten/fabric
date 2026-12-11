@@ -40,7 +40,7 @@ export default function NotificationsSample() {
                   </Button>
                 </div>
                 {cards.map((same) => (
-                  <article key={same[0].id} className="grid gap-2 rounded-md border bg-background p-3 text-sm data-[read=true]:opacity-60" data-read={same.every((n) => n.read)}>
+                  <article key={same[0].id} className="grid gap-2 rounded-md bg-background p-3 text-sm shadow-xs data-[read=true]:opacity-60" data-read={same.every((n) => n.read)}>
                     <p>
                       {same[0].text} {same.length > 1 && <Badge variant="secondary">{same.length}×</Badge>}
                     </p>

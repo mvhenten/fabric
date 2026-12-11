@@ -90,7 +90,7 @@ export function MailPage({
       </section>
       <section
         aria-label="Reading pane"
-        className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto bg-card md:rounded-tl-2xl", !selected && "hidden md:block")}
+        className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto", !selected && "hidden md:block")}
       >
         {selected ? (
           <ReadingPane id={selected} navigate={navigate} events={events} onCompose={onCompose} />
@@ -391,7 +391,7 @@ function ReadingPane({
       </header>
 
       {invite && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border p-4" style={{ "--c": invite.color } as React.CSSProperties}>
+        <div className="flex flex-wrap items-center gap-3 rounded-xl bg-card p-4 shadow-soft" style={{ "--c": invite.color } as React.CSSProperties}>
           <span className="flex size-9 items-center justify-center rounded-lg tint"><CalendarDaysIcon className="size-4" /></span>
           <div className="min-w-0 flex-1 text-sm">
             <p className="font-medium">{invite.title}</p>

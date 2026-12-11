@@ -49,7 +49,7 @@ export function NotificationsPanel({
                   .map((note) => (
                     <div
                       key={note.id}
-                      className={cn("grid gap-2 rounded-lg border bg-card p-3 text-sm shadow-soft", read.has(note.id) && "opacity-60")}
+                      className={cn("grid gap-2 rounded-lg bg-card p-3 text-sm shadow-soft", read.has(note.id) && "opacity-60")}
                     >
                       <p>{note.text}</p>
                       <div className="flex flex-wrap gap-2">

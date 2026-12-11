@@ -50,7 +50,7 @@ export default function WizardSample() {
     )
 
   return (
-    <div className="@container flex min-h-[480px] flex-col bg-background">
+    <div className="@container flex min-h-[480px] flex-col wash">
       <header className="flex items-center gap-3 px-6 py-3">
         <span className="text-sm text-muted-foreground">New project</span>
         <Button

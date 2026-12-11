@@ -179,7 +179,7 @@ export function Boxes({ params }: { params: URLSearchParams }) {
           </div>
         )}
         {result.data?.total === 0 ? (
-          <Empty className="border bg-card">
+          <Empty>
             <EmptyHeader>
               <EmptyTitle>No boxes match</EmptyTitle>
               <EmptyDescription>No box fits this search and these filters.</EmptyDescription>
@@ -189,7 +189,7 @@ export function Boxes({ params }: { params: URLSearchParams }) {
             </Button>
           </Empty>
         ) : (
-          <div className="max-h-[calc(100dvh-19rem)] overflow-auto rounded-lg border bg-card">
+          <div className="max-h-[calc(100dvh-19rem)] overflow-auto rounded-lg bg-card shadow-soft">
             <table className="w-full min-w-[880px] caption-bottom text-sm">
               <TableHeader className="sticky top-0 z-10 bg-card">
                 {table.getHeaderGroups().map((group) => (

@@ -109,7 +109,7 @@ function ProjectTable() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="max-h-80 overflow-auto rounded-lg border bg-card">
+      <div className="max-h-80 overflow-auto rounded-lg bg-card shadow-soft">
         <table className="w-full min-w-[720px] caption-bottom text-sm">
           <TableHeader className="sticky top-0 z-10 bg-card">
             {table.getHeaderGroups().map((group) => (

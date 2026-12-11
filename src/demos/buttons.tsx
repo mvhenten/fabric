@@ -32,7 +32,7 @@ export default function ButtonsSample() {
             <Trash2Icon /> Delete project
           </Button>
         ) : (
-          <div className="grid gap-3 rounded-lg border border-destructive/40 p-4">
+          <div className="grid gap-3">
             <Field>
               <FieldLabel htmlFor="confirm-delete">Type the project name to delete it</FieldLabel>
               <FieldDescription>This removes {name} and its tasks for good.</FieldDescription>

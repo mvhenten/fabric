@@ -310,7 +310,7 @@ function Notifications({ onClose }: { onClose: () => void }) {
       </div>
       <ul className="grid gap-2">
         {cards.map((card) => (
-          <li key={card.id} className={cn("grid gap-1 rounded-lg border bg-background p-3 text-sm", read.includes(card.id) && "opacity-60")}>
+          <li key={card.id} className={cn("grid gap-1 rounded-lg bg-background p-3 text-sm shadow-xs", read.includes(card.id) && "opacity-60")}>
             <p className="flex items-center gap-2 font-label">
               {card.id !== "drain" && <CircleAlertIcon className="size-4 text-destructive" aria-hidden="true" />}
               {card.title}

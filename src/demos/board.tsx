@@ -35,7 +35,7 @@ export default function BoardSample() {
       <Kanban value={columns} onValueChange={setColumns} getItemValue={(card) => card.id}>
         <KanbanBoard className="grid min-w-[720px] grid-cols-4 gap-4 sm:grid-cols-4">
           {Object.entries(columns).map(([column, cards]) => (
-            <KanbanColumn key={column} value={column} className="rounded-lg bg-muted/60 p-3">
+            <KanbanColumn key={column} value={column} className="rounded-lg p-3">
               <div className="mb-3 flex items-center gap-2">
                 <span className="text-sm font-label">{COLUMNS[column]}</span>
                 <Badge variant="outline">{cards.length}</Badge>
@@ -53,7 +53,7 @@ export default function BoardSample() {
             </KanbanColumn>
           ))}
         </KanbanBoard>
-        <KanbanOverlay className="rounded-md border-2 border-dashed bg-muted/10" />
+        <KanbanOverlay className="rounded-md bg-muted/60" />
       </Kanban>
       {open && (
         <RightPanel title={open.title} onClose={() => setOpen(null)}>

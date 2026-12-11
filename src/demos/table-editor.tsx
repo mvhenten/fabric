@@ -90,7 +90,7 @@ export default function TableEditorSample() {
       <DataGrid
         table={table}
         recordCount={lines.length}
-        tableLayout={{ cellSelection: true, cellBorder: true }}
+        tableLayout={{ cellSelection: true, cellBorder: false, rowBorder: false, headerBorder: false }}
         getCellStatus={(row, columnId) => (failedAt(row.id, columnId) ? "invalid" : undefined)}
         onCellsChange={(details: DataGridCellsChangeDetails<Line>) =>
           details.changes.forEach((change) => write({ rowId: change.rowId, columnId: change.columnId, value: change.value }))

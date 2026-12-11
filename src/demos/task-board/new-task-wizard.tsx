@@ -87,7 +87,7 @@ export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => 
     })
 
   return (
-    <div className="absolute inset-0 z-30 flex flex-col bg-background" role="dialog" aria-label="New task">
+    <div className="absolute inset-0 z-30 flex flex-col wash" role="dialog" aria-label="New task">
       <header className="flex items-center gap-3 px-6 py-3">
         <span className="text-sm text-muted-foreground">New task in Website relaunch</span>
         <span className="text-sm text-muted-foreground @lg:hidden">

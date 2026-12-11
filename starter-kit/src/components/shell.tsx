@@ -131,7 +131,7 @@ export function Shell() {
           </div>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-14 items-center gap-2 bg-background/70 px-4 backdrop-blur-md md:px-10">
+          <header className="sticky top-0 z-30 flex h-14 items-center gap-2 wash px-4 md:px-10">
             <div className="relative max-w-md flex-1">
               <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input aria-label="Search" placeholder="Search" className="pl-9" />

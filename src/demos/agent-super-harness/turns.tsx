@@ -156,7 +156,7 @@ export function TurnsSection() {
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-          <div className="max-h-[calc(100dvh-16rem)] overflow-auto rounded-lg border bg-card">
+          <div className="max-h-[calc(100dvh-16rem)] overflow-auto rounded-lg bg-card shadow-soft">
             <table className="w-full min-w-[960px] caption-bottom text-sm">
               <TableHeader className="sticky top-0 z-10 bg-card">
                 {table.getHeaderGroups().map((group) => (

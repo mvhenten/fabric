@@ -259,7 +259,7 @@ function Snapshots({ box }: { box: Box }) {
       {snapshots.isPending ? (
         Array.from({ length: 3 }, (_, i) => <Skeleton key={i} className="h-12" />)
       ) : list.length === 0 ? (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <EmptyTitle>No snapshots yet</EmptyTitle>
             <EmptyDescription>The box takes one at the end of every turn. You can take one now, too.</EmptyDescription>
@@ -338,7 +338,7 @@ function Logs({ box }: { box: Box }) {
         </div>
       </div>
       {shown.length === 0 ? (
-        <Empty className="border">
+        <Empty>
           <EmptyHeader>
             <EmptyTitle>No lines match</EmptyTitle>
             <EmptyDescription>Nothing in this box's log matches the level and search.</EmptyDescription>
@@ -354,7 +354,7 @@ function Logs({ box }: { box: Box }) {
           </Button>
         </Empty>
       ) : (
-        <ol aria-label="Log lines" className="max-h-[60vh] overflow-auto rounded-lg border bg-background p-3 font-mono text-xs leading-relaxed">
+        <ol aria-label="Log lines" className="max-h-[60vh] overflow-auto rounded-lg bg-background p-3 font-mono text-xs leading-relaxed">
           {shown.map((line, i) => (
             <li key={i} className={cn("grid grid-cols-[5.5rem_4.5rem_1fr] gap-2", line.level === "error" && "font-medium")}>
               <time className="text-faint tabular-nums" dateTime={new Date(line.at).toISOString()}>

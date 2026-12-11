@@ -97,7 +97,7 @@ function CrewBoard({ crew }: { crew: Crew }) {
         <div className="overflow-x-auto">
           <KanbanBoard className="grid min-w-[640px] grid-cols-3 gap-4">
             {COLUMNS.map((column) => (
-              <KanbanColumn key={column} value={column} className="rounded-lg bg-muted/60 p-3">
+              <KanbanColumn key={column} value={column} className="rounded-lg p-3">
                 <div className="mb-3 flex items-center gap-2">
                   <StateLabel state={column} />
                   <Badge variant="outline">{crew.tasks[column].length}</Badge>
@@ -123,7 +123,7 @@ function CrewBoard({ crew }: { crew: Crew }) {
             ))}
           </KanbanBoard>
         </div>
-        <KanbanOverlay className="rounded-md border-2 border-dashed bg-muted/10" />
+        <KanbanOverlay className="rounded-md bg-muted/60" />
       </Kanban>
     </div>
   )

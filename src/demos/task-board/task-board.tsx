@@ -323,7 +323,7 @@ export default function TaskBoardApp() {
                 className={cn("flex min-h-0 min-w-0 flex-1 flex-col", filtersOpen && "hidden @5xl:flex")}
               >
                 {result.total === 0 ? (
-                  <Empty className="rounded-xl border border-dashed">
+                  <Empty>
                     <EmptyHeader>
                       <EmptyTitle>No tasks match</EmptyTitle>
                       <EmptyDescription>Nothing in this project fits the search and filters you picked.</EmptyDescription>
@@ -438,7 +438,7 @@ function TopBar({
           onBlur={() => setText("")}
         />
         {term && (
-          <div className="absolute inset-x-0 top-full z-30 mt-1 grid gap-2 rounded-lg border bg-popover p-2 text-sm shadow-float">
+          <div className="absolute inset-x-0 top-full z-30 mt-1 grid gap-2 rounded-lg bg-popover p-2 text-sm shadow-float">
             {groups.length === 0 && <p className="p-2 text-muted-foreground">Nothing found for “{text.trim()}”.</p>}
             {groups.map((group) => (
               <div key={group.label}>

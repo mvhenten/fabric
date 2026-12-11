@@ -46,7 +46,7 @@ export function GanttTasks({ tasks, onOpen, onChange, onCreate }: ViewProps & { 
       onEventClick={({ eventId }) => onOpen(eventId)}
       onResourceClick={({ resource }) => tasks.some((t) => t.id === resource.id) && onOpen(resource.id)}
       onCreateTask={onCreate}
-      className="min-h-0 w-full flex-1 rounded-xl border bg-card"
+      className="min-h-0 w-full flex-1 rounded-xl bg-card shadow-soft"
     >
       <GanttNav />
       <GanttView />

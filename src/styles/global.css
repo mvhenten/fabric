@@ -98,10 +98,16 @@ h1#_top {
 }
 
 /* The app shell. The page's section list sits left of the content, so there is no
-   mobile table of contents bar to make room for. No lines divide the regions; white
-   space and type do that (see No decorative separators). */
+   mobile table of contents bar to make room for. The background flows as one whole:
+   the sidebar, top bar, section list and content all show the same fixed wash, and no
+   lines divide them; white space and type do that (see No decorative separators). */
 :root {
   --sl-mobile-toc-height: 0rem;
+}
+.page > .header,
+.sidebar-pane {
+  background: var(--fabric-wash);
+  background-attachment: fixed;
 }
 .page > .header,
 .content-panel + .content-panel,

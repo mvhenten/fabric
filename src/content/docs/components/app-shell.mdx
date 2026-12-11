@@ -1,6 +1,6 @@
 ---
 title: "App shell"
-description: "The shell every page sits in: a collapsible sidebar that owns the left edge, full height with the logo, name and collapse button at its top; a top bar to its right with search, notifications and account menu; a compact page header with breadcrumbs; and no decorative lines between them."
+description: "The shell every page sits in: a collapsible sidebar that owns the left edge, full height with the logo, name and collapse button at its top; a top bar to its right with search, notifications and account menu; a compact page header with breadcrumbs; one continuous background, and no line that is not a control."
 sidebar:
   order: 1
 ---
@@ -11,11 +11,13 @@ import AppShell from "../../../demos/app-shell";
 
 The sample answers to its own width. Make the window narrow to see the phone layout with its floating tab bar.
 
-Every page sits inside the same shell. Two rules shape it.
+Every page sits inside the same shell. Three rules shape it.
 
 **The sidebar owns the left edge.** The left sidebar runs the full height of the window, from the very top. The top bar sits to the right of the sidebar and never stretches over it. The logo, the product name and the collapse button live at the top of the sidebar itself. The recall dashboard is the reference.
 
-**No decorative separators.** No line, border or divider splits the sidebar, the top bar and the content, or one section from the next. White space and type hierarchy do that. A line is allowed only where it does a job, such as the resize handle on a pane's edge (see [No decorative separators](/rules/no-decorative-separators/)).
+**Every separator is a control.** A separator collapses or expands a section, or resizes a pane, and it looks like a control on hover. If a line does not collapse, expand or resize something, it does not exist. No line splits the sidebar, the top bar and the content, or one section from the next; white space and type hierarchy do that (see [No decorative separators, one background](/rules/no-decorative-separators/)).
+
+**The background flows as one whole.** The sidebar, the top bar, the section list and the content share one continuous background, with no panel colours and no boxed regions. Only raised surfaces stand apart: cards, the right-hand panel and popovers.
 
 ## Sidebar
 

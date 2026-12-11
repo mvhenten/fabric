@@ -72,7 +72,7 @@ export function Hosts({ params, onHelp }: { params: URLSearchParams; onHelp: () 
             </Button>
           </Empty>
         ) : (
-          <Empty className="h-full border bg-card/50">
+          <Empty className="h-full">
             <EmptyHeader>
               <EmptyMedia variant="icon">
                 <ServerIcon />

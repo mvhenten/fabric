@@ -267,7 +267,7 @@ function OpenPanel({
                     <article
                       key={notice.id}
                       data-read={read.has(notice.id)}
-                      className="grid gap-2 rounded-md border bg-background p-3 text-sm data-[read=true]:opacity-60"
+                      className="grid gap-2 rounded-md bg-background p-3 text-sm shadow-xs data-[read=true]:opacity-60"
                     >
                       <p>{notice.text}</p>
                       <div className="flex gap-2">
