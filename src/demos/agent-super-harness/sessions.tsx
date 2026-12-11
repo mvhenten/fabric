@@ -361,7 +361,7 @@ export function SessionPanel({ session }: { session: Session }) {
             Hand over to a new session
           </Button>
         </div>
-        {stopped && <p className="text-xs text-faint">This session is already stopped, so it can't stop again.</p>}
+        {stopped && <p className="text-xs text-faint">This session is already stopped.</p>}
       </ReadSection>
       <ReadSection title="Delete" description="Deletes the session and its transcript. This can't be undone.">
         <Field>

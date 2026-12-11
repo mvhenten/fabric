@@ -11,5 +11,5 @@ The left sidebar runs the full height of the window. The top bar sits to its rig
 
 ## How it works
 
-- The logo, the product name and the collapse button live at the top of the sidebar itself. When the sidebar collapses, the logo goes and the expand button becomes the first icon at the top.
+- The logo, product name and collapse button sit at the top of the sidebar. When it collapses, the logo goes and the expand button becomes the first icon.
 - On a phone the sidebar is a menu, so the top bar shows the product name there.

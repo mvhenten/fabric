@@ -9,15 +9,15 @@ import AppShell from "../../../demos/app-shell";
 
 <Sample file="app-shell"><AppShell client:only="react" /></Sample>
 
-The sample follows its own width. Make the window narrow to see the phone layout with its floating tab bar.
+The sample follows its own width. Narrow the window to see the phone layout and its floating tab bar.
 
-Every page sits inside the same shell. These rules shape it: [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/), [No decorative separators](/rules/no-decorative-separators/), [Collapsible, resizable panes](/rules/resizable-panes/) and [Phones and tablets](/rules/phones-and-tablets/).
+Every page sits in the same shell, shaped by these rules: [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/), [No decorative separators](/rules/no-decorative-separators/), [Collapsible, resizable panes](/rules/resizable-panes/) and [Phones and tablets](/rules/phones-and-tablets/).
 
 ## Sidebar
 
 - The left sidebar lists the top-level sections.
-- When the sidebar is collapsed to icons, hovering an icon shows its name.
-- The collapse button sits to the right of the title.
+- Collapsed to icons, it shows an icon's name on hover.
+- The collapse button sits right of the title.
 - It starts open on laptop and desktop.
 - A settings link sits at its bottom left.
 
@@ -25,18 +25,18 @@ Every page sits inside the same shell. These rules shape it: [The sidebar owns t
 
 - The top bar holds search, notifications and the account menu.
 - Notifications open a right-hand panel (see [Notifications](/components/notifications/)).
-- The account menu links to preferences, the same page as the sidebar's settings link.
+- The account menu links to preferences, the page the sidebar's settings link opens.
 
 ## Right-hand panels
 
-Only one right-hand panel is open at a time. Opening the notifications panel closes the edit overlay, and the other way round.
+One right-hand panel is open at a time. Opening notifications closes the edit overlay, and the other way round.
 
 ## Page header
 
 - Every page has a small title and a breadcrumb trail.
 - Pages with several views of their data add tabs under the breadcrumbs.
 - The header stays compact.
-- White space sets a steady rhythm, across and down, so the page feels spacious without wasting room.
+- White space keeps a steady rhythm across and down, so the page feels spacious and wastes no room.
 
 ## Breadcrumbs
 
@@ -47,8 +47,8 @@ Breadcrumbs follow Carbon's breadcrumb guidance.
 
 ## Preferences
 
-Account and user preferences have their own page, in the [Settings layout](/rules/layouts/#settings): a left list of categories and an overview.
+Account and user preferences have their own page in the [Settings layout](/rules/layouts/#settings): categories on the left and an overview.
 
 ## Where recall's shell differs
 
-The shell's look and sizes come from the recall dashboard (see [Spacing and layout](/foundations/tokens/#spacing-and-layout)). It drops three things recall has: the Command-K quick switcher, the toaster, and the phone top bar with its navigation sheet.
+The shell's look and sizes come from the recall dashboard (see [Spacing and layout](/foundations/tokens/#spacing-and-layout)). It leaves out recall's Command-K quick switcher, its toaster, and its phone top bar with a navigation sheet.

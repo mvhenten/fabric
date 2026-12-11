@@ -11,11 +11,11 @@ From ui-tenets, version 5: the details behind rule 7 of the [UI tenets](/rules/u
 
 Phones follow Apple's Human Interface Guidelines on iOS and Material Design on Android.
 
-- Every view is a full-screen page. Phones use no pop-ups and no overlays, except sheets.
+- Every view is a full-screen page. Sheets are the only pop-ups or overlays.
 - A floating tab bar sits just above the bottom edge and holds the top-level sections, with a "More" tab for the rest.
-- Sheets slide up from the bottom with two heights: one swipe shows a half-height sheet, and a second swipe makes it full height.
+- Sheets slide up from the bottom: one swipe opens them to half height, a second to full height.
 - Users swipe from the left edge to go back.
-- In a list of items, users swipe left and right to move to the next or previous item.
+- In a list, users swipe left or right to move to the next or previous item.
 - The right-hand panel opens as a full-screen page.
 - A long press starts selection mode in lists and card grids.
 

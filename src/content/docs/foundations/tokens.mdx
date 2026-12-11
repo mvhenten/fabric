@@ -11,9 +11,9 @@ import Tokens from "../../../demos/tokens";
 
 Switch the site's theme in the header to see both palettes.
 
-The tokens come from the recall dashboard (`dashboard/src/styles.css` in [mvhenten/recall](https://github.com/mvhenten/recall)). They live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css). This site and every new project import that file. It is the source of truth for values; this page explains them.
+The tokens come from the recall dashboard (`dashboard/src/styles.css` in [mvhenten/recall](https://github.com/mvhenten/recall)). They live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css), which this site and every new project import. The file holds the values. This page explains them.
 
-The file has three parts. The palette holds recall's colours, prefixed `--fabric-` so they never collide with shadcn/ui's own names. shadcn/ui's semantic variables (`--background`, `--primary`, `--border` and the rest) are named from the palette, so every shadcn/ui component picks up the look as it comes. A Tailwind `@theme` turns both into utilities such as `bg-card`, `text-faint` and `shadow-soft`.
+The file has three parts. The palette holds recall's colours, prefixed `--fabric-` to keep them apart from shadcn/ui's names. shadcn/ui's semantic variables (`--background`, `--primary`, `--border` and the rest) point at the palette, so every shadcn/ui component takes on the look as it comes. A Tailwind `@theme` turns both into utilities such as `bg-card`, `text-faint` and `shadow-soft`.
 
 ## Colour
 
@@ -35,9 +35,9 @@ The file has three parts. The palette holds recall's colours, prefixed `--fabric
 | `--fabric-bad` | `#b3362c` | `#e4766c` | Errors and one-way actions (`text-destructive`) |
 | `--fabric-chart-1` to `-8` | see the file | see the file | Chart series, in fixed order; shadcn's `--chart-1` to `-5` point at the first five |
 
-The page background is a soft wash: three wide radial gradients of chart colours 1, 7 and 3 over `--fabric-bg`, fixed to the window. Use the `wash` utility for it. The `tint` utility gives a pastel fill with deep text from whatever colour `--c` names, for status chips: `class="tint [--c:var(--fabric-good)]"`.
+The `wash` utility paints the page background: three wide radial gradients of chart colours 1, 7 and 3 over `--fabric-bg`, fixed to the window. The `tint` utility gives a status chip a pastel fill and deep text from the colour in `--c`: `class="tint [--c:var(--fabric-good)]"`.
 
-A status colour always comes with an icon and a word. The dark chart colours are recall's: they are light pastels, so a chart in dark mode keeps its labels and legend.
+A status colour always comes with an icon and a word. The dark chart colours are recall's light pastels, so a chart in dark mode keeps its labels and legend readable.
 
 ## Type
 
@@ -53,7 +53,7 @@ A status colour always comes with an icon and a word. The dark chart colours are
 
 ## Spacing and layout
 
-Spacing uses Tailwind's 4px scale. The shell follows recall's rhythm:
+Spacing uses Tailwind's 4px scale. The shell follows recall's sizes:
 
 - The sidebar is 248px wide, and 76px when it collapses to icons.
 - Navigation items are 40px tall.
@@ -62,7 +62,7 @@ Spacing uses Tailwind's 4px scale. The shell follows recall's rhythm:
 
 ## Radius
 
-Corners are set by size on a 5/7/11/15 scale, and nothing is rounder than 15px.
+Corner radius grows with size on a 5/7/11/15 scale. Nothing is rounder than 15px.
 
 | Token | Value | Used for |
 | --- | --- | --- |
@@ -74,12 +74,12 @@ Corners are set by size on a 5/7/11/15 scale, and nothing is rounder than 15px.
 
 ## Shadow
 
-`shadow-soft` sits under cards, `shadow-lift` under raised cards, and `shadow-float` under panels and menus. Each is a pair of low-alpha ink shadows, so they work in both themes.
+`shadow-soft` sits under cards, `shadow-lift` under raised cards, and `shadow-float` under panels and menus. Each is a pair of faint ink shadows that work in both themes.
 
 ## Themes
 
-Dark mode turns on with a `dark` class or a `data-theme="dark"` attribute on `<html>`. The starter kit keeps the reader's choice of System, Light or Dark in the browser, the way recall does. When the system asks for reduced motion, the tokens file cuts animations and transitions to nothing.
+A `dark` class or a `data-theme="dark"` attribute on `<html>` turns on dark mode. Like recall, the starter kit keeps the reader's choice of System, Light or Dark in the browser. When the system asks for reduced motion, the tokens file turns animations and transitions off.
 
 ## What recall has that Fabric leaves out
 
-Recall also defines tokens for its own screens: memory types (`--t-*`), project-management states, lanes and columns (`--pm-*`), heat-map steps (`--h0` to `--h5`) and a few older series colours. They name recall's own data, so Fabric leaves them out.
+Recall also has tokens for its own data: memory types (`--t-*`), project-management states, lanes and columns (`--pm-*`), heat-map steps (`--h0` to `--h5`) and a few older series colours.
