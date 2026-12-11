@@ -27,7 +27,7 @@ function Section({
 }) {
   const [editing, setEditing] = useState(false)
   return (
-    <section className="grid gap-3 pt-4">
+    <section className="grid grid-cols-1 gap-3 pt-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="font-label">{title}</h3>
@@ -37,7 +37,7 @@ function Section({
           {editing ? "Done" : <><PencilIcon /> Edit</>}
         </Button>
       </div>
-      {editing ? <FieldGroup>{edit}</FieldGroup> : <dl className="grid grid-cols-[7rem_1fr] gap-x-4 gap-y-1.5 text-sm">{view}</dl>}
+      {editing ? <FieldGroup>{edit}</FieldGroup> : <dl className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">{view}</dl>}
     </section>
   )
 }
@@ -45,7 +45,7 @@ function Section({
 const Row = ({ name, children }: { name: string; children: ReactNode }) => (
   <div className="contents">
     <dt className="text-muted-foreground">{name}</dt>
-    <dd>{children}</dd>
+    <dd className="break-words">{children}</dd>
   </div>
 )
 
