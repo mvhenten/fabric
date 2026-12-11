@@ -22,7 +22,7 @@ Three things follow from that:
 - Only syntax that can be erased works. Enums, namespaces and constructor parameter properties fail. Set `erasableSyntaxOnly` so the type checker catches them first.
 - Node does not check types. `tsc -b` in the build does that.
 
-`node --test "src/**/*.test.ts"` finds and runs the tests. The glob is quoted so Node expands it, not the shell.
+`node --test "src/**/*.test.ts"` finds and runs the tests. The quotes hand the glob to Node to expand.
 
 ```ts
 // src/lib/format.test.ts

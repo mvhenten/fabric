@@ -21,6 +21,6 @@ npm run dev     # http://localhost:4321/
 npm run build   # into dist/
 ```
 
-## Why Astro Starlight
+## Why the site uses Starlight
 
 Starlight builds a docs site from markdown, with search, navigation, and light and dark themes. Its React integration runs the live samples on the same pages. Astro endpoints add the raw `.md` pages and `llms.txt` in a few lines each.
