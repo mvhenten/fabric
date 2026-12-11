@@ -258,7 +258,7 @@ function Composer({ session }: { session: Session }) {
   }
   return (
     <form
-      className="flex items-end gap-2 border-t px-4 pt-3 pb-24 @md:px-8 @md:pb-3"
+      className="flex items-end gap-2 px-4 pt-3 pb-24 @md:px-8 @md:pb-3"
       onSubmit={(event) => {
         event.preventDefault()
         send()

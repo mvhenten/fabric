@@ -7,7 +7,6 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Input } from "@/components/ui/input"
 import { Progress } from "@/components/ui/progress"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 
 import { RightPanel } from "../right-hand-panel"
@@ -28,8 +27,7 @@ function Section({
 }) {
   const [editing, setEditing] = useState(false)
   return (
-    <section className="grid gap-3">
-      <Separator />
+    <section className="grid gap-3 pt-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="font-label">{title}</h3>

@@ -24,7 +24,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
@@ -196,7 +195,6 @@ export default function AgentSuperHarness() {
                         <DropdownMenuRadioItem value="auto">Match the system</DropdownMenuRadioItem>
                       </DropdownMenuRadioGroup>
                     </DropdownMenuGroup>
-                    <DropdownMenuSeparator />
                     <DropdownMenuItem render={<a href="/settings/" />}>Preferences</DropdownMenuItem>
                     <DropdownMenuItem render={<a href="/" />}>Back to Fabric</DropdownMenuItem>
                   </DropdownMenuContent>

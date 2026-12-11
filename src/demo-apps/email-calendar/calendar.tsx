@@ -8,7 +8,6 @@ import type { CalendarEvent } from "@/components/reui/event-calendar/event-calen
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
-import { Separator } from "@/components/ui/separator"
 
 import { PanelSection, RightPanel } from "../../demos/right-hand-panel"
 import { CALENDARS, type CalendarId, type EventData } from "./data"
@@ -111,8 +110,7 @@ function EventPanel({
   const calendar = CALENDARS.find((c) => c.id === data.calendar)!
   return (
     <RightPanel title={event.title} description={`${calendar.label} calendar`} onClose={onClose}>
-      <section className="grid gap-3">
-        <Separator />
+      <section className="grid gap-3 pt-4">
         <div>
           <h3 className="font-label">When</h3>
           <p className="text-xs text-faint">Drag the event on the calendar to move it, or its edge to change its length.</p>
@@ -129,8 +127,7 @@ function EventPanel({
           onSave(name === "Title" ? { title: value } : { data: { ...data, [name.toLowerCase()]: value === "None" ? "" : value } })
         }
       />
-      <section className="grid gap-3">
-        <Separator />
+      <section className="grid gap-3 pt-4">
         <div>
           <h3 className="font-label">People</h3>
           <p className="text-xs text-faint">Who is invited besides you.</p>

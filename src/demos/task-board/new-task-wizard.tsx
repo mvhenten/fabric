@@ -88,7 +88,7 @@ export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => 
 
   return (
     <div className="absolute inset-0 z-30 flex flex-col bg-background" role="dialog" aria-label="New task">
-      <header className="flex items-center gap-3 border-b px-6 py-3">
+      <header className="flex items-center gap-3 px-6 py-3">
         <span className="text-sm text-muted-foreground">New task in Website relaunch</span>
         <span className="text-sm text-muted-foreground @lg:hidden">
           · Step {step + 1} of {STEPS.length}
@@ -98,7 +98,7 @@ export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => 
         </Button>
       </header>
       <div className="flex min-h-0 flex-1 flex-col @lg:flex-row">
-        <ol className="flex gap-1 border-b p-4 @lg:w-80 @lg:flex-col @lg:border-r @lg:border-b-0">
+        <ol className="flex gap-1 p-4 @lg:w-80 @lg:flex-col">
           {STEPS.map((s, index) => {
             const failed = (index === 0 || index === 2) && shown(index) !== null
             return (

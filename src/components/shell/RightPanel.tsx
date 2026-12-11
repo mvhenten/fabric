@@ -54,7 +54,7 @@ export function RightPanel({
     return (
       <aside
         aria-label={title}
-        className="absolute inset-y-0 right-0 z-20 hidden w-12 flex-col items-center gap-2 border-l bg-card py-4 shadow-float @md:flex"
+        className="absolute inset-y-0 right-0 z-20 hidden w-12 flex-col items-center gap-2 bg-card py-4 shadow-float @md:flex"
       >
         <Button variant="ghost" size="icon" aria-label={`Expand ${title}`} aria-expanded={false} onClick={() => collapse(false)}>
           <PanelRightOpenIcon />
@@ -88,7 +88,7 @@ export function RightPanel({
         />
         <aside
           aria-label={title}
-          className="flex h-full flex-col gap-4 overflow-y-auto border-l bg-card p-6 shadow-float"
+          className="flex h-full flex-col gap-4 overflow-y-auto bg-card p-6 shadow-float"
         >
           <header className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
