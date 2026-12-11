@@ -1,0 +1,40 @@
+---
+title: Right-hand panel
+description: The panel that shows a selected item read-only, with an edit button per section; one panel open at a time.
+sidebar:
+  order: 2
+---
+import Sample from "../../../components/Sample.astro";
+import RightHandPanel from "../../../demos/right-hand-panel";
+
+The panel that shows a selected item, and edits it.
+
+**Use it** for any item selected from a list, board, table or card grid (rule 21).
+**Don't use it** for creating an item (use a wizard).
+
+## How it works
+
+- It always opens read-only, with an edit button on each section.
+- Its content is split into sections of data that belong together.
+- Each section has a short description, and a thin separator divides the sections.
+- When the sections don't fit a laptop screen, they move into tabs at the top of the panel.
+
+Only one right-hand panel is open at a time. Opening the notifications panel closes the edit overlay, and the other way round. Nothing is lost, because edits save as the user makes them (rule 4).
+
+The overlay covers one third or two thirds of the page, as the task needs. The page behind it stays visible. Clicking the page behind the overlay cancels the edit, the same as the cancel button (rule 3).
+
+## Do
+
+- Group fields the way users think about them.
+- Keep section descriptions to one short line.
+
+## Don't
+
+- Open it in edit mode.
+- Stack so many sections that users must scroll far; use tabs.
+
+## Sample
+
+Pick a person. The panel opens read-only; each section has its own edit button, and each field saves when you leave it.
+
+<Sample file="right-hand-panel"><RightHandPanel client:only="react" /></Sample>
