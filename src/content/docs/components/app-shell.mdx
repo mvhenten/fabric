@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import AppShell from "../../../demos/app-shell";
 
+<Sample file="app-shell"><AppShell client:only="react" /></Sample>
+
+The sample answers to its own width. Make the window narrow to see the phone layout with its floating tab bar.
+
 Every page sits inside the same shell.
 
 ## Sidebar
@@ -48,9 +52,3 @@ Account-wide and user preferences have their own page: a simple left sidebar of 
 ## Where recall's shell differs
 
 The shell's look and sizes come from the recall dashboard: a 248px sidebar that collapses to 76px, pill-shaped navigation items, and content padded 16px on phones and 40px from md up. Where recall breaks the tenets, the tenets win, so this shell drops three things recall has. Recall's Command-K quick switcher goes, because search has no Command-K palette. Recall's toaster goes, because errors never appear as toasts. Recall's phone top bar with a navigation sheet goes, because phones get a floating tab bar.
-
-## Sample
-
-The sample answers to its own width. Make the window narrow to see the phone layout with its floating tab bar.
-
-<Sample file="app-shell"><AppShell client:only="react" /></Sample>

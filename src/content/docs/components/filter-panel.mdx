@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import FilterPanel from "../../../demos/filter-panel";
 
+<Sample file="filter-panel"><FilterPanel client:only="react" /></Sample>
+
+The counts come from the server, with the results.
+
 The left panel of the Table layout.
 
 **Use it** on tables with 10 items or more.
@@ -17,9 +21,3 @@ The left panel of the Table layout.
 - The panel collapses.
 - Each facet shows a count beside it, such as "Open (12)".
 - Active filters show at the top, with a way to clear them.
-
-## Sample
-
-The counts come from the server, with the results.
-
-<Sample file="filter-panel"><FilterPanel client:only="react" /></Sample>

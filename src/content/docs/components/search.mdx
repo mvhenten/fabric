@@ -7,6 +7,8 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import Search from "../../../demos/search";
 
+<Sample file="search"><Search client:only="react" /></Sample>
+
 **Use it** in the top bar when the app holds document-style data.
 **Don't use it** to list the app's pages or sections; the sidebar does that.
 
@@ -16,7 +18,3 @@ import Search from "../../../demos/search";
 - Clicking a result opens that item.
 - There is no Command-K palette.
 - The settings page has its own search for settings.
-
-## Sample
-
-<Sample file="search"><Search client:only="react" /></Sample>

@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import Selection from "../../../demos/selection";
 
+<Sample file="selection"><Selection client:only="react" /></Sample>
+
+Click a card, then shift-click another. Delete asks you to type the count first.
+
 **Use it** in card grids and tables where users act on several items at once.
 **Don't use it** where users only ever act on one item.
 
@@ -28,9 +32,3 @@ import Selection from "../../../demos/selection";
 
 - Show search and filters while items are selected.
 - Put bulk actions in a floating bar.
-
-## Sample
-
-Click a card, then shift-click another. Delete asks you to type the count first.
-
-<Sample file="selection"><Selection client:only="react" /></Sample>

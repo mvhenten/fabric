@@ -1,0 +1,202 @@
+---
+// The app shell's sidebar (see App shell): one icon per top-level section, its pages
+// under it, and the settings link at the bottom left. It collapses Outlook-style to a
+// strip of icons; hovering an icon shows its name.
+import MobileMenuFooter from "virtual:starlight/components/MobileMenuFooter";
+import type { StarlightRouteData } from "@astrojs/starlight/route-data";
+import {
+  BookOpen,
+  Component,
+  Hammer,
+  Home,
+  Monitor,
+  Palette,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+} from "lucide-react";
+
+type Entry = StarlightRouteData["sidebar"][number];
+type Link = Extract<Entry, { type: "link" }>;
+
+const ICONS: Record<string, typeof Home> = {
+  "Start here": Home,
+  Foundations: Palette,
+  "Rules and patterns": BookOpen,
+  Components: Component,
+  Demos: Monitor,
+  Building: Hammer,
+};
+
+const links = (entry: Entry): Link[] => (entry.type === "link" ? [entry] : entry.entries.flatMap(links));
+const sections = Astro.locals.starlightRoute.sidebar.map((group) => {
+  if (group.type !== "group") throw new Error(`The sidebar holds only sections, but found the link "${group.label}"`);
+  const icon = ICONS[group.label];
+  if (icon === undefined) throw new Error(`The sidebar section "${group.label}" has no icon`);
+  const pages = links(group);
+  return { label: group.label, icon, pages, href: pages[0].href, isCurrent: pages.some((page) => page.isCurrent) };
+});
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const settingsHref = `${base}/settings/`;
+const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
+---
+
+<div class="shell-nav">
+  <ul class="sections">
+    {sections.map(({ label, icon: Icon, pages, href, isCurrent }) => (
+      <li>
+        <a class="section" href={href} data-name={label} data-current={isCurrent || undefined}>
+          <Icon aria-hidden="true" size={18} strokeWidth={1.75} />
+          <span class="label">{label}</span>
+        </a>
+        <ul class="pages">
+          {pages.map((page) => (
+            <li>
+              <a href={page.href} aria-current={page.isCurrent ? "page" : undefined}>{page.label}</a>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+
+  <div class="foot">
+    <a class="section" href={settingsHref} data-name="Settings" aria-current={onSettings ? "page" : undefined} data-current={onSettings || undefined}>
+      <Settings aria-hidden="true" size={18} strokeWidth={1.75} />
+      <span class="label">Settings</span>
+    </a>
+    <button class="section collapse" type="button" data-name="Expand sidebar" aria-label="Collapse sidebar">
+      <span class="when-open"><PanelLeftClose aria-hidden="true" size={18} strokeWidth={1.75} /></span>
+      <span class="when-collapsed"><PanelLeftOpen aria-hidden="true" size={18} strokeWidth={1.75} /></span>
+      <span class="label">Collapse</span>
+    </button>
+  </div>
+</div>
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+
+<script>
+  // The collapsed state lives on <html> (set before paint by the head script in
+  // astro.config.mjs) and in localStorage, so it holds across pages.
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>(".shell-nav .collapse")!;
+  const sync = () => {
+    const collapsed = root.dataset.sidebar === "collapsed";
+    button.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+    button.setAttribute("aria-expanded", String(!collapsed));
+  };
+  sync();
+  button.addEventListener("click", () => {
+    const collapsed = root.dataset.sidebar !== "collapsed";
+    if (collapsed) root.dataset.sidebar = "collapsed";
+    else delete root.dataset.sidebar;
+    localStorage.setItem("fabric-sidebar", collapsed ? "collapsed" : "open");
+    sync();
+  });
+</script>
+
+<style>
+  .shell-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+  }
+  .sections {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .section {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    color: var(--fabric-ink);
+    font-size: var(--sl-text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .section :global(svg) {
+    flex: none;
+    color: var(--fabric-dim);
+  }
+  .section:hover {
+    background: var(--sl-color-accent-low);
+  }
+  .pages {
+    margin-top: 0.125rem;
+    padding-inline-start: 2.125rem;
+  }
+  .pages a {
+    display: block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    color: var(--fabric-dim);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+  }
+  .pages a:hover {
+    color: var(--fabric-ink);
+  }
+  .pages a[aria-current="page"] {
+    background: var(--sl-color-accent-low);
+    color: var(--fabric-ink);
+    font-weight: 500;
+  }
+  .foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .collapse {
+    color: var(--fabric-dim);
+  }
+  .when-collapsed,
+  .collapse {
+    display: none;
+  }
+
+  @media (min-width: 50rem) {
+    .collapse,
+    .when-open {
+      display: inline-flex;
+    }
+
+    /* The Outlook-style icon strip: icons only, the name shows on hover. */
+    :global(:root[data-sidebar="collapsed"]) :is(.pages, .label, .when-open) {
+      display: none;
+    }
+    :global(:root[data-sidebar="collapsed"]) .when-collapsed {
+      display: inline-flex;
+    }
+    :global(:root[data-sidebar="collapsed"]) .section {
+      position: relative;
+      justify-content: center;
+      padding-inline: 0;
+    }
+    :global(:root[data-sidebar="collapsed"]) .section[data-current] {
+      background: var(--sl-color-accent-low);
+    }
+    :global(:root[data-sidebar="collapsed"]) .section:is(:hover, :focus-visible)::after {
+      content: attr(data-name);
+      position: absolute;
+      inset-inline-start: calc(100% + 0.5rem);
+      z-index: 10;
+      padding: 0.25rem 0.625rem;
+      border: 1px solid var(--sl-color-hairline);
+      border-radius: 8px;
+      background: var(--fabric-surface);
+      color: var(--fabric-ink);
+      font-size: var(--sl-text-xs);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+    }
+  }
+</style>

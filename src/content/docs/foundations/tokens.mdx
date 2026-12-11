@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import Tokens from "../../../demos/tokens";
 
+<Sample file="tokens"><Tokens client:only="react" /></Sample>
+
+Switch the site's theme in the header to see both palettes.
+
 The tokens come from the recall dashboard (`dashboard/src/styles.css` in [mvhenten/recall](https://github.com/mvhenten/recall)). They live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css). This site and every new project import that file. It is the source of truth for values; this page explains them.
 
 The file has three parts. The palette holds recall's colours, prefixed `--fabric-` so they never collide with shadcn/ui's own names. shadcn/ui's semantic variables (`--background`, `--primary`, `--border` and the rest) are named from the palette, so every shadcn/ui component picks up the look as it comes. A Tailwind `@theme` turns both into utilities such as `bg-card`, `text-faint` and `shadow-soft`.
@@ -78,9 +82,3 @@ Light and dark are both required (rule 10). Dark mode turns on with a `dark` cla
 ## What recall has that Fabric leaves out
 
 Recall also defines tokens for its own screens: memory types (`--t-*`), project-management states, lanes and columns (`--pm-*`), heat-map steps (`--h0` to `--h5`) and a few older series colours. They name recall's data, not a general UI, so Fabric leaves them out.
-
-## Sample
-
-Switch the site's theme in the header to see both palettes.
-
-<Sample file="tokens"><Tokens client:only="react" /></Sample>

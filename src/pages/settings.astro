@@ -1,0 +1,27 @@
+---
+// The settings page the sidebar links to (see App shell, Preferences). It uses the
+// Settings layout: categories on the left, the settings on the right. Each setting
+// saves the moment it changes.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+---
+
+<StarlightPage
+  frontmatter={{ title: "Settings", description: "How this site looks to you.", pagefind: false }}
+  headings={[{ depth: 2, slug: "appearance", text: "Appearance" }]}
+>
+  <h2 id="appearance">Appearance</h2>
+  <p>Pick a light or dark theme, or follow your system. This browser remembers your choice.</p>
+  <div class="not-content setting">
+    <span>Theme</span>
+    <ThemeSelect />
+  </div>
+</StarlightPage>
+
+<style>
+  .setting {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+</style>
