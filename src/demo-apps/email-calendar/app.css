@@ -1,0 +1,15 @@
+/* The demo runs outside Starlight, so it takes Tailwind's full Preflight on top of the
+   site's styles. */
+@layer base, starlight, theme, components, utilities;
+
+@import "tailwindcss/preflight.css" layer(base);
+@import "../../styles/global.css";
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--fabric-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
