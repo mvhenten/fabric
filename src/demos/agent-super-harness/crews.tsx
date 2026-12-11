@@ -37,8 +37,8 @@ export function CrewsSection() {
       onBack={() => setLink({ crew: null })}
       list={
         <>
-          <h1 className="text-xl font-title">Crews</h1>
-          <p className="text-sm text-muted-foreground">A foreman session and the sessions it starts, working toward one goal.</p>
+          <PageHeader trail={[]} title="Crews" />
+          <p className="hidden text-sm text-muted-foreground @md:block">A foreman session and the sessions it starts, working toward one goal.</p>
           <ul className="grid gap-1">
             {crews.map((crew) => {
               const { done, total } = progress(crew)

@@ -14,14 +14,8 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import { PageHeader } from "@/components/shell/PageHeader"
+import { TabBar } from "@/components/shell/TabBar"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
@@ -73,7 +67,6 @@ function Shell() {
   const [panel, setPanel] = useState<"notifications" | "help" | null>(null)
   const [search, setSearch] = useState("")
   const box = params.get("box")
-  const host = params.get("host")
 
   // Only one right-hand panel is open at a time: picking a box closes help or notifications.
   useEffect(() => {
@@ -168,37 +161,8 @@ function Shell() {
               </DropdownMenuContent>
             </DropdownMenu>
           </header>
-          <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-24 @md:px-10 @md:pt-7 @md:pb-10">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink render={<button type="button" onClick={() => go("overview")} />}>Sandbox runtime</BreadcrumbLink>
-                </BreadcrumbItem>
-                {section.id !== "overview" && (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      {section.id === "hosts" && host ? (
-                        <BreadcrumbLink render={<button type="button" onClick={() => navigate({ host: null }, true)} />}>
-                          {section.label}
-                        </BreadcrumbLink>
-                      ) : (
-                        <BreadcrumbPage>{section.label}</BreadcrumbPage>
-                      )}
-                    </BreadcrumbItem>
-                  </>
-                )}
-                {section.id === "hosts" && host && (
-                  <>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem>
-                      <BreadcrumbPage>{host}</BreadcrumbPage>
-                    </BreadcrumbItem>
-                  </>
-                )}
-              </BreadcrumbList>
-            </Breadcrumb>
-            <h1 className="mt-1 mb-6 text-xl font-title">{section.title}</h1>
+          <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-24 @md:px-10 @md:pt-7 @md:pb-10">
+            <PageHeader trail={[{ label: "Sandbox runtime", onClick: () => go("overview") }]} title={section.title} className="mb-3 @md:mb-6" />
             {section.id === "overview" && <Overview onHelp={() => openPanel("help")} />}
             {section.id === "hosts" && <Hosts params={params} onHelp={() => openPanel("help")} />}
             {section.id === "boxes" && <Boxes params={params} />}
@@ -207,23 +171,10 @@ function Shell() {
         </div>
       </div>
       {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
-      <nav
-        aria-label="Sections"
-        className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-lg bg-card p-1 shadow-float @md:hidden"
-      >
-        {ALL.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-current={item.id === section.id ? "page" : undefined}
-            onClick={() => go(item.id)}
-            className="flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
-          >
-            <item.icon className="size-5" aria-hidden="true" />
-            {item.label}
-          </button>
-        ))}
-      </nav>
+      <TabBar
+        className="@md:hidden"
+        tabs={ALL.map((item) => ({ ...item, current: item.id === section.id, onClick: () => go(item.id) }))}
+      />
       {box ? (
         <BoxPanel id={box} tab={params.get("tab")} onClose={() => navigate({ box: null, tab: null }, true)} />
       ) : panel === "notifications" ? (

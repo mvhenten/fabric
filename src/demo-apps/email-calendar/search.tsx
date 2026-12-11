@@ -4,6 +4,7 @@ import { useState } from "react"
 
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
+import { cn } from "cn"
 
 import { searchEverything } from "./data"
 
@@ -12,7 +13,7 @@ const resultClass = "flex w-full items-center gap-3 rounded-md px-3 py-2 text-le
 
 // The top bar search finds messages and events. Results group by type, and clicking
 // one opens that item.
-export function TopSearch({ goTo }: { goTo: (patch: Record<string, string | null>) => void }) {
+export function TopSearch({ goTo, className }: { goTo: (patch: Record<string, string | null>) => void; className?: string }) {
   const [text, setText] = useState("")
   const [open, setOpen] = useState(false)
   const term = text.trim()
@@ -31,7 +32,7 @@ export function TopSearch({ goTo }: { goTo: (patch: Record<string, string | null
 
   return (
     <div
-      className="relative max-w-md flex-1"
+      className={cn("relative max-w-md flex-1", className)}
       onFocus={() => setOpen(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)

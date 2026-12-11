@@ -13,6 +13,7 @@ import {
   MoonIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
+  PencilIcon,
   SendIcon,
   SettingsIcon,
   SunIcon,
@@ -21,6 +22,9 @@ import {
 } from "lucide-react"
 import { type ComponentType, type ReactNode, useState } from "react"
 
+import type { PrimaryAction } from "@/components/shell/PageHeader"
+import { Sheet } from "@/components/shell/Sheet"
+import { TabBar } from "@/components/shell/TabBar"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -35,7 +39,7 @@ import { cn } from "cn"
 import { RightPanel } from "../../demos/right-hand-panel"
 import { CalendarPage } from "./calendar"
 import { CALENDARS, type CalendarId, EVENTS, fetchUnreadCounts, FOLDERS, type FolderId } from "./data"
-import { ComposePanel, type Draft, MailPage } from "./mail"
+import { ComposePanel, type Draft, MailPage, MailSearch } from "./mail"
 import { NotificationsPanel } from "./notifications"
 import { TopSearch } from "./search"
 import { type Section, useUrlState } from "./url-state"
@@ -53,7 +57,7 @@ const client = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false } },
 })
 
-export type Panel = { kind: "compose"; draft: Draft } | { kind: "notifications" } | null
+export type Panel = { kind: "compose"; draft: Draft } | { kind: "notifications" } | { kind: "folders" } | null
 
 // The email and calendar demo. The shell holds the sidebar (sections, with the folders
 // and calendars under them), the top bar, and the one right-hand panel that can be
@@ -84,6 +88,11 @@ function App() {
   const goTo = (patch: Record<string, string | null>) => {
     setPanel(null)
     navigate(patch)
+  }
+  const newMessage: PrimaryAction = {
+    label: "New message",
+    icon: PencilIcon,
+    onClick: () => open({ kind: "compose", draft: { to: "", subject: "", body: "" } }),
   }
 
   return (
@@ -118,7 +127,9 @@ function App() {
               current={section === "mail"}
               onClick={() => goTo({ section: null, folder: null, message: null, q: null, filter: null, page: null })}
             />
-            {section === "mail" && <FolderLinks collapsed={collapsed} folder={params.get("folder")} goTo={goTo} />}
+            {section === "mail" && (
+              <FolderLinks collapsed={collapsed} folder={params.get("folder")} goTo={goTo} className={cn(!collapsed && "pl-[2.125rem]")} />
+            )}
           </div>
           <div className="grid gap-1">
             <SideLink
@@ -156,7 +167,9 @@ function App() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 shrink-0 items-center gap-2 px-4 md:px-6">
-          <TopSearch goTo={goTo} />
+          {/* On a phone the one search in the top bar searches the current list. */}
+          {section === "mail" && <MailSearch params={params} navigate={navigate} className="flex-1 md:hidden" />}
+          <TopSearch goTo={goTo} className={cn(section === "mail" && "hidden md:block")} />
           <Button variant="ghost" size="icon" className="ml-auto" aria-label="Notifications" onClick={() => open({ kind: "notifications" })}>
             <BellIcon />
           </Button>
@@ -164,7 +177,14 @@ function App() {
         </header>
         <main className="min-h-0 flex-1 pb-20 md:pb-0">
           {section === "mail" ? (
-            <MailPage params={params} navigate={navigate} events={events} onCompose={(draft) => open({ kind: "compose", draft })} />
+            <MailPage
+              params={params}
+              navigate={navigate}
+              events={events}
+              newMessage={newMessage}
+              onCompose={(draft) => open({ kind: "compose", draft })}
+              onFolders={() => open({ kind: "folders" })}
+            />
           ) : (
             <CalendarPage
               params={params}
@@ -183,35 +203,15 @@ function App() {
       </div>
 
       {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
-      <nav aria-label="Sections" className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-lg bg-card p-1 shadow-float md:hidden">
-        {[
-          { label: "Mail", icon: MailIcon, current: section === "mail", patch: { section: null, message: null } },
-          { label: "Calendar", icon: CalendarDaysIcon, current: section === "calendar", patch: { section: "calendar", message: null } },
-          { label: "Settings", icon: SettingsIcon, current: false, href: "/settings/" },
-        ].map((item) => {
-          const className =
-            "flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
-          const body = (
-            <>
-              <item.icon className="size-5" aria-hidden="true" />
-              {item.label}
-            </>
-          )
-          return item.href ? (
-            <a key={item.label} href={item.href} className={className}>{body}</a>
-          ) : (
-            <button
-              key={item.label}
-              type="button"
-              aria-current={item.current ? "page" : undefined}
-              onClick={() => goTo(item.patch!)}
-              className={className}
-            >
-              {body}
-            </button>
-          )
-        })}
-      </nav>
+      <TabBar
+        className="md:hidden"
+        tabs={[
+          { label: "Mail", icon: MailIcon, current: section === "mail", onClick: () => goTo({ section: null, message: null }) },
+          { label: "Calendar", icon: CalendarDaysIcon, current: section === "calendar", onClick: () => goTo({ section: "calendar", message: null }) },
+          { label: "Settings", icon: SettingsIcon, href: "/settings/" },
+        ]}
+        action={section === "mail" ? newMessage : undefined}
+      />
 
       {panel?.kind === "compose" && (
         <RightPanel title={panel.draft.subject || "New message"} width="two-thirds" onClose={() => setPanel(null)}>
@@ -221,6 +221,11 @@ function App() {
             onSent={() => setPanel(null)}
           />
         </RightPanel>
+      )}
+      {panel?.kind === "folders" && (
+        <Sheet title="Folders" onClose={() => setPanel(null)}>
+          <FolderLinks collapsed={false} folder={params.get("folder")} goTo={goTo} className="[&_button]:h-11 [&_button]:text-base" />
+        </Sheet>
       )}
       {panel?.kind === "notifications" && (
         <RightPanel title="Notifications" onClose={() => setPanel(null)}>
@@ -235,14 +240,16 @@ function FolderLinks({
   collapsed,
   folder,
   goTo,
+  className,
 }: {
   collapsed: boolean
   folder: string | null
   goTo: (patch: Record<string, string | null>) => void
+  className?: string
 }) {
   const unread = useQuery({ queryKey: ["unread"], queryFn: fetchUnreadCounts })
   return (
-    <ul className={cn("grid gap-0.5", !collapsed && "pl-[2.125rem]")} aria-label="Folders">
+    <ul className={cn("grid gap-0.5", className)} aria-label="Folders">
       {FOLDERS.map((f) => {
         const Icon = FOLDER_ICONS[f.id]
         const count = unread.data?.[f.id] ?? 0
