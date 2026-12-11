@@ -7,20 +7,20 @@ sidebar:
 
 Matthijs, 2026-12-11. This rule builds on the sidebar and right-hand panels of the [App shell](/components/app-shell/).
 
-Every pane beside the content collapses and resizes: the left sidebar, a page's section list or item list in the middle column, and the right-hand panel. The viewer decides how much room each pane takes, and the shell remembers it.
+Every pane beside the content collapses and resizes: the left sidebar, the section or item list in the middle column, and the right-hand panel. The viewer sets each pane's width, and the shell remembers it.
 
 **Use it** for every pane that sits beside the main content.
 **Don't use it** for the main content itself, or for a wizard's step list; those take the room that is left.
 
 ## How it works
 
-- Each pane has a collapse toggle. The left sidebar collapses Outlook-style to its icon strip. The section list collapses to a narrow strip that holds only its toggle. The right-hand panel collapses to a strip at the right edge, with buttons to expand or close it.
-- An open pane resizes when the viewer drags its inner edge. The edge shows a thin accent line on hover and while dragging.
+- Each pane has a collapse toggle. The left sidebar collapses to its icon strip, like Outlook. The section list collapses to a narrow strip with only its toggle. The right-hand panel collapses to a strip at the right edge, with buttons to expand or close it.
+- The viewer drags an open pane's inner edge to resize it. The edge shows a thin accent line on hover and while dragging.
 - The edge is a focusable separator with an accessible name, such as "Resize sidebar". The left and right arrow keys resize it in small steps.
-- Each pane has a minimum and a maximum width, so content never gets squeezed out.
+- Each pane has a minimum and a maximum width, so content always fits.
 - A collapsed pane has no drag edge. Expanding it brings back the width the viewer chose.
-- The width and the collapsed state persist per viewer, in the browser's local storage. They hold across pages and visits, and are restored before the first paint, so nothing jumps.
-- A collapsed right-hand panel leaves the page behind it free to use. Expanding it shows the item again.
+- The browser's local storage keeps each viewer's widths and collapsed states across pages and visits. They load before the first paint, so nothing jumps.
+- With the right-hand panel collapsed, the page behind it is free to use. Expanding it shows the item again.
 - Widths and collapsed states belong to the viewer, so they never go into the link.
 - Phones and portrait tablets have no side panes to resize (see [Phones and tablets](/rules/phones-and-tablets/)).
 - Resizing and collapsing never animate.

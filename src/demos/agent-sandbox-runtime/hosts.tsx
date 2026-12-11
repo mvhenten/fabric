@@ -78,7 +78,7 @@ export function Hosts({ params, onHelp }: { params: URLSearchParams; onHelp: () 
                 <ServerIcon />
               </EmptyMedia>
               <EmptyTitle>Pick a host</EmptyTitle>
-              <EmptyDescription>Its capacity, its machine and the boxes it runs show here.</EmptyDescription>
+              <EmptyDescription>Its capacity, machine and boxes show here.</EmptyDescription>
             </EmptyHeader>
           </Empty>
         )}

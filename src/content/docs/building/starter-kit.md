@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-The starter kit is the [`starter-kit/`](https://github.com/mvhenten/fabric/tree/main/starter-kit) directory of the Fabric repository. A new project copies it and starts from there.
+The starter kit is the [`starter-kit/`](https://github.com/mvhenten/fabric/tree/main/starter-kit) directory of the Fabric repository. A new project starts as a copy of it.
 
 It holds:
 
@@ -41,6 +41,6 @@ Node 22.18 or later runs the `.ts` tests without a build step.
 ## Make it yours
 
 - Add top-level sections to `SECTIONS` in `src/components/shell.tsx`, and their routes in `src/router.tsx`.
-- Replace `src/api.ts` with your API client. Pages reach data only through TanStack Query.
+- Replace `src/api.ts` with your API client. Pages get data only through TanStack Query.
 - Add components with `npx shadcn@latest add <name>`. For ReUI's board, Gantt chart, calendar and data grid, add `"@reui": "https://reui.io/r/{name}.json"` under `registries` in `components.json` first.
 - Keep `src/styles/tokens.css` in step with the design system's copy.

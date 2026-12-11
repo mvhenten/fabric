@@ -137,7 +137,7 @@ export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => 
               <Field data-invalid={!!shown(0)}>
                 <FieldLabel htmlFor="new-title">Title</FieldLabel>
                 <Input id="new-title" value={draft.title} onChange={set("title")} aria-invalid={!!shown(0)} autoFocus />
-                <FieldDescription>A short line that says what is done when the task is done.</FieldDescription>
+                <FieldDescription>One line that says when the task is done.</FieldDescription>
                 {shown(0) && <FieldError>{shown(0)}</FieldError>}
               </Field>
               <Field>

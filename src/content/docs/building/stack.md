@@ -14,9 +14,9 @@ Every new web app starts from this stack. The [starter kit](/building/starter-ki
 | [TanStack Router](https://tanstack.com/router) | Type-safe routing, with search params as typed state. |
 | [TanStack Query](https://tanstack.com/query) | All data loading, used the plain way (see the [frontend and UX rules](/rules/frontend-ux-rules/)). |
 | [TanStack Table](https://tanstack.com/table) | The [table view](/components/table-view/), with sorting, paging and filters run on the server. |
-| [shadcn/ui](https://ui.shadcn.com) | The components, copied into the app and themed by the tokens. Includes the AI Elements for chat. |
+| [shadcn/ui](https://ui.shadcn.com) | The components, copied into the app and themed by the tokens, with the AI Elements for chat. |
 | [Tailwind CSS](https://tailwindcss.com) | Styling, with the [design tokens](/foundations/tokens/) as its theme. |
-| [Lucide](https://lucide.dev) | Icons: simple, single-colour line icons, shadcn's default. |
+| [Lucide](https://lucide.dev) | Single-colour line icons, shadcn's default. |
 | [Recharts](https://recharts.org) | Charts, through shadcn's chart component. |
 
 Two more come in through the shadcn CLI when a screen needs them:
@@ -37,4 +37,4 @@ new QueryClient({
 })
 ```
 
-The shadcn/ui style is `base-nova`, built on Base UI, because ReUI's components are built on Base UI too.
+The shadcn/ui style is `base-nova`, built on Base UI like ReUI's components.

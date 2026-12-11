@@ -166,7 +166,7 @@ function Overview({ box, onDestroyed }: { box: Box; onDestroyed: () => void }) {
           ]}
         />
       </Section>
-      <Section title="Control" description="Pausing keeps memory on the host; stopping frees the slot and keeps the disk.">
+      <Section title="Control" description="Pausing keeps the memory on the host. Stopping frees the slot and keeps the disk.">
         <div className="flex flex-wrap gap-2">
           {box.state === "Paused" || box.state === "Stopped" ? (
             <Button variant="secondary" disabled={reason !== null || change.isPending} onClick={() => change.mutate("Running")}>
@@ -262,7 +262,7 @@ function Snapshots({ box }: { box: Box }) {
         <Empty className="border">
           <EmptyHeader>
             <EmptyTitle>No snapshots yet</EmptyTitle>
-            <EmptyDescription>The box takes one at the end of every turn. You can take one now, too.</EmptyDescription>
+            <EmptyDescription>The box takes one after every turn. You can also take one now.</EmptyDescription>
           </EmptyHeader>
         </Empty>
       ) : (

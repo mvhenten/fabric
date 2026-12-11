@@ -9,9 +9,9 @@ import TableView from "../../../demos/table-view";
 
 <Sample file="table-view"><TableView client:only="react" /></Sample>
 
-The sample's server is a function with a short delay (`src/demos/sample-data.ts`). TanStack Query loads each page the plain way; TanStack Table renders it with manual sorting and paging.
+The sample's server is a function with a short delay (`src/demos/sample-data.ts`). TanStack Query loads each page the plain way, and TanStack Table renders it with manual sorting and paging.
 
-The table view is read-only, and the default for every table. We build it ourselves on TanStack Table.
+The table view is read-only and the default for every table. We build it on TanStack Table.
 
 **Use it** for any table of data, including cards switched to a table.
 **Don't use it** when users must edit many cells in a row, like a spreadsheet (use the [table editor](/components/table-editor/)).
@@ -19,9 +19,9 @@ The table view is read-only, and the default for every table. We build it oursel
 ## How it works
 
 - With more than five or six columns, users can show and hide columns.
-- A table too wide for its layout scrolls inside itself, and the page stays put.
+- A table too wide for its layout scrolls inside itself. The page stays put.
 - The header row stays pinned when users scroll down.
-- When users scroll sideways, the row number column stays pinned. Every other column scrolls, the first data column included.
+- The row number column stays pinned when users scroll sideways. Every other column scrolls, the first data column included.
 
 ## Do
 
