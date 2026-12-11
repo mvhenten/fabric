@@ -1,0 +1,456 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import {
+  BellIcon,
+  BotIcon,
+  CheckIcon,
+  HistoryIcon,
+  HomeIcon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
+  SearchIcon,
+  SettingsIcon,
+  UserIcon,
+  UsersIcon,
+} from "lucide-react"
+import { useEffect, useState } from "react"
+
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { Input } from "@/components/ui/input"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { cn } from "cn"
+
+import { RightPanel } from "../right-hand-panel"
+import { CrewPanel, CrewsSection, TaskPanel } from "./crews"
+import { CREWS, type Crew, SESSIONS, type Session, TURNS } from "./data"
+import { OverviewSection } from "./overview"
+import { HarnessContext, type Panel, type Section, useHarness } from "./parts"
+import { SessionPanel, SessionsSection } from "./sessions"
+import { TurnPanel, TurnsSection } from "./turns"
+
+const SECTIONS: Array<{ id: Section; label: string; icon: typeof HomeIcon }> = [
+  { id: "overview", label: "Overview", icon: HomeIcon },
+  { id: "sessions", label: "Sessions", icon: BotIcon },
+  { id: "crews", label: "Crews", icon: UsersIcon },
+  { id: "turns", label: "Turns", icon: HistoryIcon },
+]
+
+const client = new QueryClient({
+  defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false } },
+})
+
+// The link holds what the user sees (rule 8). Open panels never go in it.
+function useLink() {
+  const [link, setLinkState] = useState(() => new URLSearchParams(window.location.search))
+  const setLink = (patch: Record<string, string | null>) => {
+    const next = new URLSearchParams(link)
+    for (const [key, value] of Object.entries(patch)) {
+      if (value === null || value === "") next.delete(key)
+      else next.set(key, value)
+    }
+    window.history.replaceState(null, "", next.size ? `?${next}` : window.location.pathname)
+    setLinkState(next)
+  }
+  return [link, setLink] as const
+}
+
+// Running sessions stream their next line every few seconds, the way a WebSocket
+// would deliver it. A hidden tab doesn't update; it catches up when looked at.
+function useLiveTranscripts(setSessions: (update: (all: Session[]) => Session[]) => void) {
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.hidden) return
+      setSessions((all) =>
+        all.map((s) => {
+          if (s.state !== "Running" || s.script.length === 0) return s
+          const [text, ...rest] = s.script
+          const from = text.startsWith("$ ") || text.startsWith("edit ") ? "tool" : "agent"
+          return { ...s, ago: 0, tokens: s.tokens + 1800, lines: [...s.lines, { id: `live-${s.id}-${s.lines.length}`, from, text, ago: 0 }], script: rest }
+        })
+      )
+    }, 2800)
+    return () => clearInterval(timer)
+  }, [setSessions])
+}
+
+type Theme = "light" | "dark" | "auto"
+function useTheme() {
+  // Shares the choice with the rest of the site, which keeps it under the same key.
+  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem("starlight-theme") as Theme | null) || "auto")
+  useEffect(() => {
+    const dark = theme === "dark" || (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    document.documentElement.dataset.theme = dark ? "dark" : "light"
+    localStorage.setItem("starlight-theme", theme === "auto" ? "" : theme)
+  }, [theme])
+  return [theme, setTheme] as const
+}
+
+export default function AgentSuperHarness() {
+  const [sessions, setSessions] = useState<Session[]>(SESSIONS)
+  const [crews, setCrews] = useState<Crew[]>(CREWS)
+  const [link, setLink] = useLink()
+  const [panel, openPanel] = useState<Panel | null>(null)
+  const [collapsed, setCollapsed] = useState(false)
+  const [theme, setTheme] = useTheme()
+  const [read, setRead] = useState<Set<string>>(new Set())
+  useLiveTranscripts(setSessions)
+  const section = (link.get("section") as Section | null) ?? "sessions"
+  const go = (next: Section, patch: Record<string, string | null> = {}) => setLink({ section: next === "sessions" ? null : next, ...patch })
+  const notices = noticesFor(sessions)
+  const unread = notices.filter((n) => !read.has(n.id)).length
+  const harness = { sessions, setSessions, crews, setCrews, link, setLink, go, panel, openPanel }
+  return (
+    <QueryClientProvider client={client}>
+      <HarnessContext.Provider value={harness}>
+        <TooltipProvider delay={300}>
+          <div className="@container relative flex h-dvh overflow-hidden wash text-foreground">
+            <aside
+              className={cn(
+                "hidden h-full shrink-0 flex-col gap-6 px-3 py-5 transition-[width] duration-200 @md:flex",
+                collapsed ? "w-[76px]" : "w-[248px]"
+              )}
+            >
+              <div className={cn("flex items-center gap-2", collapsed && "flex-col")}>
+                <a href="/" className={cn("flex h-10 items-center px-3 text-[1.05rem] tracking-[.03em]", collapsed && "px-0")}>
+                  {collapsed ? "H" : "harness"}
+                </a>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className={cn(!collapsed && "ml-auto")}
+                  aria-label={collapsed ? "Expand the sidebar" : "Collapse the sidebar"}
+                  onClick={() => setCollapsed(!collapsed)}
+                >
+                  {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
+                </Button>
+              </div>
+              <nav aria-label="Sections" className="grid gap-1">
+                {SECTIONS.map((item) => (
+                  <Tooltip key={item.id} disabled={!collapsed}>
+                    <TooltipTrigger
+                      render={
+                        <button
+                          type="button"
+                          aria-current={item.id === section ? "page" : undefined}
+                          onClick={() => go(item.id)}
+                          className={cn(
+                            "flex h-10 items-center gap-3 rounded-full px-3 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-xs",
+                            collapsed && "justify-center px-0"
+                          )}
+                        />
+                      }
+                    >
+                      <item.icon className="size-[18px] shrink-0" aria-hidden="true" />
+                      {collapsed ? <span className="sr-only">{item.label}</span> : item.label}
+                    </TooltipTrigger>
+                    <TooltipContent side="right">{item.label}</TooltipContent>
+                  </Tooltip>
+                ))}
+              </nav>
+              <Button
+                variant="ghost"
+                className={cn("mt-auto", collapsed ? "justify-center" : "justify-start px-3")}
+                aria-label="Settings"
+                render={<a href="/settings/" />}
+                nativeButton={false}
+              >
+                <SettingsIcon />
+                {!collapsed && "Settings"}
+              </Button>
+            </aside>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <header className="flex h-14 shrink-0 items-center gap-2 px-4 @md:px-6">
+                <TopSearch />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative ml-auto"
+                  aria-label={`Notifications, ${unread} unread`}
+                  aria-expanded={panel?.kind === "notifications"}
+                  onClick={() => openPanel({ kind: "notifications" })}
+                >
+                  <BellIcon />
+                  {unread > 0 && <Badge className="absolute -top-1 -right-1 h-4 min-w-4 px-1 text-[10px]">{unread}</Badge>}
+                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Account" />}>
+                    <UserIcon />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-48">
+                    <DropdownMenuGroup>
+                      <DropdownMenuLabel>Theme</DropdownMenuLabel>
+                      <DropdownMenuRadioGroup value={theme} onValueChange={(value) => setTheme(value as Theme)}>
+                        <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="auto">Match the system</DropdownMenuRadioItem>
+                      </DropdownMenuRadioGroup>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem render={<a href="/settings/" />}>Preferences</DropdownMenuItem>
+                    <DropdownMenuItem render={<a href="/" />}>Back to Fabric</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </header>
+              <main className="min-h-0 flex-1">
+                {section === "overview" && <OverviewSection />}
+                {section === "sessions" && <SessionsSection />}
+                {section === "crews" && <CrewsSection />}
+                {section === "turns" && <TurnsSection />}
+              </main>
+            </div>
+            {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
+            <nav
+              aria-label="Sections"
+              className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-full bg-card p-1 shadow-float @md:hidden"
+            >
+              {SECTIONS.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={item.id === section ? "page" : undefined}
+                  onClick={() => go(item.id)}
+                  className="flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
+                >
+                  <item.icon className="size-5" aria-hidden="true" />
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+            {panel && <OpenPanel panel={panel} notices={notices} read={read} setRead={setRead} />}
+          </div>
+        </TooltipProvider>
+      </HarnessContext.Provider>
+    </QueryClientProvider>
+  )
+}
+
+function OpenPanel({
+  panel,
+  notices,
+  read,
+  setRead,
+}: {
+  panel: Panel
+  notices: Notice[]
+  read: Set<string>
+  setRead: (update: (all: Set<string>) => Set<string>) => void
+}) {
+  const { sessions, crews, openPanel, go } = useHarness()
+  const close = () => openPanel(null)
+  if (panel.kind === "notifications") {
+    const markRead = (ids: string[]) => setRead((all) => new Set([...all, ...ids]))
+    return (
+      <RightPanel title="Notifications" onClose={close}>
+        {[...new Set(notices.map((n) => n.day))].map((day) => (
+          <section key={day} className="grid gap-4">
+            <h3 className="text-xs tracking-label text-faint uppercase">{day}</h3>
+            {[...new Set(notices.filter((n) => n.day === day).map((n) => n.type))].map((type) => {
+              const group = notices.filter((n) => n.day === day && n.type === type)
+              return (
+                <div key={type} className="grid gap-1.5">
+                  <div className="flex items-center text-sm">
+                    <span className="font-label">{type}</span>
+                    <Button variant="link" size="sm" className="ml-auto" onClick={() => markRead(group.map((n) => n.id))}>
+                      Mark all read
+                    </Button>
+                  </div>
+                  {group.map((notice) => (
+                    <article
+                      key={notice.id}
+                      data-read={read.has(notice.id)}
+                      className="grid gap-2 rounded-md border bg-background p-3 text-sm data-[read=true]:opacity-60"
+                    >
+                      <p>{notice.text}</p>
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => {
+                            markRead([notice.id])
+                            close()
+                            go(notice.target[0], notice.target[1])
+                          }}
+                        >
+                          {notice.action}
+                        </Button>
+                        <Button size="sm" variant="ghost" disabled={read.has(notice.id)} onClick={() => markRead([notice.id])}>
+                          <CheckIcon /> Mark read
+                        </Button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )
+            })}
+          </section>
+        ))}
+      </RightPanel>
+    )
+  }
+  if (panel.kind === "session") {
+    const session = sessions.find((s) => s.id === panel.id)
+    if (session === undefined) return null
+    return (
+      <RightPanel title={session.title} description={`${session.repo} · ${session.id}`} onClose={close}>
+        <SessionPanel key={session.id} session={session} />
+      </RightPanel>
+    )
+  }
+  if (panel.kind === "turn")
+    return (
+      <RightPanel title={`Turn #${panel.turn.id}`} description={panel.turn.sessionTitle} onClose={close}>
+        <TurnPanel turn={panel.turn} />
+      </RightPanel>
+    )
+  const crew = crews.find((c) => c.id === (panel.kind === "crew" ? panel.id : panel.crew))
+  if (crew === undefined) return null
+  if (panel.kind === "crew")
+    return (
+      <RightPanel title={crew.name} description={crew.repo} onClose={close}>
+        <CrewPanel crew={crew} />
+      </RightPanel>
+    )
+  const task = [...crew.tasks.Open, ...crew.tasks.Blocked, ...crew.tasks.Done].find((t) => t.id === panel.task)
+  if (task === undefined) return null
+  return (
+    <RightPanel title={task.title} description={crew.name} onClose={close}>
+      <TaskPanel crew={crew} task={task} />
+    </RightPanel>
+  )
+}
+
+type Notice = {
+  id: string
+  day: string
+  type: string
+  text: string
+  action: string
+  target: [Section, Record<string, string | null>]
+}
+
+// Notifications group by day, then by type, and each carries its action.
+function noticesFor(sessions: Session[]): Notice[] {
+  const open = (s: Session): Notice["target"] => ["sessions", { session: s.id, state: null, q: null }]
+  return [
+    ...sessions
+      .filter((s) => s.state === "Needs you")
+      .map((s) => ({ id: `q-${s.id}`, day: "Today", type: "Questions", text: `${s.title}: ${s.question}`, action: "Answer", target: open(s) })),
+    ...sessions
+      .filter((s) => s.state === "Failed")
+      .map((s) => ({ id: `f-${s.id}`, day: "Today", type: "Failed turns", text: `${s.title}: ${s.failure}`, action: "Open the session", target: open(s) })),
+    {
+      id: "pr-233",
+      day: "Today",
+      type: "Pull requests",
+      text: "Upgrade the iOS app to the new SDK opened #233. Its build is green.",
+      action: "Open the session",
+      target: ["sessions", { session: "s-5e12", state: null, q: null }],
+    },
+    {
+      id: "crew-done",
+      day: "Yesterday",
+      type: "Crews",
+      text: "Quarterly dependency bumps reached its goal: 3 of 3 tasks merged.",
+      action: "Open the crew",
+      target: ["crews", { crew: "c-q4-deps" }],
+    },
+  ]
+}
+
+// Top-bar search: finds sessions, crews and turns, grouped by type. A result opens its
+// item. There is no Command-K palette.
+function TopSearch() {
+  const { sessions, crews, go, openPanel } = useHarness()
+  const [query, setQuery] = useState("")
+  const [open, setOpen] = useState(false)
+  const text = query.trim().toLowerCase()
+  const groups = [
+    {
+      type: "Sessions",
+      hits: sessions
+        .filter((s) => `${s.title} ${s.repo} ${s.branch}`.toLowerCase().includes(text))
+        .slice(0, 5)
+        .map((s) => ({ key: s.id, label: s.title, hint: s.repo, pick: () => go("sessions", { session: s.id, state: null, q: null }) })),
+    },
+    {
+      type: "Crews",
+      hits: crews
+        .filter((c) => `${c.name} ${c.goal}`.toLowerCase().includes(text))
+        .slice(0, 5)
+        .map((c) => ({ key: c.id, label: c.name, hint: c.repo, pick: () => go("crews", { crew: c.id }) })),
+    },
+    {
+      type: "Turns",
+      hits: TURNS.filter((t) => `${t.prompt} #${t.id}`.toLowerCase().includes(text))
+        .slice(0, 5)
+        .map((t) => ({
+          key: String(t.id),
+          label: `#${t.id} ${t.prompt}`,
+          hint: t.sessionTitle,
+          pick: () => {
+            go("turns")
+            openPanel({ kind: "turn", turn: t })
+          },
+        })),
+    },
+  ].filter((group) => group.hits.length > 0)
+  return (
+    <div
+      className="relative max-w-md flex-1"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false)
+      }}
+    >
+      <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Input
+        aria-label="Search"
+        placeholder="Search sessions, crews and turns"
+        className="bg-card pl-9"
+        value={query}
+        onFocus={() => setOpen(true)}
+        onChange={(event) => {
+          setQuery(event.target.value)
+          setOpen(true)
+        }}
+      />
+      {open && text !== "" && (
+        <div className="absolute inset-x-0 top-11 z-30 grid max-h-[70dvh] gap-3 overflow-y-auto rounded-lg bg-card p-3 shadow-float">
+          {groups.length === 0 && <p className="px-2 text-sm text-muted-foreground">Nothing matches "{query}". Try a repository or a prompt.</p>}
+          {groups.map((group) => (
+            <section key={group.type}>
+              <h3 className="px-2 text-xs tracking-label text-faint uppercase">{group.type}</h3>
+              {group.hits.map((hit) => (
+                <button
+                  key={hit.key}
+                  type="button"
+                  onClick={() => {
+                    hit.pick()
+                    setOpen(false)
+                  }}
+                  className="grid w-full gap-0.5 rounded-md px-2 py-1.5 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
+                >
+                  <span className="truncate">{hit.label}</span>
+                  <span className="truncate text-xs text-muted-foreground">{hit.hint}</span>
+                </button>
+              ))}
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
