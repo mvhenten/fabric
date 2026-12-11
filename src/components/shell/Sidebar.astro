@@ -65,7 +65,7 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
       <Settings aria-hidden="true" size={18} strokeWidth={1.75} />
       <span class="label">Settings</span>
     </a>
-    <button class="section collapse" type="button" data-name="Expand sidebar" aria-label="Collapse sidebar">
+    <button class="section sidebar-toggle" type="button" data-name="Expand sidebar" aria-label="Collapse sidebar">
       <span class="when-open"><PanelLeftClose aria-hidden="true" size={18} strokeWidth={1.75} /></span>
       <span class="when-collapsed"><PanelLeftOpen aria-hidden="true" size={18} strokeWidth={1.75} /></span>
       <span class="label">Collapse</span>
@@ -79,7 +79,7 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
   // The collapsed state lives on <html> (set before paint by the head script in
   // astro.config.mjs) and in localStorage, so it holds across pages.
   const root = document.documentElement;
-  const button = document.querySelector<HTMLButtonElement>(".shell-nav .collapse")!;
+  const button = document.querySelector<HTMLButtonElement>(".shell-nav .sidebar-toggle")!;
   const sync = () => {
     const collapsed = root.dataset.sidebar === "collapsed";
     button.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
@@ -96,6 +96,11 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
 </script>
 
 <style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
   .shell-nav {
     display: flex;
     flex-direction: column;
@@ -124,7 +129,8 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
     flex: none;
     color: var(--fabric-dim);
   }
-  .section:hover {
+  .section:hover,
+  .foot .section[aria-current="page"] {
     background: var(--sl-color-accent-low);
   }
   .pages {
@@ -148,23 +154,26 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
     font-weight: 500;
   }
   .foot {
+    position: sticky;
+    bottom: 0;
     margin-top: auto;
+    background: var(--sl-color-bg-sidebar);
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     padding-block: 1rem;
     border-top: 1px solid var(--sl-color-hairline);
   }
-  .collapse {
+  .sidebar-toggle {
     color: var(--fabric-dim);
   }
   .when-collapsed,
-  .collapse {
+  .sidebar-toggle {
     display: none;
   }
 
   @media (min-width: 50rem) {
-    .collapse,
+    .sidebar-toggle,
     .when-open {
       display: inline-flex;
     }

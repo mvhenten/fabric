@@ -12,8 +12,9 @@ Every page is plain markdown too: add `.md` to its path, for example [/component
 ## What's here
 
 - **Foundations:** the [design tokens](/foundations/tokens/): colour, type, spacing, radius, and the light and dark themes. They come from the recall dashboard.
-- **Rules and patterns:** the [UI tenets and rules](/rules/ui-tenets/), [phones and tablets](/rules/phones-and-tablets/), [layouts](/rules/layouts/) and the [frontend and UX rules](/rules/frontend-ux-rules/).
+- **Rules and patterns:** the [UI tenets and rules](/rules/ui-tenets/), [phones and tablets](/rules/phones-and-tablets/), [layouts](/rules/layouts/), [inline documentation](/rules/inline-documentation/) and the [frontend and UX rules](/rules/frontend-ux-rules/).
 - **Components:** one page per component the tenets name, from the [app shell](/components/app-shell/) to [selection](/components/selection/). Each has a live sample built on shadcn/ui, Tailwind, ReUI and AI Elements.
+- **Demos:** whole apps built from these parts: the [agent super harness](/demos/agent-super-harness/), the [agent sandbox runtime](/demos/agent-sandbox-runtime/), [email and calendar](/demos/email-calendar/) and the [task board](/demos/task-board/).
 - **Building:** the [preferred stack](/building/stack/), [testing](/building/testing/) and the [starter kit](/building/starter-kit/).
 
 Where the recall dashboard and the tenets disagree, the tenets win.

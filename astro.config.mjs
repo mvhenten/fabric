@@ -2,6 +2,7 @@ import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import { DEMO_APPS } from "./src/lib/demo-apps.mjs";
 
 // Pages serves the site from https://fabric.technischepartij.nl/ (its custom domain).
 export default defineConfig({
@@ -32,15 +33,7 @@ export default defineConfig({
         { label: "Foundations", items: [{ autogenerate: { directory: "foundations" } }] },
         { label: "Rules and patterns", items: [{ autogenerate: { directory: "rules" } }] },
         { label: "Components", items: [{ autogenerate: { directory: "components" } }] },
-        {
-          label: "Demos",
-          items: [
-            { label: "Agent super harness", link: "/demos/agent-super-harness/" },
-            { label: "Agent sandbox runtime", link: "/demos/agent-sandbox-runtime/" },
-            { label: "Email and calendar", link: "/demos/email-calendar/" },
-            { label: "Task board", link: "/demos/task-board/" },
-          ],
-        },
+        { label: "Demos", items: DEMO_APPS },
         { label: "Building", items: [{ autogenerate: { directory: "building" } }] },
       ],
     }),

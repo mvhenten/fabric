@@ -2,7 +2,7 @@
 title: "Frontend and UX rules"
 description: "Matthijs's rules for data loading, live updates, tabs and workers, building, and layout in any web app."
 sidebar:
-  order: 4
+  order: 5
 ---
 
 Carried over word for word from the Recall memory "frontend-ux-rules" (Matthijs, 2026-12-06). Read before designing or building UI.
