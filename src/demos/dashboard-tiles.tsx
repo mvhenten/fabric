@@ -33,7 +33,7 @@ function TimeChart({
   const config = { [dataKey]: { label: title, color } } satisfies ChartConfig
   const data = DAYS.filter((d) => d.day >= range[0] && d.day <= range[1])
   return (
-    <a href="#" className="grid gap-2 rounded-lg bg-card p-5 shadow-soft">
+    <a href="#" className="grid min-w-0 gap-2 rounded-lg bg-card p-5 shadow-soft">
       <span className="text-sm">{title}</span>
       <ChartContainer config={config} className="h-40 w-full select-none">
         <AreaChart

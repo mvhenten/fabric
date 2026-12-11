@@ -33,7 +33,7 @@ export default function BoardSample() {
   return (
     <div className="relative min-h-[420px] overflow-x-auto p-6">
       <Kanban value={columns} onValueChange={setColumns} getItemValue={(card) => card.id}>
-        <KanbanBoard className="grid min-w-[720px] grid-cols-4 gap-4">
+        <KanbanBoard className="grid min-w-[720px] grid-cols-4 gap-4 sm:grid-cols-4">
           {Object.entries(columns).map(([column, cards]) => (
             <KanbanColumn key={column} value={column} className="rounded-lg bg-muted/60 p-3">
               <div className="mb-3 flex items-center gap-2">

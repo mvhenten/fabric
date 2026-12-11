@@ -43,7 +43,7 @@ export default function GanttSample() {
       <Gantt
         defaultEvents={defaultEvents}
         resources={RESOURCES}
-        defaultScale="week"
+        defaultScale="month"
         treePanel={{ width: 180 }}
         onEventUpdate={() => true}
         onEventClick={({ event, start, end }) => setOpen({ title: event.title, start, end })}
