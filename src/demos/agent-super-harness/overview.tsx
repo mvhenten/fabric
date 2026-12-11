@@ -24,7 +24,7 @@ export function OverviewSection() {
     .sort((a, b) => a.line.ago - b.line.ago)
     .slice(0, 6)
   return (
-    <div className="grid h-full content-start gap-6 overflow-y-auto px-4 pt-5 pb-24 @md:px-10 @md:pt-8 @md:pb-8">
+    <div className="grid h-full content-start gap-3 overflow-y-auto px-4 pt-2 pb-24 @md:gap-6 @md:px-10 @md:pt-8 @md:pb-8">
       <PageHeader trail={[]} title="Overview" />
       <div className="grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-4">
         {tiles.map((tile) => (

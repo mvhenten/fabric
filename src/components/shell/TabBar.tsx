@@ -16,14 +16,16 @@ export type Tab = {
 const tabClass =
   "flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground aria-disabled:opacity-60"
 
-// The floating tab bar that replaces the sidebar on phones and portrait tablets. The
-// caller hides it from the width where the sidebar shows, through className. On a
-// phone it also holds the page's primary action, the last item in the bar.
+// The floating tab bar that replaces the sidebar on phones and portrait tablets. It is
+// fixed just above the bottom edge whatever the content's height, so the content keeps
+// bottom padding to clear it. The caller hides it from the width where the sidebar
+// shows, through className. On a phone it also holds the page's primary action, the
+// last item in the bar.
 export function TabBar({ tabs, action, className }: { tabs: Tab[]; action?: PrimaryAction; className: string }) {
   return (
     <nav
       aria-label="Sections"
-      className={cn("absolute inset-x-4 bottom-4 z-10 flex justify-around gap-1 rounded-lg bg-card p-1 shadow-float", className)}
+      className={cn("fixed inset-x-4 bottom-4 z-10 flex justify-around gap-1 rounded-lg bg-card p-1 shadow-float", className)}
     >
       {tabs.map((tab) => {
         const body = (

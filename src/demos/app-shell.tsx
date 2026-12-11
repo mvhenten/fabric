@@ -163,7 +163,7 @@ export default function AppShellSample() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </header>
-            <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-24 @md:px-10 @md:pt-9">
+            <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-24 @md:px-10 @md:pt-9">
               <PageHeader trail={[{ label: section }]} title="Website relaunch" />
               <Tabs defaultValue="board" className="mt-3">
                 <TabsList>

@@ -161,8 +161,8 @@ function Shell() {
               </DropdownMenuContent>
             </DropdownMenu>
           </header>
-          <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-24 @md:px-10 @md:pt-7 @md:pb-10">
-            <PageHeader trail={[{ label: "Sandbox runtime", onClick: () => go("overview") }]} title={section.title} className="mb-6" />
+          <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-24 @md:px-10 @md:pt-7 @md:pb-10">
+            <PageHeader trail={[{ label: "Sandbox runtime", onClick: () => go("overview") }]} title={section.title} className="mb-3 @md:mb-6" />
             {section.id === "overview" && <Overview onHelp={() => openPanel("help")} />}
             {section.id === "hosts" && <Hosts params={params} onHelp={() => openPanel("help")} />}
             {section.id === "boxes" && <Boxes params={params} />}

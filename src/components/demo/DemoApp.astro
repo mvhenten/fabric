@@ -28,7 +28,8 @@ const page = back ?? Astro.url.pathname.replace(/app\/?$/, "");
       if (window.top !== window.self) document.documentElement.dataset.framed = "";
     </script>
   </head>
-  <body>
+  <!-- not-content gives the app the site's reset for lists and links. -->
+  <body class="not-content">
     <slot />
     <a class="demo-back" href={page}>Back to the {title} page</a>
   </body>

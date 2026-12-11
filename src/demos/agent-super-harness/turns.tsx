@@ -88,7 +88,7 @@ export function TurnsSection() {
   }
   const active = FACETS.flatMap(([key]) => list(key).map((value) => ({ key, value })))
   return (
-    <div className="flex h-full min-h-0 flex-col gap-5 overflow-y-auto px-4 pt-5 pb-24 @md:px-10 @md:pt-8 @md:pb-8">
+    <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-24 @md:gap-5 @md:px-10 @md:pt-8 @md:pb-8">
       <PageHeader trail={[["Overview", "overview"]]} title="Turns" />
       <div className="flex min-h-0 gap-6">
         {filtersOpen && (

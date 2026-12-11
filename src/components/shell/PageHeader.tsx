@@ -18,8 +18,8 @@ export type PrimaryAction = { label: string; icon: ComponentType; onClick: () =>
 export type Crumb = { label: string; onClick?: () => void }
 
 // The compact page header: a breadcrumb trail, a small title and the page's actions.
-// On a phone it shows only the title and the secondary actions: back is the edge swipe
-// and the back control, and the primary action moves to the tab bar.
+// On a phone it is one compact line: the title and any secondary actions. Back is the
+// edge swipe and the back control, and the primary action moves to the tab bar.
 export function PageHeader({
   trail = [],
   title,
@@ -34,7 +34,7 @@ export function PageHeader({
   children?: ReactNode
 }) {
   return (
-    <div className={cn("flex flex-wrap items-end gap-3", className)}>
+    <div className={cn("flex flex-wrap items-center gap-3 @md:items-end", className)}>
       <div className="min-w-0 grow basis-64">
         <Breadcrumb className="mb-1 hidden @md:block">
           <BreadcrumbList className="flex-nowrap">
@@ -55,7 +55,7 @@ export function PageHeader({
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <h1 className="truncate text-xl font-title">{title}</h1>
+        <h1 className="truncate text-base font-title @md:text-xl">{title}</h1>
       </div>
       {children}
       {action && (

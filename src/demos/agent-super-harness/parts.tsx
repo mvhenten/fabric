@@ -96,7 +96,7 @@ export function ThreeColumn({
     <div className="flex h-full min-h-0">
       <section
         className={cn(
-          "min-h-0 w-full flex-col gap-3 overflow-y-auto px-4 pt-5 pb-24 @3xl:flex @3xl:w-80 @3xl:shrink-0 @3xl:pb-6 @md:px-6",
+          "min-h-0 w-full flex-col gap-3 overflow-y-auto px-4 pt-2 pb-24 @md:pt-5 @3xl:flex @3xl:w-80 @3xl:shrink-0 @3xl:pb-6 @md:px-6",
           selected ? "hidden" : "flex"
         )}
       >
