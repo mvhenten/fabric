@@ -14,8 +14,9 @@ import {
   UserIcon,
   UsersIcon,
 } from "lucide-react"
-import { useState } from "react"
+import { type CSSProperties, useEffect, useRef, useState } from "react"
 
+import { resizable, storeCollapsed, storedCollapsed, storedWidth } from "@/components/shell/pane"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -50,10 +51,29 @@ const SECTIONS = [
 
 // The shell every page sits in: a sidebar that collapses Outlook-style to icons, a top
 // bar with search, notifications and the account menu, and a compact page header.
+// Open, the viewer drags the sidebar's edge to resize it; width and collapsed state persist.
 // The sample answers to its own width: below the md container size it shows the
 // phone layout, with a floating tab bar instead of the sidebar.
 export default function AppShellSample() {
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(() => storedCollapsed("sample-sidebar"))
+  const sidebar = useRef<HTMLElement>(null)
+  const handle = useRef<HTMLDivElement>(null)
+  const toggle = () => {
+    storeCollapsed("sample-sidebar", !collapsed)
+    setCollapsed(!collapsed)
+  }
+  useEffect(() => {
+    if (collapsed) return
+    const pane = sidebar.current!
+    return resizable(handle.current!, {
+      name: "sample-sidebar",
+      edge: "end",
+      min: 200,
+      max: () => 400,
+      width: () => pane.getBoundingClientRect().width,
+      apply: (w) => pane.style.setProperty("--sidebar-w", `${w}px`),
+    })
+  }, [collapsed])
   const [section, setSection] = useState("Projects")
   const [notifications, setNotifications] = useState(false)
   return (
@@ -61,11 +81,23 @@ export default function AppShellSample() {
       <div className="@container relative h-[560px] wash">
         <div className="flex h-full">
           <aside
+            ref={sidebar}
+            style={{ "--sidebar-w": `${storedWidth("sample-sidebar") ?? 248}px` } as CSSProperties}
             className={cn(
-              "hidden h-full shrink-0 flex-col gap-6 px-3 py-5 transition-[width] duration-200 @md:flex",
-              collapsed ? "w-[76px]" : "w-[248px]"
+              "relative hidden h-full shrink-0 flex-col gap-6 px-3 py-5 @md:flex",
+              collapsed ? "w-[76px]" : "w-(--sidebar-w)"
             )}
           >
+            {!collapsed && (
+              <div
+                ref={handle}
+                role="separator"
+                aria-orientation="vertical"
+                aria-label="Resize the sidebar"
+                tabIndex={0}
+                className="pane-handle -right-1"
+              />
+            )}
             <div className={cn("flex items-center gap-2", collapsed && "flex-col")}>
               <span className={cn("flex h-10 items-center px-3 text-[1.05rem] tracking-[.03em]", collapsed && "px-0")}>
                 {collapsed ? "F" : "fabric"}
@@ -75,7 +107,7 @@ export default function AppShellSample() {
                 size="icon-sm"
                 className={cn(!collapsed && "ml-auto")}
                 aria-label={collapsed ? "Expand the sidebar" : "Collapse the sidebar"}
-                onClick={() => setCollapsed(!collapsed)}
+                onClick={toggle}
               >
                 {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
               </Button>
