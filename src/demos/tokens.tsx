@@ -33,7 +33,7 @@ export default function TokensSample() {
       <section className="grid gap-2">
         <h3 className="text-xs tracking-label text-faint uppercase">Radius and shadow</h3>
         <div className="flex flex-wrap gap-3">
-          {["rounded-sm", "rounded-md", "rounded-lg", "rounded-xl"].map((radius) => (
+          {["rounded-md", "rounded-lg", "rounded-xl", "rounded-2xl"].map((radius) => (
             <div key={radius} className={`grid size-20 place-content-center bg-card text-xs shadow-soft ${radius}`}>
               {radius}
             </div>

@@ -2431,7 +2431,7 @@ function GanttView({
               >
                 {/* today reads as a soft pill, not just tinted text */}
                 {unit.isToday ? (
-                  <span className="bg-primary/10 truncate rounded-full px-1.5 py-px">
+                  <span className="bg-primary/10 truncate rounded-md px-1.5 py-px">
                     {unit.label}
                   </span>
                 ) : (
@@ -3829,7 +3829,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                   ) : (
                     // fainter than a per-event ghost: a whole-row context
                     // band must never compete with the bars on it
-                    <span className="relative block h-full w-full rounded-sm border border-(--gantt-event-color)/25 bg-(--gantt-event-color)/6" />
+                    <span className="relative block h-full w-full rounded-md border border-(--gantt-event-color)/25 bg-(--gantt-event-color)/6" />
                   ))}
               </div>
             )
@@ -3890,7 +3890,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
                 ) : (
                   // block child (not inset-0) so the px-px padding holds and
                   // the outline lands exactly on the bar's own box
-                  <span className="relative block h-full w-full rounded-sm border border-(--gantt-event-color)/40 bg-(--gantt-event-color)/10" />
+                  <span className="relative block h-full w-full rounded-md border border-(--gantt-event-color)/40 bg-(--gantt-event-color)/10" />
                 ))}
             </div>
           )
@@ -4069,7 +4069,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
               // color with just a dashed border.
               /* height via the class, not an inline style, so a consumer's
                  own selector can still outrank it */
-              "pointer-events-none absolute z-40 h-(--gantt-ghost-height) rounded-sm border border-dashed font-medium",
+              "pointer-events-none absolute z-40 h-(--gantt-ghost-height) rounded-md border border-dashed font-medium",
               !ghost.valid &&
                 "border-destructive bg-destructive/10 text-destructive",
               ghost.valid &&
@@ -4134,7 +4134,7 @@ const GanttTimelineRow = memo(function GanttTimelineRow({
             // the bar it is going under - as a tint that read as a smudge over
             // the bar's own label. Punched out of the backdrop it reads as a
             // distinct object sliding underneath, which is what it is.
-            className="border-primary bg-background pointer-events-none absolute z-40 overflow-hidden rounded-sm border border-dashed"
+            className="border-primary bg-background pointer-events-none absolute z-40 overflow-hidden rounded-md border border-dashed"
             style={{
               insetInlineStart: `${draft.from * 100}%`,
               width: `${Math.max((draft.to - draft.from) * 100, 0.5)}%`,

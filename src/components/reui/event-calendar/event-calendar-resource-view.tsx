@@ -443,7 +443,7 @@ function EventCalendarResourceAllDayCell({
           data-slot="event-calendar-drop-indicator"
           data-drop-target={isDropTarget}
           className={cn(
-            "pointer-events-none absolute inset-0.5 z-10 rounded-sm border border-dashed",
+            "pointer-events-none absolute inset-0.5 z-10 rounded-md border border-dashed",
             isDropTarget === "valid"
               ? "border-primary/50"
               : "border-destructive/60",

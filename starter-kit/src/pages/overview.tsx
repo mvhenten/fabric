@@ -16,7 +16,7 @@ export function Overview() {
       <PageHeader title="Overview" />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {TILES.map((tile) => (
-          <Link key={tile.label} to={tile.to} className="grid gap-1 rounded-lg bg-card p-5 shadow-soft hover:shadow-lift">
+          <Link key={tile.label} to={tile.to} className="grid gap-1 rounded-2xl bg-card p-5 shadow-soft hover:shadow-lift">
             <span className="text-sm">{tile.label}</span>
             <span className="text-3xl font-title">{new Intl.NumberFormat().format(tile.value)}</span>
             <span className="text-xs text-muted-foreground">{describeChange(tile.value, tile.previous, tile.period)}</span>

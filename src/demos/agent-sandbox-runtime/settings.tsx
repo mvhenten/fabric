@@ -88,7 +88,7 @@ export function Settings() {
           <a
             key={category}
             href={`#settings-${category.toLowerCase()}`}
-            className="rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground"
+            className="rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:bg-card/70 hover:text-foreground"
           >
             {category}
           </a>
@@ -103,7 +103,7 @@ export function Settings() {
         {categories
           .filter((category) => shown.some((s) => s.category === category))
           .map((category) => (
-            <section key={category} id={`settings-${category.toLowerCase()}`} className="grid gap-1 rounded-xl bg-card p-5 shadow-soft">
+            <section key={category} id={`settings-${category.toLowerCase()}`} className="grid gap-1 rounded-lg bg-card p-5 shadow-soft">
               <h2 className="mb-2 font-label">{category}</h2>
               {shown
                 .filter((s) => s.category === category)

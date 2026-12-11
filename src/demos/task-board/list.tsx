@@ -72,7 +72,7 @@ export function ListTasks({
   })
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <div className="min-h-0 flex-1 overflow-auto rounded-xl border bg-card">
+      <div className="min-h-0 flex-1 overflow-auto rounded-lg border bg-card">
         <table className="w-full min-w-[820px] text-sm">
           <TableHeader className="sticky top-0 z-10 bg-card">
             {table.getHeaderGroups().map((group) => (

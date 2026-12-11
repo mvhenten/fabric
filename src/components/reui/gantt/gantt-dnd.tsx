@@ -323,7 +323,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
       diamond.style.border = `1px solid ${color}`
       barEl.appendChild(diamond)
     } else {
-      barEl.className = "shrink-0 rounded-sm shadow-lg"
+      barEl.className = "shrink-0 rounded-md shadow-lg"
       barEl.style.width = `${barWidth}px`
       barEl.style.height = "100%"
       barEl.style.background = `color-mix(in oklab, ${color} 22%, var(--color-background))`

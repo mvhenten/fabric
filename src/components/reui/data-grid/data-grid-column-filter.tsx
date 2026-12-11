@@ -140,7 +140,7 @@ function DataGridColumnFilter<TData extends object, TValue>({
                   >
                     <div
                       className={cn(
-                        "border-primary rounded-sm flex h-4 w-4 items-center justify-center border",
+                        "border-primary rounded-md flex h-4 w-4 items-center justify-center border",
                         isSelected
                           ? "bg-primary text-primary-foreground"
                           : "opacity-50 [&_svg]:invisible"

@@ -113,7 +113,7 @@
   --chart-3: var(--fabric-chart-3);
   --chart-4: var(--fabric-chart-4);
   --chart-5: var(--fabric-chart-5);
-  --radius: 12px;
+  --radius: 5px;
   --sidebar: var(--fabric-bg);
   --sidebar-foreground: var(--fabric-ink);
   --sidebar-primary: var(--fabric-primary);
@@ -144,11 +144,11 @@
   --tracking-title: 0.005em;
   --tracking-label: 0.1em;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
-  --radius-2xl: 28px;
+  --radius-*: initial;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+  --radius-xl: 11px;
+  --radius-2xl: 15px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

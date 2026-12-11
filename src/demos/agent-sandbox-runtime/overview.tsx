@@ -10,7 +10,7 @@ import { InfoButton, StatePill, ago, navigate, number, percent } from "./parts"
 // A tile that links to the page behind it.
 function Tile({ label, onOpen, children, help }: { label: string; onOpen: () => void; children: React.ReactNode; help?: React.ReactNode }) {
   return (
-    <div className="grid content-start gap-2 rounded-lg bg-card p-5 shadow-soft">
+    <div className="grid content-start gap-2 rounded-2xl bg-card p-5 shadow-soft">
       <div className="flex items-center gap-1">
         <button type="button" onClick={onOpen} className="group flex items-center gap-1 text-xs text-faint hover:text-foreground">
           {label}

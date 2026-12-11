@@ -71,7 +71,7 @@ export function NotificationsPanel({ goTo }: { goTo: Goto }) {
             </Button>
           </div>
           {group.cards.map((card) => (
-            <div key={card.id} className="grid gap-2 rounded-xl border bg-background/60 p-3 text-sm">
+            <div key={card.id} className="grid gap-2 rounded-lg border bg-background/60 p-3 text-sm">
               <p>{card.text}</p>
               <div className="flex gap-2">
                 <Button size="sm" variant="secondary" onClick={() => goTo(card.patch)}>{card.action}</Button>

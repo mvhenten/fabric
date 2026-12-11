@@ -37,7 +37,7 @@ export function CalendarTasks({ tasks, onOpen, onChange }: ViewProps) {
         )
       }}
       onEventClick={({ eventId }) => onOpen(eventId)}
-      className="min-h-0 w-full flex-1 rounded-xl border bg-card"
+      className="min-h-0 w-full flex-1 rounded-lg border bg-card"
     >
       <EventCalendarNav />
       <EventCalendarContent />

@@ -1858,7 +1858,7 @@ function DataGridTableResizeIndicator({
       <div className="bg-primary/85 absolute inset-y-0 left-0 w-px -translate-x-1/2" />
       <div
         ref={indicatorHeadRef}
-        className="bg-primary rounded-b-sm absolute top-0 left-0 -translate-x-1/2 shadow-xs"
+        className="bg-primary rounded-b-md absolute top-0 left-0 -translate-x-1/2 shadow-xs"
         style={{ width: 5 }}
       />
     </div>
@@ -2622,7 +2622,7 @@ function DataGridTableRowPin<TData extends object>({
         }
       }}
       className={cn(
-        "text-muted-foreground hover:text-foreground rounded-lg inline-flex size-7 items-center justify-center transition-colors",
+        "text-muted-foreground hover:text-foreground rounded-md inline-flex size-7 items-center justify-center transition-colors",
         isPinned && "text-primary hover:text-primary/80"
       )}
     >
@@ -2764,7 +2764,7 @@ function DataGridTableRowExpand<TData extends object>({
             row.toggleExpanded()
           }}
           className={cn(
-            "text-muted-foreground hover:text-foreground rounded-lg inline-flex items-center justify-center transition-colors",
+            "text-muted-foreground hover:text-foreground rounded-md inline-flex items-center justify-center transition-colors",
             controlSize
           )}
         >
