@@ -253,7 +253,7 @@ export function logsFor(box: Box): LogLine[] {
   if (box.state === "Paused") add("info", "vmm", "Paused; memory kept on the host")
   if (box.state === "Stopped") add("info", "vmm", "Stopped by the session owner; disk kept for 7 days")
   if (box.state === "Failed") {
-    add("warn", "guest", "Memory pressure: reclaiming page cache")
+    if (box.failure?.startsWith("Out of memory")) add("warn", "guest", "Memory pressure: reclaiming page cache")
     add("error", box.failure?.startsWith("The host") ? "control" : "vmm", box.failure ?? "The box failed.")
   }
   return lines

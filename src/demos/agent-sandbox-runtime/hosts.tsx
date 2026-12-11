@@ -140,9 +140,10 @@ function HostDetail({ host, selectedBox }: { host: HostRow; selectedBox: string 
       <Section title="Capacity" description="How much of the host its boxes hold.">
         <div className="grid max-w-lg gap-4">
           <Capacity host={host} label="Box slots" />
-          <Progress value={(cpus / host.cpus) * 100}>
-            <ProgressLabel className="font-body text-muted-foreground">CPUs given out</ProgressLabel>
-            <ProgressValue>{() => `${cpus} of ${host.cpus} · ${percent(cpus / host.cpus)}`}</ProgressValue>
+          {/* Boxes may get up to two vCPUs per core, since agents mostly wait on the model. */}
+          <Progress value={(cpus / (host.cpus * 2)) * 100}>
+            <ProgressLabel className="font-body text-muted-foreground">vCPUs given out</ProgressLabel>
+            <ProgressValue>{() => `${cpus} of ${host.cpus * 2} · ${percent(cpus / (host.cpus * 2))}`}</ProgressValue>
           </Progress>
           <Progress value={(memory / host.memoryGb) * 100}>
             <ProgressLabel className="font-body text-muted-foreground">Memory given out</ProgressLabel>
@@ -154,7 +155,7 @@ function HostDetail({ host, selectedBox }: { host: HostRow; selectedBox: string 
         <Facts
           items={[
             ["Machine", host.provider],
-            ["CPUs", `${host.cpus} cores`],
+            ["CPUs", `${host.cpus} cores, up to ${host.cpus * 2} vCPUs for boxes`],
             ["Memory", `${host.memoryGb} GB`],
             ["Disk", `${number(host.diskTb, 1)} TB NVMe`],
             ["Kernel", host.kernel],

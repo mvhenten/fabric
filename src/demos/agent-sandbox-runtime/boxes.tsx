@@ -189,7 +189,7 @@ export function Boxes({ params }: { params: URLSearchParams }) {
             </Button>
           </Empty>
         ) : (
-          <div className="max-h-[calc(100dvh-17rem)] overflow-auto rounded-lg border bg-card">
+          <div className="max-h-[calc(100dvh-19rem)] overflow-auto rounded-lg border bg-card">
             <table className="w-full min-w-[880px] caption-bottom text-sm">
               <TableHeader className="sticky top-0 z-10 bg-card">
                 {table.getHeaderGroups().map((group) => (

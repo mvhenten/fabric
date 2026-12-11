@@ -96,8 +96,9 @@ function Shell() {
     setCollapsed(!collapsed)
   }
 
+  // not-content opts out of the documentation site's prose styles for lists and links.
   return (
-    <div className="@container relative h-dvh overflow-hidden wash text-foreground">
+    <div className="not-content @container relative h-dvh overflow-hidden wash text-foreground">
       <div className="flex h-full">
         <aside
           className={cn(
