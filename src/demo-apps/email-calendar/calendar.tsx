@@ -5,7 +5,7 @@ import { EventCalendar } from "@/components/reui/event-calendar/event-calendar"
 import { EventCalendarContent } from "@/components/reui/event-calendar/event-calendar-content"
 import { EventCalendarNav } from "@/components/reui/event-calendar/event-calendar-nav"
 import type { CalendarEvent } from "@/components/reui/event-calendar/event-calendar-types"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+import { PageHeader } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
@@ -47,14 +47,7 @@ export function CalendarPage({
 
   return (
     <div className="flex h-full min-h-0 flex-col px-4 pt-2 md:px-6">
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>Northwind</BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem><BreadcrumbPage>Calendar</BreadcrumbPage></BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-      <h1 className="mt-1 mb-3 text-xl font-title">Calendar</h1>
+      <PageHeader trail={[{ label: "Northwind" }]} title="Calendar" className="mb-3" />
       {visible.length === 0 ? (
         <Empty className="flex-1">
           <EmptyHeader>

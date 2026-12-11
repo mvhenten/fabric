@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
+import { TabBar } from "@/components/shell/TabBar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -208,23 +209,10 @@ export default function AgentSuperHarness() {
               </main>
             </div>
             {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
-            <nav
-              aria-label="Sections"
-              className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-lg bg-card p-1 shadow-float @md:hidden"
-            >
-              {SECTIONS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-current={item.id === section ? "page" : undefined}
-                  onClick={() => go(item.id)}
-                  className="flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
-                >
-                  <item.icon className="size-5" aria-hidden="true" />
-                  {item.label}
-                </button>
-              ))}
-            </nav>
+            <TabBar
+              className="@md:hidden"
+              tabs={SECTIONS.map((item) => ({ ...item, current: item.id === section, onClick: () => go(item.id) }))}
+            />
             {panel && <OpenPanel panel={panel} notices={notices} read={read} setRead={setRead} />}
           </div>
         </TooltipProvider>
