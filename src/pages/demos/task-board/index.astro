@@ -1,0 +1,23 @@
+---
+// The task board demo: a whole sample app on its own page, outside the docs shell.
+import "../../../styles/global.css";
+import TaskBoardApp from "../../../demos/task-board/task-board";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task board · Fabric demos</title>
+    <meta name="description" content="A sample project app: the same tasks as a board, a list, a Gantt chart and a calendar." />
+    <script is:inline>
+      // The site's theme pick, applied before the first paint.
+      const theme = localStorage.getItem("starlight-theme");
+      const light = window.matchMedia("(prefers-color-scheme: light)").matches;
+      document.documentElement.dataset.theme = theme || (light ? "light" : "dark");
+    </script>
+  </head>
+  <body class="m-0 bg-background">
+    <TaskBoardApp client:only="react" />
+  </body>
+</html>
