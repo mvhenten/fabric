@@ -51,7 +51,7 @@ export function Settings() {
         <Choice
           id="theme"
           value={theme}
-          items={{ auto: "Same as system", light: "Light", dark: "Dark" }}
+          items={{ auto: "Match the system", light: "Light", dark: "Dark" }}
           onChange={(value) => {
             setTheme(value as Theme)
             applyTheme(value as Theme)

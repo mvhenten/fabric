@@ -140,7 +140,7 @@ export const SESSIONS: Session[] = [
       say("foreman", "Review PR #988 for contrast and button use. Post one review.", 12),
       say("agent", "Reading the diff: 7 files, mostly CSS variables.", 11),
       say("tool", "$ gh pr diff 988 --name-only\nsrc/settings/page.tsx\nsrc/styles/tokens.css\n…", 10),
-      say("agent", "The theme switch saves at once, good. The danger zone button is red, but its action can be undone. Red is only for actions that can't.", 4),
+      say("agent", "The theme switch saves at once, good. The danger zone button is red, but its action can be undone, so I'll ask for a secondary button.", 4),
     ],
     script: [
       "Checking contrast of the muted text in dark mode.",

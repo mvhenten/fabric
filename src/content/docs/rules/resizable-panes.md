@@ -7,7 +7,7 @@ sidebar:
 
 Matthijs, 2026-12-11. This rule builds on the sidebar and right-hand panels of the [App shell](/components/app-shell/).
 
-Every pane beside the content can be collapsed and resized. That holds for the left sidebar, a page's section list or item list in the middle column, and the right-hand panel. The viewer decides how much room each pane takes, and the shell remembers it.
+Every pane beside the content collapses and resizes: the left sidebar, a page's section list or item list in the middle column, and the right-hand panel. The viewer decides how much room each pane takes, and the shell remembers it.
 
 **Use it** for every pane that sits beside the main content.
 **Don't use it** for the main content itself, or for a wizard's step list; those take the room that is left.
@@ -21,7 +21,7 @@ Every pane beside the content can be collapsed and resized. That holds for the l
 - A collapsed pane has no drag edge. Expanding it brings back the width the viewer chose.
 - The width and the collapsed state persist per viewer, in the browser's local storage. They hold across pages and visits, and are restored before the first paint, so nothing jumps.
 - A collapsed right-hand panel leaves the page behind it free to use. Expanding it shows the item again.
-- Widths and collapsed states never go into the link. They belong to the viewer, not to what they share.
+- Widths and collapsed states belong to the viewer, so they never go into the link.
 - Phones and portrait tablets have no side panes to resize (see [Phones and tablets](/rules/phones-and-tablets/)).
 - Resizing and collapsing never animate.
 
@@ -34,4 +34,3 @@ Every pane beside the content can be collapsed and resized. That holds for the l
 
 - Build a pane that only collapses, or only resizes.
 - Reset a viewer's width or collapsed state on navigation.
-- Put pane widths in the URL.

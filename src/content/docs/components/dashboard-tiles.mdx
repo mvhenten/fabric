@@ -9,9 +9,9 @@ import DashboardTiles from "../../../demos/dashboard-tiles";
 
 <Sample file="dashboard-tiles"><DashboardTiles client:only="react" /></Sample>
 
-Drag across either chart: both zoom to the same days. The sample keeps the range in state; an app puts it in the link.
+Drag across either chart, and both zoom to the same days. The sample keeps the range in state. An app puts it in the link.
 
-Three kinds of tile:
+There are three kinds of tile:
 
 1. **Number:** one key figure, with its change since the last period.
 2. **Chart:** one trend, using shadcn's charts, built on Recharts.
@@ -25,11 +25,3 @@ Every tile links to the page behind it.
 - Every time chart on the page zooms to the same range.
 - Each chart shows the current range as a control. Clicking it opens a time picker.
 - A reset button returns every chart to the default range.
-
-## Do
-
-- Keep one shared time range per page.
-
-## Don't
-
-- Let charts on one page show different ranges.

@@ -61,7 +61,7 @@ export default function TableEditorSample() {
               {failure && (
                 <>
                   <span className="text-xs text-destructive">Not saved: the limit is 99.</span>
-                  <Button size="icon-xs" variant="ghost" aria-label="Retry" onClick={() => write(failure)}>
+                  <Button size="icon-xs" variant="ghost" aria-label="Try again" onClick={() => write(failure)}>
                     <RotateCwIcon />
                   </Button>
                 </>

@@ -175,7 +175,7 @@ function SessionView({ session }: { session: Session }) {
         )}
         {session.state === "Needs you" && (
           <Alert>
-            <AlertTitle>The agent asks you something.</AlertTitle>
+            <AlertTitle>The agent has a question.</AlertTitle>
             <AlertDescription>{session.question} Answer below and it picks up again.</AlertDescription>
           </Alert>
         )}

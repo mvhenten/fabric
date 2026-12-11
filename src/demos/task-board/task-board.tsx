@@ -290,7 +290,7 @@ export default function TaskBoardApp() {
               ))}
               {(active.length > 0 || query.search) && (
                 <Button variant="link" size="sm" onClick={clearAll}>
-                  Clear all
+                  Clear the search and filters
                 </Button>
               )}
               <span className="ml-auto text-sm text-muted-foreground">{result.total} tasks</span>
@@ -326,7 +326,7 @@ export default function TaskBoardApp() {
                   <Empty className="rounded-lg border border-dashed">
                     <EmptyHeader>
                       <EmptyTitle>No tasks match</EmptyTitle>
-                      <EmptyDescription>Nothing in this project fits the search and filters you picked.</EmptyDescription>
+                      <EmptyDescription>Try other words, or clear the filters.</EmptyDescription>
                     </EmptyHeader>
                     <EmptyContent>
                       <Button variant="secondary" onClick={clearAll}>
