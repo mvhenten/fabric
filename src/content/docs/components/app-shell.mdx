@@ -1,6 +1,6 @@
 ---
 title: "App shell"
-description: "The shell every page sits in: a collapsible sidebar, a top bar with search, notifications and account menu, and a compact page header with breadcrumbs."
+description: "The shell every page sits in: a collapsible sidebar, and a top bar with the one search, the primary action, notifications and the account menu. No breadcrumbs and no title block unless the layout needs them."
 sidebar:
   order: 1
 ---
@@ -23,7 +23,9 @@ Every page sits in the same shell, shaped by these rules: [The sidebar owns the 
 
 ## Top bar
 
-- The top bar holds search, notifications and the account menu.
+- The top bar holds the search, the app's primary action, notifications and the account menu.
+- There is one search, and it is in the top bar. It searches the current context, such as the open mail folder or the list on screen. No list or page adds a second search box of its own.
+- A big primary action that belongs to the whole app, such as "New message", sits in the top bar, never in a page header. On a phone it moves to the tab bar (see [Phones and tablets](/rules/phones-and-tablets/)).
 - Notifications open a right-hand panel (see [Notifications](/components/notifications/)).
 - The account menu links to preferences, the page the sidebar's settings link opens.
 
@@ -33,17 +35,18 @@ One right-hand panel is open at a time. Opening notifications closes the edit ov
 
 ## Page header
 
-- Every page has a small title and a breadcrumb trail.
-- Pages with several views of their data add tabs under the breadcrumbs.
-- The header stays compact.
+A page has no title block by default. The sidebar, the list and the selection already show where the user is, so a title that repeats them only takes room.
+
+- A page header appears only when it carries something the layout doesn't show, such as the open project's name, or the selected item's title with its actions.
+- Pages with several views of their data put their tabs at the top of the content.
 - White space keeps a steady rhythm across and down, so the page feels spacious and wastes no room.
 
 ## Breadcrumbs
 
-Breadcrumbs follow Carbon's breadcrumb guidance.
+Breadcrumbs appear only when a fourth or deeper layer of navigation exists, such as in a large documentation site or a deeply nested layout. Design so they aren't needed.
 
-**Use them** on every page, in the page header. Phones leave them out (see [Phones and tablets](/rules/phones-and-tablets/)).
-**Don't use them** as the main navigation; the sidebar does that.
+**Use them** only when users can't see every layer of navigation at once.
+**Don't use them** when every layer is on screen at first glance: the sidebar, the list and the item of the [Three-column layout](/rules/layouts/#three-column) need none. Never use them as the main navigation; the sidebar does that.
 
 ## Preferences
 

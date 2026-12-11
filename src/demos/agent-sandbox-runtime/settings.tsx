@@ -1,7 +1,5 @@
-import { SearchIcon } from "lucide-react"
 import { useState } from "react"
 
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
@@ -35,13 +33,12 @@ function Choice({ id, value, items, onChange }: { id: string; value: string; ite
   )
 }
 
-// The Settings layout: categories on the left, the settings on the right, and a search
-// that finds a setting. Each setting saves the moment it changes; there is no "save all".
-export function Settings() {
+// The Settings layout: categories on the left and the settings on the right. The top
+// bar's search finds a setting. Each setting saves the moment it changes; there is no "save all".
+export function Settings({ search }: { search: string }) {
   const [theme, setTheme] = useState<Theme>(storedTheme)
   const [snapshotEveryTurn, setSnapshotEveryTurn] = useState(true)
   const [keep, setKeep] = useState("14")
-  const [search, setSearch] = useState("")
   const settings: Setting[] = [
     {
       category: "Appearance",
@@ -95,10 +92,6 @@ export function Settings() {
         ))}
       </nav>
       <div className="grid max-w-2xl content-start gap-6">
-        <div className="relative max-w-xs">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label="Search settings" placeholder="Search settings" className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)} />
-        </div>
         {shown.length === 0 && <p className="text-sm text-muted-foreground">No setting matches “{search}”.</p>}
         {categories
           .filter((category) => shown.some((s) => s.category === category))

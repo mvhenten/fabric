@@ -171,7 +171,7 @@ export default function AgentSuperHarness() {
             </aside>
             <div className="flex min-w-0 flex-1 flex-col">
               <header className="flex h-14 shrink-0 items-center gap-2 px-4 @md:px-6">
-                <TopSearch />
+                <TopSearch section={section} />
                 <Button
                   variant="ghost"
                   size="icon"
@@ -354,9 +354,30 @@ function noticesFor(sessions: Session[]): Notice[] {
   ]
 }
 
-// Top-bar search: finds sessions, crews and turns, grouped by type. A result opens its
+// The one search, in the top bar. It searches the current section: in Sessions and
+// Turns it filters the list, and the link holds the search. Elsewhere it finds sessions,
+// crews and turns.
+function TopSearch({ section }: { section: Section }) {
+  const { link, setLink } = useHarness()
+  if (section === "sessions")
+    return <ListSearch label="Search sessions" value={link.get("q") ?? ""} onChange={(q) => setLink({ q })} />
+  if (section === "turns")
+    return <ListSearch label="Search prompts and sessions" value={link.get("tq") ?? ""} onChange={(tq) => setLink({ tq, page: null })} />
+  return <FindAnything />
+}
+
+function ListSearch({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+  return (
+    <div role="search" className="relative max-w-md flex-1">
+      <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Input type="search" aria-label={label} placeholder={label} className="bg-card pl-9" value={value} onChange={(event) => onChange(event.target.value)} />
+    </div>
+  )
+}
+
+// Finds sessions, crews and turns, grouped by type. A result opens its
 // item. There is no Command-K palette.
-function TopSearch() {
+function FindAnything() {
   const { sessions, crews, go, openPanel } = useHarness()
   const [query, setQuery] = useState("")
   const [open, setOpen] = useState(false)
