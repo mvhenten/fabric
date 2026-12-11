@@ -5,7 +5,7 @@ sidebar:
   order: 7
 ---
 
-Matthijs, 2026-12-11. This rule applies to the [App shell](/components/app-shell/). The recall dashboard is the reference.
+This rule applies to the [App shell](/components/app-shell/).
 
 The left sidebar runs the full height of the window. The top bar sits to its right, spans the rest of the width, and never stretches over it.
 

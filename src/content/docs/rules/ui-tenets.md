@@ -1,13 +1,13 @@
 ---
 title: "UI tenets and rules"
-description: "The five foundational tenets and the 22 UI rules every interface follows (ui-tenets, version 5)."
+description: "The five foundational tenets and the 22 UI rules every interface follows."
 sidebar:
   order: 1
 ---
 
 These tenets, rules, layouts and components apply to every UI we build on shadcn/ui and Tailwind.
 
-This page comes from the Recall artifact "ui-tenets", version 5. The rest of that artifact lives on [App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages. Each later rule has its own page: [Inline documentation](/rules/inline-documentation/), [Collapsible, resizable panes](/rules/resizable-panes/), [No decorative separators](/rules/no-decorative-separators/) and [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/).
+[App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages hold the details. Each later rule has its own page: [Inline documentation](/rules/inline-documentation/), [Collapsible, resizable panes](/rules/resizable-panes/), [No decorative separators](/rules/no-decorative-separators/) and [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/).
 
 ## Foundational tenets
 
@@ -145,9 +145,9 @@ We never build our own calendar, Gantt chart, board, data grid or chat UI. We ad
 
 - Design tokens: the spacing scale, type sizes and colours behind the white-space rhythm. Not yet defined.
 
-Fabric's [Design tokens](/foundations/tokens/) page is the first answer, taken from the recall dashboard.
+Fabric's [Design tokens](/foundations/tokens/) page is the first answer.
 
 ## Sources
 
-- [ReUI on GitHub](https://github.com/keenthemes/reui): Event Calendar, Gantt, Kanban and Data Grid. MIT licence, about 4.4k stars, active as of 2026-12-07.
+- [ReUI on GitHub](https://github.com/keenthemes/reui): Event Calendar, Gantt, Kanban and Data Grid. MIT licence, about 4.4k stars, actively maintained.
 - [AI Elements in shadcn/ui](https://ui.shadcn.com/docs/components)

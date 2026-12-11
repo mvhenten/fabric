@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-Matthijs, 2026-12-11. This rule builds on the sidebar and right-hand panels of the [App shell](/components/app-shell/).
+This rule builds on the sidebar and right-hand panels of the [App shell](/components/app-shell/).
 
 Every pane beside the content collapses and resizes: the left sidebar, the section or item list in the middle column, and the right-hand panel. The viewer sets each pane's width, and the shell remembers it.
 

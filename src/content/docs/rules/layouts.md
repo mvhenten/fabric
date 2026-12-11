@@ -5,8 +5,6 @@ sidebar:
   order: 3
 ---
 
-From ui-tenets, version 5.
-
 ## Dashboard
 
 A grid of tiles: key numbers, charts and recent activity (see [Dashboard tiles](/components/dashboard-tiles/)).
