@@ -6,10 +6,10 @@ import { Badge } from "@/components/ui/badge"
 export default function LabelsBadgesIconsSample() {
   return (
     <div className="flex flex-wrap items-center gap-2 p-6">
-      <Badge>Default</Badge>
-      <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="outline">Outline</Badge>
-      <Badge variant="destructive">Destructive</Badge>
+      <Badge>New</Badge>
+      <Badge variant="secondary">Draft</Badge>
+      <Badge variant="outline">Archived</Badge>
+      <Badge variant="destructive">Overdue</Badge>
       <span className="tint flex items-center gap-1 rounded-full px-2 py-0.5 text-xs [--c:var(--fabric-good)]">
         <CircleCheckIcon className="size-3.5" /> Done
       </span>

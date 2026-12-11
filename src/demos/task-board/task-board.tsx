@@ -209,7 +209,7 @@ export default function TaskBoardApp() {
                     {collapsed ? <span className="sr-only">{item.label}</span> : item.label}
                   </TooltipTrigger>
                   <TooltipContent side="right">
-                    {current ? item.label : `${item.label} is not part of this demo`}
+                    {current ? item.label : `${item.label} isn't available yet`}
                   </TooltipContent>
                 </Tooltip>
               )

@@ -137,10 +137,10 @@ export const SESSIONS: Session[] = [
     tokens: 41_930,
     cost: 0.71,
     lines: [
-      say("foreman", "Review PR #988 against the UI tenets. Post one review.", 12),
+      say("foreman", "Review PR #988 for contrast and button use. Post one review.", 12),
       say("agent", "Reading the diff: 7 files, mostly CSS variables.", 11),
       say("tool", "$ gh pr diff 988 --name-only\nsrc/settings/page.tsx\nsrc/styles/tokens.css\n…", 10),
-      say("agent", "The theme switch saves at once, good. The danger zone button uses red for a reversible action, which rule Buttons forbids.", 4),
+      say("agent", "The theme switch saves at once, good. The danger zone button is red, but its action can be undone. Red is only for actions that can't.", 4),
     ],
     script: [
       "Checking contrast of the muted text in dark mode.",
@@ -228,17 +228,17 @@ export const SESSIONS: Session[] = [
     startedAgo: 95,
     tokens: 77_502,
     cost: 0.88,
-    question: "The design has no wording for a report with no data yet. Is \"Nothing to report yet\" fine?",
+    question: "The spec has no wording for a report with no data yet. Is \"Nothing to report yet\" fine?",
     lines: [
-      say("foreman", "Task 2 of the design crew: give every report tile an empty state with one action.", 95),
+      say("foreman", "Task 2 of the web app refresh: give every report tile an empty state with one action.", 95),
       say("agent", "Added the empty state to 6 tiles. Each links to the page that fills it.", 30),
-      say("agent", "The design has no wording for a report with no data yet. Is \"Nothing to report yet\" fine?", 21),
+      say("agent", "The spec has no wording for a report with no data yet. Is \"Nothing to report yet\" fine?", 21),
     ],
     script: [],
   },
   {
     id: "s-6b2e",
-    title: "Crew foreman: design system rollout",
+    title: "Crew foreman: web app refresh",
     repo: "acme/web",
     branch: "main",
     persona: "Foreman",
@@ -251,7 +251,7 @@ export const SESSIONS: Session[] = [
     tokens: 501_290,
     cost: 7.95,
     lines: [
-      say("you", "Bring the web app onto the design system: shell, empty states, dark mode, tables.", 2880),
+      say("you", "Refresh the web app: a new sidebar, empty states, dark mode and faster tables.", 2880),
       say("agent", "Six tasks on the board. Two crew sessions are running, one waits for you.", 4),
     ],
     script: [],
@@ -307,8 +307,8 @@ export const CREWS: Crew[] = [
   },
   {
     id: "c-design",
-    name: "Design system rollout",
-    goal: "The web app uses the design system's shell, empty states and themes.",
+    name: "Web app refresh",
+    goal: "The web app has a new sidebar, clear empty states, dark mode and fast tables.",
     foreman: "s-6b2e",
     repo: "acme/web",
     state: "Running",
@@ -316,12 +316,12 @@ export const CREWS: Crew[] = [
     tasks: {
       Open: [
         { id: "t6", title: "Review dark mode for settings", session: "s-41bd", pr: 988, note: "Review running." },
-        { id: "t7", title: "Tables search on the server", session: null, pr: null, note: "Not started." },
+        { id: "t7", title: "Search tables on the server", session: null, pr: null, note: "Not started." },
       ],
       Blocked: [{ id: "t8", title: "Empty states for reports", session: "s-1f6c", pr: null, note: "Waits for your wording." }],
       Done: [
-        { id: "t9", title: "App shell and sidebar", session: null, pr: 970, note: "Merged." },
-        { id: "t10", title: "Remove toasts", session: null, pr: 975, note: "Merged." },
+        { id: "t9", title: "New sidebar", session: null, pr: 970, note: "Merged." },
+        { id: "t10", title: "Show save errors on the field", session: null, pr: 975, note: "Merged." },
         { id: "t11", title: "Breadcrumbs on every page", session: null, pr: 981, note: "Merged." },
       ],
     },
@@ -368,7 +368,7 @@ const PROMPTS = [
   "Explain why the build is red",
   "Split the task and start a crew",
   "Write the migration and its rollback",
-  "Check the change against the UI tenets",
+  "Check the change for accessibility",
 ]
 const TURN_STATES: Turn["state"][] = ["Succeeded", "Succeeded", "Succeeded", "Failed", "Succeeded", "Cancelled", "Succeeded"]
 

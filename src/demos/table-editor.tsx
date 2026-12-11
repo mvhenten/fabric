@@ -85,7 +85,7 @@ export default function TableEditorSample() {
   return (
     <div className="grid gap-3 p-6">
       <p className="text-sm text-muted-foreground">
-        Double-click a cell, or select it and start typing. Try a quantity over 99 to see a failed save.
+        Double-click a cell, or select it and start typing.
       </p>
       <DataGrid
         table={table}
