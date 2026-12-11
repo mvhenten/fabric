@@ -17,7 +17,21 @@ import TaskBoardApp from "../../../demos/task-board/task-board";
       document.documentElement.dataset.theme = theme || (light ? "light" : "dark");
     </script>
   </head>
-  <body class="m-0 bg-background">
+  <body class="m-0 bg-background font-sans">
     <TaskBoardApp client:only="react" />
   </body>
 </html>
+
+<style is:global>
+  /* Outside the docs shell, so the page brings the bit of reset the components
+     expect, in the base layer so every utility still wins. */
+  @layer base {
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+  }
+</style>

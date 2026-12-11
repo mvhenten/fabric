@@ -30,7 +30,7 @@ export function BoardView({ tasks, selectedId, onOpen, onChange }: ViewProps) {
     })
   return (
     <Kanban value={columns} onValueChange={move} getItemValue={(task) => task.id} className="min-h-0 flex-1">
-      <KanbanBoard className="grid h-full auto-cols-[minmax(15rem,1fr)] grid-flow-col gap-4 overflow-x-auto pb-4">
+      <KanbanBoard className="grid h-full grid-cols-[repeat(5,minmax(13rem,1fr))] gap-4 overflow-x-auto pb-4 sm:grid-cols-[repeat(5,minmax(13rem,1fr))]">
         {STAGES.map((stage) => (
           <KanbanColumn key={stage} value={stage} className="flex min-h-0 flex-col rounded-xl bg-muted/50 p-3">
             <div className="mb-3 flex items-center gap-2 px-1">
@@ -53,7 +53,7 @@ export function BoardView({ tasks, selectedId, onOpen, onChange }: ViewProps) {
                       <Avatar size="sm">
                         <AvatarFallback>{initials(task.assignee)}</AvatarFallback>
                       </Avatar>
-                      <span>Due {formatDate(task.due)}</span>
+                      <span className="whitespace-nowrap">Due {formatDate(task.due)}</span>
                       <Badge variant={task.priority === "Urgent" ? "default" : "secondary"} className="ml-auto">
                         {task.priority}
                       </Badge>

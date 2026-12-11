@@ -30,7 +30,7 @@ export function GanttTasks({ tasks, onOpen, onChange, onCreate }: ViewProps & { 
     <Gantt
       events={events}
       resources={resources}
-      defaultScale="month"
+      defaultScale="quarter"
       treePanel={{ width: 240 }}
       // A bar stays on its own task's row.
       onEventUpdate={(update) => update.resourceId === undefined || update.resourceId === update.event.id}
