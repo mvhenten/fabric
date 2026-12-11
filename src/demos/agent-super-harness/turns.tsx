@@ -1,18 +1,26 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import {
   type ColumnDef,
+  type ColumnVisibilityState,
+  columnVisibilityFeature,
   FlexRender,
   rowPaginationFeature,
   rowSortingFeature,
   tableFeatures,
   useTable,
 } from "@tanstack/react-table"
-import { ArrowDownIcon, ArrowUpIcon, PanelLeftCloseIcon, PanelLeftOpenIcon, RotateCwIcon, SearchIcon, XIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, PanelLeftCloseIcon, PanelLeftOpenIcon, RotateCwIcon, SearchIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -21,7 +29,7 @@ import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/compon
 import { type Turn, ago, fetchTurns, money, number } from "./data"
 import { Facts, PageHeader, ReadSection, StateLabel, useHarness } from "./parts"
 
-const features = tableFeatures({ rowSortingFeature, rowPaginationFeature })
+const features = tableFeatures({ columnVisibilityFeature, rowSortingFeature, rowPaginationFeature })
 const PAGE_SIZE = 12
 
 const columns: ColumnDef<typeof features, Turn>[] = [
@@ -47,6 +55,7 @@ const FACETS: Array<[Facet, "state" | "model", string]> = [
 export function TurnsSection() {
   const { link, setLink, openPanel } = useHarness()
   const [filtersOpen, setFiltersOpen] = useState(true)
+  const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({ model: false })
   const search = link.get("tq") ?? ""
   const list = (key: Facet) => (link.get(key) ?? "").split(",").filter(Boolean)
   const [sortId, sortDir] = (link.get("sort") ?? "started.asc").split(".")
@@ -61,7 +70,8 @@ export function TurnsSection() {
     rowCount: result.data?.total ?? 0,
     manualSorting: true,
     manualPagination: true,
-    state: { sorting, pagination },
+    state: { sorting, pagination, columnVisibility },
+    onColumnVisibilityChange: setColumnVisibility,
     onSortingChange: (update) => {
       const [next] = typeof update === "function" ? update(sorting) : update
       setLink({ sort: next ? `${next.id}.${next.desc ? "desc" : "asc"}` : null, page: null })
@@ -129,6 +139,22 @@ export function TurnsSection() {
                 Clear filters
               </Button>
             )}
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="secondary" className="ml-auto" />}>
+                <Columns3Icon /> Columns
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {table.getAllLeafColumns().map((column) => (
+                  <DropdownMenuCheckboxItem
+                    key={column.id}
+                    checked={column.getIsVisible()}
+                    onCheckedChange={(checked) => column.toggleVisibility(checked)}
+                  >
+                    {String(column.columnDef.header)}
+                  </DropdownMenuCheckboxItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
           <div className="max-h-[calc(100dvh-16rem)] overflow-auto rounded-lg border bg-card">
             <table className="w-full min-w-[960px] caption-bottom text-sm">
@@ -152,14 +178,14 @@ export function TurnsSection() {
                 {result.isPending ? (
                   Array.from({ length: 6 }, (_, i) => (
                     <TableRow key={i}>
-                      <TableCell colSpan={columns.length + 1}>
+                      <TableCell colSpan={table.getVisibleLeafColumns().length + 1}>
                         <Skeleton className="h-5" />
                       </TableCell>
                     </TableRow>
                   ))
                 ) : table.getRowModel().rows.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={columns.length + 1} className="py-10 text-center">
+                    <TableCell colSpan={table.getVisibleLeafColumns().length + 1} className="py-10 text-center">
                       <p className="mb-2 text-muted-foreground">No turns match the search and filters.</p>
                       <Button variant="secondary" size="sm" onClick={() => setLink({ tq: null, tstate: null, tmodel: null, page: null })}>
                         Clear the search and filters

@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, CircleAlertIcon, CircleDotIcon, CirclePauseIcon, CircleStopIcon, MessageCircleQuestionIcon, CircleCheckIcon } from "lucide-react"
+import { ArrowLeftIcon, CircleIcon, CircleAlertIcon, CircleDotIcon, CirclePauseIcon, CircleStopIcon, MessageCircleQuestionIcon, CircleCheckIcon } from "lucide-react"
 import { type ReactNode, createContext, useContext } from "react"
 
 import {
@@ -48,6 +48,7 @@ export function useHarness() {
 
 const STATES: Record<string, { color: string; icon: typeof CircleDotIcon }> = {
   Running: { color: "var(--fabric-live)", icon: CircleDotIcon },
+  Open: { color: "var(--fabric-accent)", icon: CircleIcon },
   "Needs you": { color: "var(--fabric-warn)", icon: MessageCircleQuestionIcon },
   Blocked: { color: "var(--fabric-warn)", icon: MessageCircleQuestionIcon },
   Failed: { color: "var(--fabric-bad)", icon: CircleAlertIcon },
@@ -78,9 +79,9 @@ export function PageHeader({ trail, title, children }: { trail: Array<[string, S
   const { go } = useHarness()
   return (
     <div className="flex flex-wrap items-end gap-3">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 grow basis-64">
         <Breadcrumb>
-          <BreadcrumbList>
+          <BreadcrumbList className="flex-nowrap">
             {trail.map(([label, section]) => (
               <span key={label} className="contents">
                 <BreadcrumbItem>
@@ -91,7 +92,7 @@ export function PageHeader({ trail, title, children }: { trail: Array<[string, S
                 <BreadcrumbSeparator />
               </span>
             ))}
-            <BreadcrumbItem>
+            <BreadcrumbItem className="min-w-0">
               <BreadcrumbPage className="truncate">{title}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
@@ -148,7 +149,7 @@ export function ListRow({ selected, onClick, children }: { selected: boolean; on
         type="button"
         aria-current={selected ? "true" : undefined}
         onClick={onClick}
-        className="grid w-full gap-1 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
+        className="grid w-full grid-cols-[minmax(0,1fr)] gap-1 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
       >
         {children}
       </button>

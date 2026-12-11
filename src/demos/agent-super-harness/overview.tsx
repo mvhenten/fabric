@@ -34,10 +34,10 @@ export function OverviewSection() {
             onClick={() => go("sessions", { state: tile.state, session: null })}
             className="grid gap-1 rounded-lg bg-card p-5 text-left shadow-soft hover:shadow-lift"
           >
-            <span className="flex items-center gap-2 text-xs text-faint">
-              <StateLabel state={tile.state} /> {tile.label}
+            <span className="text-xs text-faint">{tile.label}</span>
+            <span className="flex items-center gap-3 text-3xl font-title">
+              {tile.value} <StateLabel state={tile.state} />
             </span>
-            <span className="text-3xl font-title">{tile.value}</span>
           </button>
         ))}
         <button

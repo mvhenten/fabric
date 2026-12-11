@@ -143,7 +143,7 @@ function SessionView({ session }: { session: Session }) {
     }))
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="grid gap-3 px-4 pt-3 @md:px-8 @3xl:pt-6">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 px-4 pt-3 @md:px-8 @3xl:pt-6">
         <PageHeader trail={[["Sessions", "sessions"]]} title={session.title}>
           <Button
             variant="secondary"
@@ -258,7 +258,7 @@ function Composer({ session }: { session: Session }) {
   }
   return (
     <form
-      className="flex items-end gap-2 border-t px-4 py-3 @md:px-8"
+      className="flex items-end gap-2 border-t px-4 pt-3 pb-24 @md:px-8 @md:pb-3"
       onSubmit={(event) => {
         event.preventDefault()
         send()
@@ -366,8 +366,8 @@ export function SessionPanel({ session }: { session: Session }) {
       <ReadSection title="Delete" description="Deletes the session and its transcript. This can't be undone.">
         <Field>
           <FieldLabel htmlFor="delete-session">Type the session's name to delete it</FieldLabel>
-          <Input id="delete-session" value={confirm} placeholder={session.title} onChange={(event) => setConfirm(event.target.value)} />
-          <FieldDescription>{session.title}</FieldDescription>
+          <Input id="delete-session" value={confirm} onChange={(event) => setConfirm(event.target.value)} />
+          <FieldDescription>Type: {session.title}</FieldDescription>
         </Field>
         <Button
           variant="destructive"

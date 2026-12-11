@@ -78,17 +78,16 @@ export function CrewsSection() {
 }
 
 function CrewBoard({ crew }: { crew: Crew }) {
-  const { setCrews, sessions, openPanel, panel } = useHarness()
-  const foreman = sessions.find((s) => s.id === crew.foreman)
+  const { setCrews, openPanel, panel } = useHarness()
   return (
-    <div className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto px-4 pt-3 pb-24 @md:px-8 @3xl:pt-6 @3xl:pb-8">
+    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto px-4 pt-3 pb-24 @md:px-8 @3xl:pt-6 @3xl:pb-8">
       <PageHeader trail={[["Crews", "crews"]]} title={crew.name}>
         <Button variant="secondary" aria-expanded={panel?.kind === "crew"} onClick={() => openPanel({ kind: "crew", id: crew.id })}>
           <PanelRightOpenIcon /> Details and actions
         </Button>
       </PageHeader>
       <p className="max-w-2xl text-sm text-muted-foreground">
-        {crew.goal} Foreman: {foreman?.title ?? "gone"}. The subscription ends {crew.expires}.
+        {crew.goal} The subscription ends {crew.expires}.
       </p>
       <Kanban
         value={crew.tasks}

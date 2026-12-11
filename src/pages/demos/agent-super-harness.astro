@@ -32,12 +32,21 @@ import AgentSuperHarness from "../../demos/agent-super-harness/app";
     background: var(--fabric-wash);
     color: var(--foreground);
   }
-  :where(h1, h2, h3, p, dl, dd, ul, figure, fieldset) {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+  :where(h1, h2, h3, p, dl, dd, ol, ul, figure, fieldset) {
     margin: 0;
     padding: 0;
   }
-  :where(ul) {
+  :where(ol, ul) {
     list-style: none;
+  }
+  :where(a) {
+    color: inherit;
+    text-decoration: inherit;
   }
   :where(fieldset) {
     min-width: 0;
