@@ -225,8 +225,6 @@ export default function TaskBoardApp() {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <TopBar
-            search={query.search}
-            onSearch={(search) => patchQuery({ search })}
             action={newTask}
             theme={theme}
             onTheme={setTheme}
@@ -234,46 +232,85 @@ export default function TaskBoardApp() {
           />
 
           <main className="flex min-h-0 flex-1 flex-col px-4 pt-3 pb-24 @3xl:px-8 @3xl:pb-6">
-            <PageHeader title="Website relaunch" />
-            <Tabs value={view} onValueChange={(next) => setView(next as View)} className="mt-3">
-              <TabsList>
-                {Object.entries(VIEWS).map(([value, label]) => (
-                  <TabsTrigger key={value} value={value}>
-                    {label}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-
-            {/* The top bar's search and these filters hold across all four views. */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <Button
-                variant="secondary"
-                aria-expanded={filtersOpen}
-                onClick={() => setFiltersOpen(!filtersOpen)}
-              >
-                {filtersOpen ? <PanelLeftCloseIcon /> : <SlidersHorizontalIcon />} Filters
+            {/* The title bar: the title with its trail, the views, and a smaller copy of
+                the top bar's action beside the menu of advanced actions. */}
+            <PageHeader
+              title="Website relaunch"
+              trail={[{ label: "Projects" }]}
+              views={
+                <Tabs value={view} onValueChange={(next) => setView(next as View)}>
+                  <TabsList>
+                    {Object.entries(VIEWS).map(([value, label]) => (
+                      <TabsTrigger key={value} value={value}>
+                        {label}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </Tabs>
+              }
+            >
+              <Button size="sm" variant="secondary" className="hidden @3xl:inline-flex" onClick={newTask.onClick}>
+                <PlusIcon /> New task
               </Button>
-              {active.map(({ facet, value }) => (
-                <Badge
-                  key={facet + value}
-                  variant="secondary"
-                  render={<button type="button" aria-label={`Remove the filter ${value}`} onClick={() => toggle(facet, value)} />}
-                >
-                  {value} <XIcon />
-                </Badge>
-              ))}
-              {(active.length > 0 || query.search) && (
-                <Button variant="link" size="sm" onClick={clearAll}>
-                  Clear the search and filters
-                </Button>
-              )}
-              <span className="ml-auto text-sm text-muted-foreground">{result.total} tasks</span>
-            </div>
+              <DropdownMenu>
+                <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label="More project actions" />}>
+                  <MoreHorizontalIcon />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuItem>Rename the project</DropdownMenuItem>
+                  <DropdownMenuItem>Export as CSV</DropdownMenuItem>
+                  <DropdownMenuItem>Archive the project</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </PageHeader>
 
-            <div className="mt-4 flex min-h-0 flex-1 gap-6">
+            {/* The filter sidebar starts level with the view header and runs as tall as
+                the view; on narrow screens it takes the view's place. */}
+            <div
+              className={cn(
+                "mt-5 grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-x-6 gap-y-3",
+                filtersOpen && "@5xl:grid-cols-[13rem_minmax(0,1fr)]"
+              )}
+            >
+              {/* The view header: the count, this view's search and the filters, which
+                  hold across all four views. */}
+              <div className="flex flex-wrap items-center gap-2 @5xl:col-start-[-2]">
+                <span className="text-sm text-muted-foreground">{result.total} tasks</span>
+                <div className="relative min-w-0 max-w-64 flex-1">
+                  <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    type="search"
+                    aria-label="Search tasks"
+                    placeholder="Search tasks"
+                    className="pl-9"
+                    value={query.search}
+                    onChange={(event) => patchQuery({ search: event.target.value })}
+                  />
+                </div>
+                <Button variant="secondary" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
+                  {filtersOpen ? <PanelLeftCloseIcon /> : <SlidersHorizontalIcon />} Filters
+                </Button>
+                {active.map(({ facet, value }) => (
+                  <Badge
+                    key={facet + value}
+                    variant="secondary"
+                    render={<button type="button" aria-label={`Remove the filter ${value}`} onClick={() => toggle(facet, value)} />}
+                  >
+                    {value} <XIcon />
+                  </Badge>
+                ))}
+                {(active.length > 0 || query.search) && (
+                  <Button variant="link" size="sm" onClick={clearAll}>
+                    Clear the search and filters
+                  </Button>
+                )}
+              </div>
+
               {filtersOpen && (
-                <aside aria-label="Filters" className="grid w-full shrink-0 content-start gap-5 overflow-y-auto @5xl:w-52">
+                <aside
+                  aria-label="Filters"
+                  className="row-start-2 grid content-start gap-5 overflow-y-auto rounded-lg bg-muted/50 p-4 @5xl:col-start-1 @5xl:row-span-2 @5xl:row-start-1"
+                >
                   {FACETS.map(({ facet, label }) => (
                     <fieldset key={facet} className="grid gap-2">
                       <legend className="mb-1 text-xs tracking-label text-faint uppercase">{label}</legend>
@@ -292,7 +329,7 @@ export default function TaskBoardApp() {
               )}
               <section
                 aria-label={VIEWS[view]}
-                className={cn("flex min-h-0 min-w-0 flex-1 flex-col", filtersOpen && "hidden @5xl:flex")}
+                className={cn("row-start-2 flex min-h-0 min-w-0 flex-col @5xl:col-start-[-2]", filtersOpen && "hidden @5xl:flex")}
               >
                 {result.total === 0 ? (
                   <Empty className="rounded-lg border border-dashed">
@@ -349,18 +386,14 @@ export default function TaskBoardApp() {
   )
 }
 
-// The top bar: the one search, which filters this project's tasks in every view, the
-// primary action, notifications and the account menu.
+// The top bar: the app-wide search, the primary action, notifications and the account
+// menu. This sample app has no other projects or people to search.
 function TopBar({
-  search,
-  onSearch,
   action,
   theme,
   onTheme,
   onNotifications,
 }: {
-  search: string
-  onSearch: (search: string) => void
   action: PrimaryAction
   theme: Theme
   onTheme: (theme: Theme) => void
@@ -372,11 +405,9 @@ function TopBar({
         <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           type="search"
-          aria-label="Search tasks"
-          placeholder="Search tasks"
+          aria-label="Search everything"
+          placeholder="Search everything"
           className="pl-9"
-          value={search}
-          onChange={(event) => onSearch(event.target.value)}
         />
       </div>
       <PrimaryActionButton action={action} className="ml-auto hidden @3xl:inline-flex" />
