@@ -46,6 +46,8 @@
   --fabric-tint: 15%;
   --fabric-tint-soft: 6%;
   --fabric-deep: 78%;
+  /* The scrim dims the page behind a panel or sheet, in both modes. */
+  --fabric-scrim: rgb(0 0 0 / 8%);
   --fabric-wash:
     radial-gradient(1100px 520px at 8% -8%, color-mix(in srgb, var(--fabric-chart-1) 20%, transparent), transparent 70%),
     radial-gradient(900px 480px at 96% -4%, color-mix(in srgb, var(--fabric-chart-7) 13%, transparent), transparent 70%),
@@ -84,6 +86,7 @@
   --fabric-tint: 24%;
   --fabric-tint-soft: 9%;
   --fabric-deep: 70%;
+  --fabric-scrim: rgb(0 0 0 / 30%);
 }
 
 /* 2. shadcn/ui's semantic variables, named from the palette. */
@@ -187,7 +190,7 @@
   --color-warning: var(--fabric-warn);
   --color-live: var(--fabric-live);
   --color-field: color-mix(in srgb, var(--fabric-surface2) 40%, var(--fabric-surface));
-  --color-scrim: color-mix(in srgb, var(--fabric-ink) 25%, transparent);
+  --color-scrim: var(--fabric-scrim);
 
   --shadow-soft:
     0 1px 2px color-mix(in srgb, var(--fabric-ink) 4%, transparent),
