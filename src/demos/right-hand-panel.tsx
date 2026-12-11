@@ -25,7 +25,7 @@ export function PanelSection({
 }) {
   const [editing, setEditing] = useState(false)
   return (
-    <section className="grid gap-3 pt-4">
+    <section className="grid grid-cols-1 gap-3 pt-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="font-label">{title}</h3>
@@ -49,11 +49,11 @@ export function PanelSection({
           </Field>
         ))
       ) : (
-        <dl className="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-1 text-sm">
+        <dl className="grid grid-cols-[8rem_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
           {Object.entries(fields).map(([name, value]) => (
             <div key={name} className="contents">
               <dt className="text-muted-foreground">{name}</dt>
-              <dd>{value}</dd>
+              <dd className="break-words">{value}</dd>
             </div>
           ))}
         </dl>

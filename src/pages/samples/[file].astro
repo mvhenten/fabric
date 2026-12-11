@@ -43,7 +43,10 @@ const { title, description, back } = Astro.props;
 </style>
 
 <style>
+  /* The sample fills the window below the bar, so a panel in it runs top to bottom. */
   .sample-app {
+    display: grid;
+    min-height: 100%;
     color: var(--fabric-ink);
     font-size: 14px;
     line-height: 1.5;
