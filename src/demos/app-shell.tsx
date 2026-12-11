@@ -98,10 +98,10 @@ export default function AppShellSample() {
                 className="pane-handle -right-1"
               />
             )}
-            <div className={cn("flex items-center gap-2", collapsed && "flex-col")}>
-              <span className={cn("flex h-10 items-center px-3 text-[1.05rem] tracking-[.03em]", collapsed && "px-0")}>
-                {collapsed ? "F" : "fabric"}
-              </span>
+            <div className={cn("flex items-center gap-2", collapsed && "justify-center")}>
+              {!collapsed && (
+                <span className="flex h-10 items-center px-3 text-[1.05rem] tracking-[.03em]">fabric</span>
+              )}
               <Button
                 variant="ghost"
                 size="icon-sm"
