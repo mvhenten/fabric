@@ -15,7 +15,7 @@ import { type Stage, STAGE_COLORS, STAGES, type Task, formatDate, initials } fro
 import type { ViewProps } from "./views"
 
 // The board on ReUI's Kanban. Dragging a card to another column changes its stage at
-// once (rule 4); clicking a card opens it in the right-hand panel.
+// once; clicking a card opens it in the right-hand panel.
 export function BoardView({ tasks, selectedId, onOpen, onChange }: ViewProps) {
   const columns = Object.fromEntries(STAGES.map((stage) => [stage, tasks.filter((t) => t.stage === stage)])) as Record<
     Stage,

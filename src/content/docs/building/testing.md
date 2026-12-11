@@ -70,7 +70,7 @@ export default defineConfig({
 })
 ```
 
-Find elements by role and accessible name, the way a person and a screen reader do. That also checks rule 9, accessibility:
+Find elements by role and accessible name, the way a person and a screen reader do. That also checks accessibility:
 
 ```ts
 test("the search lives in the link, and an item opens in the right-hand panel", async ({ page }) => {

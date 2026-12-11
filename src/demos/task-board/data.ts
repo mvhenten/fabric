@@ -94,7 +94,7 @@ export const matches = (task: Task, query: Pick<TaskQuery, "search" | "filters">
 const FACET_VALUES: Record<Facet, readonly string[]> = { stage: STAGES, priority: PRIORITIES, assignee: PEOPLE }
 
 // A pretend server: it filters, counts the facets, sorts and pages, the way a real API
-// does (rule 2). Each facet counts the tasks the search and the other facets leave.
+// does. Each facet counts the tasks the search and the other facets leave.
 export function queryTasks(tasks: Task[], query: TaskQuery) {
   const found = tasks.filter((task) => matches(task, query))
   const facets = Object.fromEntries(
