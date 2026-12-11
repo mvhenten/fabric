@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import TableView from "../../../demos/table-view";
 
+<Sample file="table-view"><TableView client:only="react" /></Sample>
+
+The sample's server is a function with a short delay (`src/demos/sample-data.ts`). TanStack Query loads each page the plain way; TanStack Table renders it with manual sorting and paging.
+
 A read-only table, and the default for every table. We build it ourselves on TanStack Table.
 
 **Use it** for any table of data, including cards switched to a table.
@@ -30,9 +34,3 @@ A read-only table, and the default for every table. We build it ourselves on Tan
 
 - Edit inside cells.
 - Pin the first data column on sideways scrolls.
-
-## Sample
-
-The sample's server is a function with a short delay (`src/demos/sample-data.ts`). TanStack Query loads each page the plain way; TanStack Table renders it with manual sorting and paging.
-
-<Sample file="table-view"><TableView client:only="react" /></Sample>

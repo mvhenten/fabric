@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import TableEditor from "../../../demos/table-editor";
 
+<Sample file="table-editor"><TableEditor client:only="react" /></Sample>
+
+ReUI's Data Grid is installed with the shadcn CLI: `npx shadcn@latest add @reui/data-grid`, with `"@reui": "https://reui.io/r/{name}.json"` under `registries` in `components.json`.
+
 A spreadsheet-style grid where users edit cells in place. We use ReUI's Data Grid.
 
 **Use it** only when we decide a screen needs data-sheet work.
@@ -24,9 +28,3 @@ A spreadsheet-style grid where users edit cells in place. We use ReUI's Data Gri
 ## Don't
 
 - Use it to show data that is mostly read.
-
-## Sample
-
-ReUI's Data Grid is installed with the shadcn CLI: `npx shadcn@latest add @reui/data-grid`, with `"@reui": "https://reui.io/r/{name}.json"` under `registries` in `components.json`.
-
-<Sample file="table-editor"><TableEditor client:only="react" /></Sample>

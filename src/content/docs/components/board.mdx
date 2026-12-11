@@ -7,15 +7,13 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import Board from "../../../demos/board";
 
+<Sample file="board"><Board client:only="react" /></Sample>
+
+Drag a card to another column. Click a card to open it in the right-hand panel.
+
 We use ReUI's Kanban for the board view.
 
 - Users drag cards between columns, and each move saves at once.
 - Field edits open the right-hand overlay.
 
 The Board layout shows the same cards in four views, chosen with the page's tabs: board, list, Gantt chart and calendar. See [Layouts](/rules/layouts/).
-
-## Sample
-
-Drag a card to another column. Click a card to open it in the right-hand panel.
-
-<Sample file="board"><Board client:only="react" /></Sample>

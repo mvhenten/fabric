@@ -96,3 +96,22 @@ h1#_top {
 .sl-markdown-content :is(h2, h3, h4) {
   font-weight: 400;
 }
+
+/* The app shell. The page's section list sits left of the content, so there is no
+   mobile table of contents bar to make room for. */
+:root {
+  --sl-mobile-toc-height: 0rem;
+}
+@media (min-width: 50rem) {
+  /* The sidebar collapsed Outlook-style to its icon strip. Its pane lets the
+     hover names spill over the content. */
+  :root[data-sidebar="collapsed"] {
+    --sl-sidebar-width: 4.25rem;
+  }
+  :root[data-sidebar="collapsed"] .sidebar-pane {
+    overflow: visible;
+  }
+  :root[data-sidebar="collapsed"] .sidebar-content {
+    padding-inline: 0.75rem;
+  }
+}

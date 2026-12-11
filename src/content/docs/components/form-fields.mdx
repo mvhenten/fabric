@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import FormFields from "../../../demos/form-fields";
 
+<Sample file="form-fields"><FormFields client:only="react" /></Sample>
+
+Type a letter into the number field, then press Continue with the fields empty.
+
 Form fields follow common practice and rule 11.
 
 - A field error is one sentence, with an example of valid input: "Enter 8 digits, for example 12345678."
@@ -20,9 +24,3 @@ Rule 11, Forms state what they expect:
 - We never show alarming errors while the user is still filling in the form.
 - Submit runs validation: on the client first for fast feedback, then on the server.
 - A field error is one sentence, with an example of valid input.
-
-## Sample
-
-Type a letter into the number field, then press Continue with the fields empty.
-
-<Sample file="form-fields"><FormFields client:only="react" /></Sample>

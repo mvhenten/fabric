@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import RightHandPanel from "../../../demos/right-hand-panel";
 
+<Sample file="right-hand-panel"><RightHandPanel client:only="react" /></Sample>
+
+Pick a person. The panel opens read-only; each section has its own edit button, and each field saves when you leave it.
+
 The panel that shows a selected item, and edits it.
 
 **Use it** for any item selected from a list, board, table or card grid (rule 21).
@@ -32,9 +36,3 @@ The overlay covers one third or two thirds of the page, as the task needs. The p
 
 - Open it in edit mode.
 - Stack so many sections that users must scroll far; use tabs.
-
-## Sample
-
-Pick a person. The panel opens read-only; each section has its own edit button, and each field saves when you leave it.
-
-<Sample file="right-hand-panel"><RightHandPanel client:only="react" /></Sample>

@@ -7,6 +7,10 @@ sidebar:
 import Sample from "../../../components/Sample.astro";
 import DashboardTiles from "../../../demos/dashboard-tiles";
 
+<Sample file="dashboard-tiles"><DashboardTiles client:only="react" /></Sample>
+
+Drag across either chart: both zoom to the same days. The sample keeps the range in state; an app puts it in the link.
+
 Three kinds of tile:
 
 1. **Number:** one key figure, with its change since the last period.
@@ -30,9 +34,3 @@ Every tile links to the page behind it.
 ## Don't
 
 - Let charts on one page show different ranges.
-
-## Sample
-
-Drag across either chart: both zoom to the same days. The sample keeps the range in state; an app puts it in the link.
-
-<Sample file="dashboard-tiles"><DashboardTiles client:only="react" /></Sample>
