@@ -1,0 +1,52 @@
+---
+// One live sample, full window, at /samples/<file>/: the pop-out of a Sample on a
+// component or layout page, with a small link back to that page.
+import { getCollection } from "astro:content";
+import DemoApp from "../../components/demo/DemoApp.astro";
+import SampleApp from "../../components/SampleApp";
+import "../../styles/global.css";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("docs");
+  return pages.flatMap((page) =>
+    [...(page.body ?? "").matchAll(/<Sample file="([^"]+)"/g)].map(([, file]) => ({
+      params: { file },
+      props: { title: page.data.title, description: page.data.description ?? page.data.title, back: `/${page.id}/` },
+    })),
+  );
+}
+
+const { file } = Astro.params;
+const { title, description, back } = Astro.props;
+---
+
+<DemoApp title={title} description={description} back={back}>
+  <div class="sample-app"><SampleApp client:only="react" file={file} /></div>
+</DemoApp>
+
+<style is:global>
+  /* Outside the docs shell, so the page brings the bit of reset the components
+     expect, in the base layer so every utility still wins. */
+  @layer base {
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--fabric-bg);
+      font-family: var(--font-sans);
+    }
+  }
+</style>
+
+<style>
+  .sample-app {
+    min-height: 100dvh;
+    color: var(--fabric-ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+</style>
