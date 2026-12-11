@@ -1,0 +1,42 @@
+---
+title: "Wizard"
+description: "The full-screen, multi-step flow for creating an item, onboarding and any complex flow; never for editing."
+sidebar:
+  order: 3
+---
+import Sample from "../../../components/Sample.astro";
+import Wizard from "../../../demos/wizard";
+
+**Use it** to create an item, for onboarding, and for any flow with several steps or complex choices (rule 6).
+**Don't use it** to edit an existing item (use the right-hand overlay), or for a single short form.
+
+## How it works
+
+- A step list runs top to bottom beside the content. Each step has a number, a title and a short description.
+- The active step is highlighted. The page header repeats its title and description.
+- A step with errors is marked in the step list, the way Carbon's progress indicator does it.
+- A step the user can skip is marked "Optional".
+- Users move forward and back freely, and can jump to any step at any time.
+- A step that needs earlier choices shows a skeleton of its content, or says which step to finish first.
+- A step holds at most three form fields, grouped together. For example: a project's name, its repository and its description.
+- The last step always shows a summary of every choice, with a Create button.
+- Create stays disabled, with the reason, until every required step is valid.
+- After Create, the user lands on the list the item belongs to and sees it appear there: a skeleton card in Cards, a new row in a table, the item in place on a calendar.
+- Exit closes the wizard at once, with no confirmation, and throws the draft away.
+- On a phone, the top shows "Step 2 of 4". Tapping it opens the full step list in a sheet.
+
+## Do
+
+- Keep steps short, with at most three fields each.
+- Let users move between steps without friction.
+
+## Don't
+
+- Ask for confirmation on Exit.
+- Lock users into a fixed order of steps.
+
+## Sample
+
+Jump to Review, then back to Project: the step list marks the errors, and Create stays disabled with its reason.
+
+<Sample file="wizard"><Wizard client:only="react" /></Sample>

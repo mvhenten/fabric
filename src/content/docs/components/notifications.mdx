@@ -1,0 +1,32 @@
+---
+title: "Notifications"
+description: "The right-hand panel behind the bell: grouped by day and type, duplicates merged, each notification with its actions."
+sidebar:
+  order: 11
+---
+import Sample from "../../../components/Sample.astro";
+import Notifications from "../../../demos/notifications";
+
+The right-hand panel that opens from the bell in the top bar.
+
+## How it works
+
+- Notifications group by day, and by type within a day.
+- Each group shows as small stacked cards.
+- Duplicate notifications merge into one.
+- Users mark one notification read, or a whole group at once.
+- Each notification carries its actions.
+
+## Do
+
+- Merge repeats into one card.
+
+## Don't
+
+- List every event as its own card.
+
+## Sample
+
+The sample shows the panel's content on its own. In an app it sits in the right-hand panel; see [App shell](/fabric/components/app-shell/).
+
+<Sample file="notifications"><Notifications client:only="react" /></Sample>

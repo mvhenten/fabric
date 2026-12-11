@@ -1,0 +1,38 @@
+---
+title: "Table view"
+description: "The read-only default table, built on TanStack Table: server-side search, sort and paging, pinned header and row numbers."
+sidebar:
+  order: 4
+---
+import Sample from "../../../components/Sample.astro";
+import TableView from "../../../demos/table-view";
+
+A read-only table, and the default for every table. We build it ourselves on TanStack Table.
+
+**Use it** for any table of data, including cards switched to a table.
+**Don't use it** when users must edit many cells in a row, like a spreadsheet (use the [table editor](/fabric/components/table-editor/)).
+
+## How it works
+
+- Search, filters and sorting run on the server (rule 2).
+- With more than five or six columns, users can show and hide columns.
+- A table too wide for its layout scrolls on its own, not the page.
+- The header row stays pinned when users scroll down.
+- When users scroll sideways, the row number column stays pinned, and the other columns scroll.
+- A selected row opens in the right-hand panel.
+
+## Do
+
+- Sort by what users scan for.
+- Keep the row number column on every wide table.
+
+## Don't
+
+- Edit inside cells.
+- Pin the first data column on sideways scrolls.
+
+## Sample
+
+The sample's server is a function with a short delay (`src/demos/sample-data.ts`). TanStack Query loads each page the plain way; TanStack Table renders it with manual sorting and paging.
+
+<Sample file="table-view"><TableView client:only="react" /></Sample>

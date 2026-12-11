@@ -1,0 +1,31 @@
+---
+title: "Errors and saving"
+description: "How the UI shows errors and saves: no toasts, no success messages, page banners and field errors with a retry."
+sidebar:
+  order: 12
+---
+import Sample from "../../../components/Sample.astro";
+import ErrorsAndSaving from "../../../demos/errors-and-saving";
+
+How the UI shows errors and saves.
+
+- We never use toasts.
+- A page-wide error shows as a banner at the top of the page.
+- A local error shows inside its section or field.
+- We never show success messages. Users trust the system to save.
+- While a field saves, it looks briefly unsaved, then returns to normal.
+- If a save fails, the error shows on that field, with a retry (rule 1).
+
+## Do
+
+- Put the error where the problem is.
+- Give every error an action.
+
+## Don't
+
+- Show "Saved" messages.
+- Stack errors, or show the same error twice.
+
+## Sample
+
+<Sample file="errors-and-saving"><ErrorsAndSaving client:only="react" /></Sample>

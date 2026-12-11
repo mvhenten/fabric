@@ -1,0 +1,18 @@
+---
+title: "Buttons"
+description: "One primary button per area, secondary for the rest, red only for one-way actions; disabled controls keep their reason."
+sidebar:
+  order: 14
+---
+import Sample from "../../../components/Sample.astro";
+import Buttons from "../../../demos/buttons";
+
+- Each area has at most one primary button.
+- All other actions use secondary buttons.
+- Red is only for one-way actions, such as delete.
+
+Every one-way action, such as a delete, asks the user to type the item's name before it runs (rule 13). When a user cannot use a control, we show it disabled with the reason. We never hide it (rule 15).
+
+## Sample
+
+<Sample file="buttons"><Buttons client:only="react" /></Sample>

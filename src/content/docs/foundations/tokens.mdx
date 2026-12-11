@@ -1,0 +1,86 @@
+---
+title: Design tokens
+description: "Colour, type, spacing, radius, shadows, and the light and dark themes, taken from the recall dashboard; one CSS file."
+sidebar:
+  order: 1
+---
+import Sample from "../../../components/Sample.astro";
+import Tokens from "../../../demos/tokens";
+
+The tokens come from the recall dashboard (`dashboard/src/styles.css` in [mvhenten/recall](https://github.com/mvhenten/recall)). They live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css). This site and every new project import that file. It is the source of truth for values; this page explains them.
+
+The file has three parts. The palette holds recall's colours, prefixed `--fabric-` so they never collide with shadcn/ui's own names. shadcn/ui's semantic variables (`--background`, `--primary`, `--border` and the rest) are named from the palette, so every shadcn/ui component picks up the look as it comes. A Tailwind `@theme` turns both into utilities such as `bg-card`, `text-faint` and `shadow-soft`.
+
+## Colour
+
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `--fabric-bg` | `#f5f6f8` | `#111318` | The page behind everything (`bg-background`) |
+| `--fabric-surface` | `#fff` | `#1a1d24` | Cards, panels, popovers (`bg-card`) |
+| `--fabric-surface2` | `#edeff4` | `#232733` | Muted fills, hover, secondary buttons (`bg-muted`) |
+| `--fabric-ink` | `#171a20` | `#e7eaf0` | Text (`text-foreground`) |
+| `--fabric-dim` | `#5a6373` | `#9aa3b2` | Secondary text (`text-muted-foreground`) |
+| `--fabric-faint` | `#636c7c` | `#868f9e` | Meta text and labels (`text-faint`) |
+| `--fabric-line` | `#e2e5eb` | `#2a2f3a` | Borders, at 55% (`border-border`) |
+| `--fabric-line2` | `#d2d7e0` | `#394050` | Input borders (`border-input`) |
+| `--fabric-accent` | `#3451b2` | `#93aaff` | Links and the focus ring (`text-link`, `ring-ring`) |
+| `--fabric-primary` | accent 78% into ink | accent 62% into ink | Primary buttons (`bg-primary`) |
+| `--fabric-on-accent` | `#fff` | `#121419` | Text on primary (`text-primary-foreground`) |
+| `--fabric-good` | `#157a42` | `#56c988` | Success (`text-success`) |
+| `--fabric-warn` | `#96670a` | `#d9a441` | Warnings (`text-warning`) |
+| `--fabric-bad` | `#b3362c` | `#e4766c` | Errors and one-way actions (`text-destructive`) |
+| `--fabric-chart-1` to `-8` | see the file | see the file | Chart series, in fixed order; shadcn's `--chart-1` to `-5` point at the first five |
+
+The page background is a soft wash: three wide radial gradients of chart colours 1, 7 and 3 over `--fabric-bg`, fixed to the window. Use the `wash` utility for it. The `tint` utility gives a pastel fill with deep text from whatever colour `--c` names, for status chips: `class="tint [--c:var(--fabric-good)]"`.
+
+Status colours always come with an icon and a word, never colour alone. The dark chart colours are recall's: they are light pastels, so a chart in dark mode keeps its labels and legend.
+
+## Type
+
+| Token | Value |
+| --- | --- |
+| Sans | Inter Variable (`@fontsource-variable/inter`) |
+| Mono | JetBrains Mono Variable (`@fontsource-variable/jetbrains-mono`) |
+| Body | 15px, line height 1.7, tracking 0.012em, weight 400 (`text-body`, `font-body`) |
+| Dense | 13px, line height 1.4, for tables and meta text (`text-dense`) |
+| Titles | weight 300, line height 1.35 (`font-title`, `leading-title`) |
+| Headings | weight 400 (`font-heading`) |
+| Labels | weight 500, small caps text at tracking 0.1em (`font-label`, `tracking-label`) |
+
+## Spacing and layout
+
+Spacing uses Tailwind's 4px scale. The shell follows recall's rhythm:
+
+- The sidebar is 248px wide, and 76px when it collapses to icons.
+- Navigation items are 40px tall pills.
+- The top bar is 56px tall.
+- Page content is padded 16px on phones and 40px from the md breakpoint, with 20px and 36px above it.
+- Pages fill from the left and are never centred.
+
+## Radius
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| `rounded-sm` | 8px | Small controls |
+| `rounded-md` | 12px | Inputs, list rows; also shadcn's `--radius` |
+| `rounded-lg` | 18px | Cards and panels |
+| `rounded-xl` | 24px | Large surfaces |
+| `rounded-full` | | Navigation pills, chips |
+
+## Shadow
+
+`shadow-soft` sits under cards, `shadow-lift` under raised cards, and `shadow-float` under panels and menus. Each is a pair of low-alpha ink shadows, so they work in both themes.
+
+## Themes
+
+Light and dark are both required (rule 10). Dark mode turns on with a `dark` class or a `data-theme="dark"` attribute on `<html>`. The starter kit keeps the reader's choice of System, Light or Dark in the browser, the way recall does. Motion respects the system's reduced-motion setting (rule 17): the tokens file cuts animations and transitions to nothing when it is on.
+
+## What recall has that Fabric leaves out
+
+Recall also defines tokens for its own screens: memory types (`--t-*`), project-management states, lanes and columns (`--pm-*`), heat-map steps (`--h0` to `--h5`) and a few older series colours. They name recall's data, not a general UI, so Fabric leaves them out.
+
+## Sample
+
+Switch the site's theme in the header to see both palettes.
+
+<Sample file="tokens"><Tokens client:only="react" /></Sample>
