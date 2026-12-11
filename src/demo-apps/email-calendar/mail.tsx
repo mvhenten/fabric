@@ -68,7 +68,7 @@ const initials = (name: string) =>
 // Today's messages show the time, older ones the date, both in the reader's locale.
 const shortDate = (date: Date) =>
   date.toDateString() === new Date().toDateString()
-    ? date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
+    ? date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
     : date.toLocaleDateString(undefined, { day: "numeric", month: "short" })
 const longDate = (date: Date) => date.toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" })
 
@@ -134,6 +134,8 @@ function MessageList({ params, navigate, onCompose }: UrlState & { onCompose: (d
           <div className="min-w-0 flex-1">
             <Breadcrumb>
               <BreadcrumbList>
+                <BreadcrumbItem>Northwind</BreadcrumbItem>
+                <BreadcrumbSeparator />
                 <BreadcrumbItem>Mail</BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem><BreadcrumbPage>{label}</BreadcrumbPage></BreadcrumbItem>

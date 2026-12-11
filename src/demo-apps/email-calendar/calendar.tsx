@@ -50,9 +50,9 @@ export function CalendarPage({
     <div className="flex h-full min-h-0 flex-col px-4 pt-2 md:px-6">
       <Breadcrumb>
         <BreadcrumbList>
-          <BreadcrumbItem>Calendar</BreadcrumbItem>
+          <BreadcrumbItem>Northwind</BreadcrumbItem>
           <BreadcrumbSeparator />
-          <BreadcrumbItem><BreadcrumbPage>Week</BreadcrumbPage></BreadcrumbItem>
+          <BreadcrumbItem><BreadcrumbPage>Calendar</BreadcrumbPage></BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
       <h1 className="mt-1 mb-3 text-xl font-title">Calendar</h1>
@@ -81,7 +81,7 @@ export function CalendarPage({
           dayStartHour={7}
           dayEndHour={20}
           defaultInteractions={{ selectSlot: false }}
-          className="min-h-0 w-full flex-1 pb-4"
+          className="isolate min-h-0 w-full flex-1 pb-4"
         >
           <EventCalendarNav />
           <EventCalendarContent />

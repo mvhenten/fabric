@@ -50,7 +50,7 @@ const WRITTEN: Array<Omit<Message, "id" | "to"> & { to?: Person[] }> = [
     subject: "Q1 roadmap review: agenda and pre-read",
     body: [
       "Hi Sam,",
-      "I've put the agenda for Thursday's roadmap review in the shared folder. Could you look over the pre-read before then? The section on the billing migration is still thin, and I'd like your view on the dates.",
+      "I've put the agenda for this week's roadmap review in the shared folder. Could you look over the pre-read before then? The section on the billing migration is still thin, and I'd like your view on the dates.",
       "We have 90 minutes. I'd suggest 30 on billing, 30 on the mobile app and the rest on hiring.",
       "Thanks, Noor",
     ],
@@ -255,7 +255,7 @@ const filler: Array<Omit<Message, "id" | "to"> & { to?: Person[] }> = Array.from
     subject: subject.replace("%n", n),
     body: [line.replace("%n", n)],
     received: subHours(now, 80 + i * 19),
-    unread: i % 9 === 0,
+    unread: folder !== "sent" && i % 9 === 0,
     flagged: i % 13 === 0,
   }
 })
