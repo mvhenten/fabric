@@ -254,13 +254,12 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
     :global(:root[data-sidebar="collapsed"]) .when-collapsed {
       display: inline-flex;
     }
-    :global(:root[data-sidebar="collapsed"]) .head {
-      flex-direction: column;
-      gap: 0.5rem;
-    }
+    /* Collapsed, the logo goes and the expand button is the strip's first icon. */
     :global(:root[data-sidebar="collapsed"]) .brand {
+      display: none;
+    }
+    :global(:root[data-sidebar="collapsed"]) .head {
       justify-content: center;
-      padding-inline: 0;
     }
     :global(:root[data-sidebar="collapsed"]) .sidebar-toggle {
       margin-inline-start: 0;
