@@ -1,6 +1,6 @@
 ---
 title: "Errors and saving"
-description: "How the UI shows errors and saves: no toasts, no success messages, page banners and field errors with a retry."
+description: "How the UI shows errors and saves: page banners, field errors with a retry, and no success messages."
 sidebar:
   order: 12
 ---
@@ -13,19 +13,16 @@ Put "fail" in the project name and leave the field to see a failed save.
 
 How the UI shows errors and saves.
 
-- We never use toasts.
 - A page-wide error shows as a banner at the top of the page.
 - A local error shows inside its section or field.
 - We never show success messages. Users trust the system to save.
 - While a field saves, it looks briefly unsaved, then returns to normal.
-- If a save fails, the error shows on that field, with a retry (rule 1).
+- If a save fails, the error shows on that field, with a retry.
 
 ## Do
 
 - Put the error where the problem is.
-- Give every error an action.
 
 ## Don't
 
 - Show "Saved" messages.
-- Stack errors, or show the same error twice.

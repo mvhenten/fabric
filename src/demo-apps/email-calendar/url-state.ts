@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 
-// What a shared link opens (rule 8): the section, folder, search, filter, sort, page,
+// What a shared link opens: the section, folder, search, filter, sort, page,
 // the selected message or event, and the calendar's week. Open panels stay out.
 export type Section = "mail" | "calendar"
 

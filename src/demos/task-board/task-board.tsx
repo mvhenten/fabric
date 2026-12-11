@@ -75,8 +75,8 @@ const SECTIONS = [
 
 const NO_FILTERS: Record<Facet, string[]> = { stage: [], priority: [], assignee: [] }
 
-// The link holds the view, the search, filters, sort, page and the selected task
-// (rule 8); never an open edit.
+// The link holds the view, the search, filters, sort, page and the selected task;
+// never an open edit.
 function readUrl() {
   const params = new URLSearchParams(window.location.search)
   const list = (key: string) => params.get(key)?.split(",").filter(Boolean) ?? []

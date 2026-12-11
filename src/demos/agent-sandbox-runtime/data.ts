@@ -1,5 +1,5 @@
 // Made-up hosts, boxes, snapshots and logs for the agent sandbox runtime demo, and a
-// pretend server that searches, filters, sorts and pages them like a real API (rule 2).
+// pretend server that searches, filters, sorts and pages them like a real API.
 // Everything is generated from a fixed seed and a fixed "now", so every visit and every
 // shared link shows the same data.
 
@@ -331,7 +331,7 @@ export async function destroyBox(box: Box) {
   BOXES.splice(BOXES.indexOf(box), 1)
 }
 
-// Taking a snapshot runs in the background (rule 12): a placeholder row shows at once,
+// Taking a snapshot runs in the background: a placeholder row shows at once,
 // and the snapshot is ready a few seconds later.
 export async function takeSnapshot(box: Box, reason: SnapshotReason = "Manual") {
   const snapshot: Snapshot = {

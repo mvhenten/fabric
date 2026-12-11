@@ -37,7 +37,7 @@ Direct manipulation is the exception. Users edit in place when moving things is 
 - moving or resizing a bar on a Gantt chart;
 - typing into a cell of a table editor.
 
-Each of these changes saves at once, as one atomic edit (rule 4).
+Each of these changes saves at once.
 
 ### 4. Edits are atomic
 
@@ -45,7 +45,7 @@ Editing saves the smallest piece of data it can. A non-destructive edit, such as
 
 ### 5. No blocking overlays for normal work
 
-We never use modals, blocking overlays or full-screen views to show or edit data. Wizards (rule 6), delete confirmations (rule 13) and phone sheets (see Phones and tablets) are the only exceptions.
+We never use modals, blocking overlays or full-screen views to show or edit data. Wizards, delete confirmations and phone sheets are the only exceptions.
 
 ### 6. Complex flows are wizards
 
@@ -131,7 +131,7 @@ UI text follows Apple's Human Interface Guidelines on writing: short, plain and 
 
 ### 20. The data picks the layout
 
-We pick a page's layout first, from the shape of its data (see [Layouts](/rules/layouts/)). The editor never depends on the layout: editing uses the right-hand overlay (rule 3), and creating uses a wizard (rule 6).
+We pick a page's layout first, from the shape of its data (see [Layouts](/rules/layouts/)). The editor never depends on the layout.
 
 ### 21. Items open in the right-hand panel
 

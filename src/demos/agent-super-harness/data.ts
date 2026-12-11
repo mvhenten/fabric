@@ -1,6 +1,6 @@
 // Made-up sessions, turns and crews for the agent super harness demo, and a pretend
-// server that searches, filters, sorts and pages the turns, the way a real API does
-// (rule 2). Times are minutes before "now", so the demo always looks fresh.
+// server that searches, filters, sorts and pages the turns, the way a real API does.
+// Times are minutes before "now", so the demo always looks fresh.
 
 export type SessionState = "Running" | "Needs you" | "Idle" | "Failed" | "Stopped"
 export type Line = { id: string; from: "you" | "agent" | "tool" | "foreman"; text: string; ago: number }

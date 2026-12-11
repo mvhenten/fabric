@@ -31,7 +31,7 @@ const saveCell = async (change: Failed) => {
 }
 
 // A spreadsheet-style grid on ReUI's Data Grid. Each cell edit saves at once, as one
-// atomic change (rule 4). A failed save shows on the cell, with a retry.
+// atomic change. A failed save shows on the cell, with a retry.
 export default function TableEditorSample() {
   const [lines, setLines] = useState(LINES)
   const [failed, setFailed] = useState<Failed[]>([])

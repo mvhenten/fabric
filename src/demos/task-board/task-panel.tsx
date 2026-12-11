@@ -13,7 +13,7 @@ import { RightPanel } from "../right-hand-panel"
 import { PEOPLE, PRIORITIES, STAGES, type Task, formatDate } from "./data"
 
 // One section of the panel: a title, a one-line description and its own edit button.
-// It opens read-only; in edit mode each field saves on its own (rule 4).
+// It opens read-only; in edit mode each field saves on its own.
 function Section({
   title,
   description,
@@ -73,7 +73,7 @@ function Choice({ label, value, options, onSave }: { label: string; value: strin
 const day = (date: Date) => format(date, "yyyy-MM-dd")
 
 // The schedule's fields. A due date before the start does not save; the field says
-// why, with an example (rule 11).
+// why, with an example.
 function ScheduleFields({ task, onSave }: { task: Task; onSave: (patch: Partial<Task>) => void }) {
   const [due, setDue] = useState(day(task.due))
   const invalid = due !== "" && due < day(task.start)
@@ -118,7 +118,7 @@ function ScheduleFields({ task, onSave }: { task: Task; onSave: (patch: Partial<
   )
 }
 
-// The selected task in the right-hand panel (rule 21). It opens read-only, with an
+// The selected task in the right-hand panel. It opens read-only, with an
 // edit button per section.
 export function TaskPanel({ task, onSave, onClose }: { task: Task; onSave: (patch: Partial<Task>) => void; onClose: () => void }) {
   return (

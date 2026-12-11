@@ -40,7 +40,7 @@ const columns: ColumnDef<typeof features, Task>[] = [
 ]
 
 // The list view: a read-only table on TanStack Table. The pretend server sorts and
-// pages (rule 2); the header row and the row numbers stay pinned; a row opens the task.
+// pages; the header row and the row numbers stay pinned; a row opens the task.
 export function ListTasks({
   rows,
   total,

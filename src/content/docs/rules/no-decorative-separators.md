@@ -19,9 +19,9 @@ A line on the screen must do a job. We never draw a line, border or divider just
 - Sections in a panel or on a page are split by space above each section and by its heading.
 - Rows in a list or table are split by spacing. Hover and selection show a tint, not a line.
 - Groups in a menu are split by spacing, or kept as one list.
-- A resize handle shows its thin accent line on hover, on focus and while dragging (see [Collapsible, resizable panes](/rules/resizable-panes/)). That line does a job, so it stays.
+- The line on a resize handle does a job, so it stays (see [Collapsible, resizable panes](/rules/resizable-panes/)).
 - Lines that belong to a control stay too, such as the outline of an input or the focus ring. They show where to type and what has focus.
-- Components we adopt as they come, such as ReUI's Data Grid and Gantt (rule 22), keep their own grid lines.
+- ReUI's Data Grid and Gantt keep their own grid lines.
 
 ## Do
 

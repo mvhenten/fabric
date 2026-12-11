@@ -6,7 +6,7 @@ import { cn } from "cn"
 
 import { type BoxState, type HostState, NOW } from "./data"
 
-// The link holds the section, view, search, filters, sort, page and selected item (rule 8).
+// The link holds the section, view, search, filters, sort, page and selected item.
 // Panels such as notifications and help stay out of it.
 const listeners = new Set<() => void>()
 const subscribe = (listener: () => void) => {

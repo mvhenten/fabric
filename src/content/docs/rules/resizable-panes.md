@@ -16,14 +16,14 @@ Every pane beside the content can be collapsed and resized. That holds for the l
 
 - Each pane has a collapse toggle. The left sidebar collapses Outlook-style to its icon strip. The section list collapses to a narrow strip that holds only its toggle. The right-hand panel collapses to a strip at the right edge, with buttons to expand or close it.
 - An open pane resizes when the viewer drags its inner edge. The edge shows a thin accent line on hover and while dragging.
-- The edge is a focusable separator with an accessible name, such as "Resize sidebar". The left and right arrow keys resize it in small steps (rule 9).
+- The edge is a focusable separator with an accessible name, such as "Resize sidebar". The left and right arrow keys resize it in small steps.
 - Each pane has a minimum and a maximum width, so content never gets squeezed out.
 - A collapsed pane has no drag edge. Expanding it brings back the width the viewer chose.
 - The width and the collapsed state persist per viewer, in the browser's local storage. They hold across pages and visits, and are restored before the first paint, so nothing jumps.
 - A collapsed right-hand panel leaves the page behind it free to use. Expanding it shows the item again.
-- Widths and collapsed states never go into the link (rule 8). They belong to the viewer, not to what they share.
-- Phones and portrait tablets have no side panes to resize: the floating tab bar replaces the sidebar, and the right-hand panel opens as a full-screen page (see [Phones and tablets](/rules/phones-and-tablets/)).
-- Resizing and collapsing never animate; motion stays minimal (rule 17).
+- Widths and collapsed states never go into the link. They belong to the viewer, not to what they share.
+- Phones and portrait tablets have no side panes to resize (see [Phones and tablets](/rules/phones-and-tablets/)).
+- Resizing and collapsing never animate.
 
 ## Do
 
