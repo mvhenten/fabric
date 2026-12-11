@@ -21,10 +21,16 @@ export default defineConfig({
         TwoColumnContent: "./src/components/shell/TwoColumnContent.astro",
       },
       head: [
-        // Restore the collapsed sidebar before the first paint, so it never jumps.
+        // Restore the panes' collapsed state and width before the first paint, so they
+        // never jump (see src/components/shell/pane.ts).
         {
           tag: "script",
-          content: `if (localStorage.getItem("fabric-sidebar") === "collapsed") document.documentElement.dataset.sidebar = "collapsed";`,
+          content: `for (const pane of ["sidebar", "sections"]) {
+  const root = document.documentElement;
+  if (localStorage.getItem("fabric-" + pane) === "collapsed") root.dataset[pane] = "collapsed";
+  const width = localStorage.getItem("fabric-" + pane + "-width");
+  if (width) root.style.setProperty("--fabric-" + pane + "-width", width + "px");
+}`,
         },
       ],
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/mvhenten/fabric" }],

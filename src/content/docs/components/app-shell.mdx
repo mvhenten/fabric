@@ -17,6 +17,8 @@ Every page sits inside the same shell.
 
 - The left sidebar lists the top-level sections.
 - It collapses Outlook-style to a narrow strip of icons. Hovering an icon shows its name.
+- Open, it resizes when the viewer drags its right edge, or uses the arrow keys on that edge.
+- It remembers its width and whether it is collapsed, per viewer, across pages and visits (see [Collapsible, resizable panes](/rules/resizable-panes/)).
 - It starts open on laptop and desktop.
 - A settings link sits at its bottom left.
 - Phones and portrait tablets replace it with a floating tab bar (see [Phones and tablets](/rules/phones-and-tablets/)).
@@ -30,6 +32,8 @@ Every page sits inside the same shell.
 ## Right-hand panels
 
 Only one right-hand panel is open at a time. Opening the notifications panel closes the edit overlay, and the other way round. Nothing is lost, because edits save as the user makes them (rule 4).
+
+Every pane beside the content collapses and resizes: the sidebar, a page's section list and the right-hand panel. Each remembers its width and collapsed state per viewer (see [Collapsible, resizable panes](/rules/resizable-panes/)).
 
 ## Page header
 
@@ -51,4 +55,4 @@ Account-wide and user preferences have their own page: a simple left sidebar of 
 
 ## Where recall's shell differs
 
-The shell's look and sizes come from the recall dashboard: a 248px sidebar that collapses to 76px, pill-shaped navigation items, and content padded 16px on phones and 40px from md up. Where recall breaks the tenets, the tenets win, so this shell drops three things recall has. Recall's Command-K quick switcher goes, because search has no Command-K palette. Recall's toaster goes, because errors never appear as toasts. Recall's phone top bar with a navigation sheet goes, because phones get a floating tab bar.
+The shell's look and sizes come from the recall dashboard: a sidebar that starts at 248px and collapses to 76px, pill-shaped navigation items, and content padded 16px on phones and 40px from md up. Where recall breaks the tenets, the tenets win, so this shell drops three things recall has. Recall's Command-K quick switcher goes, because search has no Command-K palette. Recall's toaster goes, because errors never appear as toasts. Recall's phone top bar with a navigation sheet goes, because phones get a floating tab bar.
