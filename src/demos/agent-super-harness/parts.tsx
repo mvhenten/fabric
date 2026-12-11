@@ -1,14 +1,7 @@
 import { ArrowLeftIcon, CircleIcon, CircleAlertIcon, CircleDotIcon, CirclePauseIcon, CircleStopIcon, MessageCircleQuestionIcon, CircleCheckIcon } from "lucide-react"
 import { type ReactNode, createContext, useContext } from "react"
 
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import { PageHeader as ShellPageHeader } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import { cn } from "cn"
 
@@ -73,33 +66,14 @@ export function StateLabel({ state, className }: { state: string; className?: st
   )
 }
 
-// The compact page header: a breadcrumb trail and a small title.
+// The shell's page header, with a trail of sections.
 export function PageHeader({ trail, title, children }: { trail: Array<[string, Section]>; title: string; children?: ReactNode }) {
   const { go } = useHarness()
+  const crumbs = trail.map(([label, section]) => ({ label, onClick: () => go(section, { session: null, crew: null }) }))
   return (
-    <div className="flex flex-wrap items-end gap-3">
-      <div className="min-w-0 grow basis-64">
-        <Breadcrumb>
-          <BreadcrumbList className="flex-nowrap">
-            {trail.map(([label, section]) => (
-              <span key={label} className="contents">
-                <BreadcrumbItem>
-                  <BreadcrumbLink render={<button type="button" onClick={() => go(section, { session: null, crew: null })} />}>
-                    {label}
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-              </span>
-            ))}
-            <BreadcrumbItem className="min-w-0">
-              <BreadcrumbPage className="truncate">{title}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-        <h1 className="mt-1 truncate text-xl font-title">{title}</h1>
-      </div>
+    <ShellPageHeader trail={crumbs} title={title}>
       {children}
-    </div>
+    </ShellPageHeader>
   )
 }
 

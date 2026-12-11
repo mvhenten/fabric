@@ -16,15 +16,9 @@ import {
 } from "lucide-react"
 import { type CSSProperties, useEffect, useRef, useState } from "react"
 
+import { PageHeader } from "@/components/shell/PageHeader"
 import { resizable, storeCollapsed, storedCollapsed, storedWidth } from "@/components/shell/pane"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+import { TabBar } from "@/components/shell/TabBar"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -170,18 +164,7 @@ export default function AppShellSample() {
               </DropdownMenu>
             </header>
             <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-24 @md:px-10 @md:pt-9">
-              <Breadcrumb>
-                <BreadcrumbList>
-                  <BreadcrumbItem>
-                    <BreadcrumbLink href="#">{section}</BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>Website relaunch</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-              <h1 className="mt-1 text-xl font-title">Website relaunch</h1>
+              <PageHeader trail={[{ label: section }]} title="Website relaunch" />
               <Tabs defaultValue="board" className="mt-3">
                 <TabsList>
                   <TabsTrigger value="board">Board</TabsTrigger>
@@ -202,23 +185,14 @@ export default function AppShellSample() {
           </div>
         </div>
         {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
-        <nav
-          aria-label="Sections"
-          className="absolute inset-x-4 bottom-4 flex justify-around rounded-lg bg-card p-1 shadow-float @md:hidden"
-        >
-          {[...SECTIONS.slice(0, 4), { label: "More", icon: MoreHorizontalIcon }].map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              aria-current={item.label === section ? "page" : undefined}
-              onClick={() => setSection(item.label)}
-              className="flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground"
-            >
-              <item.icon className="size-5" aria-hidden="true" />
-              {item.label}
-            </button>
-          ))}
-        </nav>
+        <TabBar
+          className="@md:hidden"
+          tabs={[...SECTIONS.slice(0, 4), { label: "More", icon: MoreHorizontalIcon }].map((item) => ({
+            ...item,
+            current: item.label === section,
+            onClick: () => setSection(item.label),
+          }))}
+        />
         {notifications && (
           <RightPanel title="Notifications" onClose={() => setNotifications(false)}>
             <p className="text-sm text-muted-foreground">You're all caught up.</p>

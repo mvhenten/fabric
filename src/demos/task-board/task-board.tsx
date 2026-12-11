@@ -18,15 +18,9 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
+import { PageHeader, type PrimaryAction } from "@/components/shell/PageHeader"
+import { TabBar } from "@/components/shell/TabBar"
 import { Badge } from "@/components/ui/badge"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -161,6 +155,7 @@ export default function TaskBoardApp() {
     setCreating(false)
   }
 
+  const newTask: PrimaryAction = { label: "New task", icon: PlusIcon, onClick: () => setCreating(true) }
   const views = { tasks: result.found, selectedId, onOpen: open, onChange: setTasks }
 
   return (
@@ -238,18 +233,7 @@ export default function TaskBoardApp() {
           />
 
           <main className="flex min-h-0 flex-1 flex-col px-4 pt-3 pb-24 @3xl:px-8 @3xl:pb-6">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="#">Projects</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Website relaunch</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            <h1 className="mt-1 text-xl font-title">Website relaunch</h1>
+            <PageHeader trail={[{ label: "Projects" }]} title="Website relaunch" action={newTask} />
             <Tabs value={view} onValueChange={(next) => setView(next as View)} className="mt-3">
               <TabsList>
                 {Object.entries(VIEWS).map(([value, label]) => (
@@ -294,9 +278,6 @@ export default function TaskBoardApp() {
                 </Button>
               )}
               <span className="ml-auto text-sm text-muted-foreground">{result.total} tasks</span>
-              <Button onClick={() => setCreating(true)}>
-                <PlusIcon /> New task
-              </Button>
             </div>
 
             <div className="mt-4 flex min-h-0 flex-1 gap-6">
@@ -356,23 +337,15 @@ export default function TaskBoardApp() {
         </div>
 
         {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
-        <nav
-          aria-label="Sections"
-          className="absolute inset-x-4 bottom-4 z-10 flex justify-around rounded-lg bg-card p-1 shadow-float @3xl:hidden"
-        >
-          {[...SECTIONS.slice(0, 4), { label: "More", icon: MoreHorizontalIcon }].map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              aria-current={item.label === "Projects" ? "page" : undefined}
-              aria-disabled={item.label !== "Projects" || undefined}
-              className="flex flex-1 flex-col items-center gap-0.5 rounded-md py-1.5 text-[11px] text-muted-foreground aria-[current=page]:text-foreground aria-disabled:opacity-60"
-            >
-              <item.icon className="size-5" aria-hidden="true" />
-              {item.label}
-            </button>
-          ))}
-        </nav>
+        <TabBar
+          className="@3xl:hidden"
+          tabs={[...SECTIONS.slice(0, 4), { label: "More", icon: MoreHorizontalIcon }].map((item) => ({
+            ...item,
+            current: item.label === "Projects",
+            disabled: item.label !== "Projects",
+          }))}
+          action={newTask}
+        />
 
         {/* Only one right-hand panel is open at a time. */}
         {selected && <TaskPanel key={selected.id} task={selected} onSave={save} onClose={() => setPanel(null)} />}

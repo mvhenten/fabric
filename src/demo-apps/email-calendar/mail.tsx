@@ -5,6 +5,7 @@ import {
   ArrowLeftIcon,
   CalendarDaysIcon,
   ChevronLeftIcon,
+  FolderIcon,
   ChevronRightIcon,
   FlagIcon,
   InboxIcon,
@@ -17,9 +18,9 @@ import {
 import { useState } from "react"
 
 import type { CalendarEvent } from "@/components/reui/event-calendar/event-calendar-types"
+import { PageHeader, type PrimaryAction } from "@/components/shell/PageHeader"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
@@ -72,13 +73,21 @@ const shortDate = (date: Date) =>
 const longDate = (date: Date) => date.toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" })
 
 // The three-column mail view: the folders sit in the sidebar, then the message list,
-// then the reading pane. A phone shows the list alone and opens a message as its page.
+// then the reading pane. A phone shows the list alone and opens a message as its page;
+// its folders open in a sheet.
 export function MailPage({
   params,
   navigate,
   events,
+  newMessage,
   onCompose,
-}: UrlState & { events: CalendarEvent<EventData>[]; onCompose: (draft: Draft) => void }) {
+  onFolders,
+}: UrlState & {
+  events: CalendarEvent<EventData>[]
+  newMessage: PrimaryAction
+  onCompose: (draft: Draft) => void
+  onFolders: () => void
+}) {
   const selected = params.get("message")
   return (
     <div className="flex h-full min-h-0">
@@ -86,7 +95,7 @@ export function MailPage({
         aria-label="Messages"
         className={cn("flex min-h-0 w-full flex-col md:w-[22rem] md:shrink-0 lg:w-[26rem]", selected && "hidden md:flex")}
       >
-        <MessageList params={params} navigate={navigate} onCompose={onCompose} />
+        <MessageList params={params} navigate={navigate} newMessage={newMessage} onCompose={onCompose} onFolders={onFolders} />
       </section>
       <section
         aria-label="Reading pane"
@@ -108,7 +117,13 @@ export function MailPage({
   )
 }
 
-function MessageList({ params, navigate, onCompose }: UrlState & { onCompose: (draft: Draft) => void }) {
+function MessageList({
+  params,
+  navigate,
+  newMessage,
+  onCompose,
+  onFolders,
+}: UrlState & { newMessage: PrimaryAction; onCompose: (draft: Draft) => void; onFolders: () => void }) {
   const folder = (params.get("folder") ?? "inbox") as FolderId
   const query: MailQuery = {
     folder,
@@ -129,48 +144,14 @@ function MessageList({ params, navigate, onCompose }: UrlState & { onCompose: (d
   return (
     <>
       <div className="grid gap-3 px-4 pt-2 pb-3 md:px-6">
-        <div className="flex items-end gap-3">
-          <div className="min-w-0 flex-1">
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>Northwind</BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>Mail</BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem><BreadcrumbPage>{label}</BreadcrumbPage></BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            <h1 className="mt-1 text-xl font-title">{label}</h1>
-          </div>
-          <Button onClick={() => onCompose({ to: "", subject: "", body: "" })}>
-            <PencilIcon /> New message
-          </Button>
-        </div>
-        {/* The mobile folder picker; on wider screens the sidebar lists the folders. */}
-        <Select
-          value={folder}
-          onValueChange={(value) => navigate({ folder: value === "inbox" ? null : value, message: null, q: null, filter: null, page: null })}
-          items={FOLDERS.map((f) => ({ value: f.id, label: f.label }))}
-        >
-          <SelectTrigger className="w-full md:hidden" aria-label="Folder"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            {FOLDERS.map((f) => <SelectItem key={f.id} value={f.id}>{f.label}</SelectItem>)}
-          </SelectContent>
-        </Select>
-        {!small && (
-          <div className="relative">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              type="search"
-              aria-label={`Search ${label}`}
-              placeholder={`Search ${label.toLowerCase()}`}
-              className="pl-9"
-              value={query.search}
-              onChange={(e) => navigate({ q: e.target.value, page: null }, { replace: true })}
-            />
-          </div>
-        )}
+        <PageHeader trail={[{ label: "Northwind" }, { label: "Mail" }]} title={label} action={newMessage} />
+        {/* On a phone the top bar searches this list. */}
+        {!small && <MailSearch params={params} navigate={navigate} className="hidden md:block" />}
         <div className="flex items-center gap-2">
+          {/* On wider screens the sidebar lists the folders. */}
+          <Button variant="secondary" size="sm" className="md:hidden" onClick={onFolders}>
+            <FolderIcon /> Folders
+          </Button>
           {!small && (
             <Tabs value={query.filter} onValueChange={(value) => navigate({ filter: value === "all" ? null : value, page: null })}>
               <TabsList>
@@ -282,6 +263,25 @@ function MessageRow({ message: m, folder, current, onSelect }: { message: Messag
       <span className={cn("truncate text-sm", m.unread ? "font-medium" : "text-foreground/90")}>{m.subject}</span>
       <span className="truncate text-xs text-muted-foreground">{m.body.join(" ")}</span>
     </button>
+  )
+}
+
+// Search in the current folder. On a phone it sits in the top bar.
+export function MailSearch({ params, navigate, className }: UrlState & { className?: string }) {
+  const folder = (params.get("folder") ?? "inbox") as FolderId
+  const label = FOLDERS.find((f) => f.id === folder)!.label
+  return (
+    <div className={cn("relative", className)}>
+      <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Input
+        type="search"
+        aria-label={`Search ${label}`}
+        placeholder={`Search ${label.toLowerCase()}`}
+        className="pl-9"
+        value={params.get("q") ?? ""}
+        onChange={(e) => navigate({ q: e.target.value, page: null }, { replace: true })}
+      />
+    </div>
   )
 }
 
