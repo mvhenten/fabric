@@ -26,9 +26,9 @@ function FilteredList() {
     }))
   const active = (Object.keys(filters) as Facet[]).flatMap((facet) => filters[facet].map((value) => ({ facet, value })))
   return (
-    <div className="flex min-h-[420px] gap-6 p-6">
+    <div className="flex min-h-[420px] flex-col gap-6 p-6 sm:flex-row">
       {open && (
-        <aside aria-label="Filters" className="grid w-52 shrink-0 content-start gap-5">
+        <aside aria-label="Filters" className="grid shrink-0 content-start gap-5 sm:w-52">
           <div className="flex items-center">
             <h3 className="text-sm font-label">Filters</h3>
             <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="Hide filters" onClick={() => setOpen(false)}>
