@@ -3,7 +3,7 @@ title: Fabric
 description: What Fabric is and what it holds.
 ---
 
-Fabric is a design system: design tokens, UI rules, a page per component with a live sample, the preferred stack, how we test, and a starter kit for new projects.
+This is Matthijs' design system. Fabric holds design tokens, UI rules, a page per component with a live sample, the preferred stack, how we test, and a starter kit for new projects.
 
 ## What's here
 

@@ -14,7 +14,7 @@ Every pane beside the content collapses and resizes: the left sidebar, the secti
 
 ## How it works
 
-- Each pane has a collapse toggle. The left sidebar collapses to its icon strip, like Outlook. The section list collapses to a narrow strip with only its toggle. The right-hand panel collapses to a strip at the right edge, with buttons to expand or close it.
+- Each pane has a collapse toggle. The left sidebar collapses to its icon strip. The section list collapses to a narrow strip with only its toggle. The right-hand panel collapses to a strip at the right edge, with buttons to expand or close it.
 - The viewer drags an open pane's inner edge to resize it. The edge shows a thin accent line on hover and while dragging.
 - The edge is a focusable separator with an accessible name, such as "Resize sidebar". The left and right arrow keys resize it in small steps.
 - Each pane has a minimum and a maximum width, so content always fits.

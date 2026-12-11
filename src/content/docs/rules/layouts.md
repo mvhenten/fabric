@@ -22,7 +22,7 @@ Don't:
 
 ## Three-column
 
-The sidebar, a list and the selected item side by side, like Outlook's mail view.
+The sidebar, a list and the selected item side by side.
 
 **Use it** when users go through items one by one: messages, requests, sessions.
 **Don't use it** when users compare many columns across items (use Table), or when items move through stages (use Board).
