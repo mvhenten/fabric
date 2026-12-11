@@ -1,0 +1,36 @@
+import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
+import { pageUrl } from "../lib/markdown";
+
+// The index an agent reads first: every page as raw markdown, with one line on what it holds.
+const SECTIONS: Array<[string, string]> = [
+  ["", "Start here"],
+  ["foundations", "Foundations"],
+  ["rules", "Rules and patterns"],
+  ["components", "Components"],
+  ["building", "Building"],
+];
+
+export const GET: APIRoute = async ({ site }) => {
+  if (site === undefined) throw new Error("astro.config.mjs must set site");
+  const entries = await getCollection("docs");
+  const section = (id: string) => (id.includes("/") ? id.split("/")[0] : "");
+  const order = (entry: (typeof entries)[number]) => entry.data.sidebar.order ?? 100;
+  const lines = [
+    "# Fabric",
+    "",
+    "> Matthijs's design system: design tokens, UI rules, one page per component with live samples, the preferred stack, testing, and a starter kit.",
+    "",
+    "Every page below is plain markdown. Read only the pages the task needs. Each HTML page lives at the same path without .md.",
+    "",
+  ];
+  for (const [key, label] of SECTIONS) {
+    const pages = entries
+      .filter((entry) => section(entry.id) === key)
+      .sort((a, b) => order(a) - order(b) || a.data.title.localeCompare(b.data.title));
+    lines.push(`## ${label}`, "");
+    for (const page of pages) lines.push(`- [${page.data.title}](${pageUrl(page.id, site, true)}): ${page.data.description}`);
+    lines.push("");
+  }
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+};

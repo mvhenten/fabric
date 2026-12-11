@@ -1,0 +1,46 @@
+---
+// A live sample: the component itself, then its source.
+import { Code } from "@astrojs/starlight/components";
+import { demoSource } from "../lib/demos";
+
+interface Props {
+  file: string;
+}
+
+const { file } = Astro.props;
+const code = demoSource(file);
+---
+
+<figure class="not-content sample">
+  <div class="sample-frame"><slot /></div>
+  <details>
+    <summary>Source: src/demos/{file}.tsx</summary>
+    <Code code={code} lang="tsx" />
+  </details>
+</figure>
+
+<style>
+  .sample {
+    margin-block: 1.5rem;
+  }
+  .sample-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--fabric-line);
+    border-radius: 18px;
+    background: var(--fabric-bg);
+    color: var(--fabric-ink);
+    font-size: 14px;
+    line-height: 1.5;
+    /* Fixed-position parts of a sample stay inside its frame. */
+    transform: translateZ(0);
+  }
+  details {
+    margin-top: 0.5rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--fabric-dim);
+    font-size: 13px;
+  }
+</style>
