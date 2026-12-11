@@ -5,23 +5,23 @@ sidebar:
   order: 1
 ---
 
-Every new web app starts from this stack. The [starter kit](/fabric/building/starter-kit/) wires it up.
+Every new web app starts from this stack. The [starter kit](/building/starter-kit/) wires it up.
 
 | Library | What it does here |
 | --- | --- |
 | [React](https://react.dev) | The UI library. |
 | [Vite](https://vite.dev) | Dev server and build. |
 | [TanStack Router](https://tanstack.com/router) | Type-safe routing, with search params as typed state, so every page can be shared as a link (rule 8). |
-| [TanStack Query](https://tanstack.com/query) | All data loading, used the plain way (see the [frontend and UX rules](/fabric/rules/frontend-ux-rules/)). |
-| [TanStack Table](https://tanstack.com/table) | The [table view](/fabric/components/table-view/), with sorting, paging and filters run on the server. |
+| [TanStack Query](https://tanstack.com/query) | All data loading, used the plain way (see the [frontend and UX rules](/rules/frontend-ux-rules/)). |
+| [TanStack Table](https://tanstack.com/table) | The [table view](/components/table-view/), with sorting, paging and filters run on the server. |
 | [shadcn/ui](https://ui.shadcn.com) | The components, copied into the app and themed by the tokens. Includes the AI Elements for chat. |
-| [Tailwind CSS](https://tailwindcss.com) | Styling, with the [design tokens](/fabric/foundations/tokens/) as its theme. |
+| [Tailwind CSS](https://tailwindcss.com) | Styling, with the [design tokens](/foundations/tokens/) as its theme. |
 | [Lucide](https://lucide.dev) | Icons: simple, single-colour line icons, shadcn's default. |
 | [Recharts](https://recharts.org) | Charts, through shadcn's chart component. |
 
 Two more come in through the shadcn CLI when a screen needs them:
 
-- [ReUI](https://reui.io) for the [board](/fabric/components/board/), [Gantt chart](/fabric/components/gantt/), [calendar](/fabric/components/calendar/) and [table editor](/fabric/components/table-editor/). Add its registry to `components.json`: `"registries": { "@reui": "https://reui.io/r/{name}.json" }`, then `npx shadcn@latest add @reui/kanban`.
+- [ReUI](https://reui.io) for the [board](/components/board/), [Gantt chart](/components/gantt/), [calendar](/components/calendar/) and [table editor](/components/table-editor/). Add its registry to `components.json`: `"registries": { "@reui": "https://reui.io/r/{name}.json" }`, then `npx shadcn@latest add @reui/kanban`.
 - AI Elements, the chat components inside shadcn/ui: `npx shadcn@latest add message bubble message-scroller`.
 
 ## App-wide defaults

@@ -10,7 +10,7 @@ Matthijs prefers the test runner built into Node.js over Vitest. We use two tool
 - **`node:test`** for logic: formatting, parsing, selection rules, query keys, anything in a plain `.ts` file.
 - **Playwright** for browser behaviour: the shell, panels, forms, drag and drop, themes, phone layouts.
 
-We don't use Vitest. The [starter kit](/fabric/building/starter-kit/) ships with both tools set up.
+We don't use Vitest. The [starter kit](/building/starter-kit/) ships with both tools set up.
 
 ## What node:test does with TypeScript
 
