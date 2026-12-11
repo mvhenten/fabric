@@ -63,12 +63,14 @@ Spacing uses Tailwind's 4px scale. The shell follows recall's rhythm:
 
 ## Radius
 
+Corners are set by size on a 5/7/11/15 scale, and nothing is rounder than 15px.
+
 | Token | Value | Used for |
 | --- | --- | --- |
-| `rounded-sm` | 4px | Marks inside small controls |
-| `rounded-md` | 5px | Inputs, buttons, badges, checkboxes, menu items; also shadcn's `--radius` |
-| `rounded-lg` | 7px | Cards, panels, popovers, dialogs, the right-hand panel |
-| `rounded-xl` | 9px | The largest surfaces; nothing is rounder |
+| `rounded-md` | 5px | Small controls: inputs, buttons, badges, checkboxes, menu items; also shadcn's `--radius` |
+| `rounded-lg` | 7px | Cards, popovers and panels |
+| `rounded-xl` | 11px | Large surfaces, such as the right-hand panel and dialogs |
+| `rounded-2xl` | 15px | The largest containers, such as dashboard tiles and demo frames |
 | `rounded-full` | | Avatars and status dots only; there are no pills |
 
 ## Shadow

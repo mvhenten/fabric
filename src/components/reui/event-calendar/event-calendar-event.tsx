@@ -60,9 +60,9 @@ const EVENT_CALENDAR_COLORS: Array<{ name: string; value: string }> = [
  * the chip itself at the proposed extent, dashed rather than solid.
  */
 const EVENT_CALENDAR_GHOST = {
-  move: "rounded-sm border border-dashed border-(--ec-event-color)/50 bg-(--ec-event-color)/8",
+  move: "rounded-md border border-dashed border-(--ec-event-color)/50 bg-(--ec-event-color)/8",
   resize:
-    "rounded-sm border border-dashed border-(--ec-event-color)/70 overflow-hidden",
+    "rounded-md border border-dashed border-(--ec-event-color)/70 overflow-hidden",
   invalid: "border-destructive/70 bg-destructive/10",
   invalidResize: "border-destructive/70",
   /** Applied to the clone inside an invalid resize ghost. */
@@ -88,10 +88,10 @@ const EVENT_CALENDAR_FADE_TRUNCATE =
  * ends so it reads as one dashed box rather than a row of them.
  */
 const EVENT_CALENDAR_SLOT_DRAFT = {
-  box: "rounded-sm border border-dashed border-primary/40 bg-primary/5",
+  box: "rounded-md border border-dashed border-primary/40 bg-primary/5",
   segment: "border-y border-dashed border-primary/40",
-  segmentStart: "rounded-s-sm border-s",
-  segmentEnd: "rounded-e-sm border-e",
+  segmentStart: "rounded-s-md border-s",
+  segmentEnd: "rounded-e-md border-e",
   /**
    * The wash for segmented views, on the CELL not the dashed overlay: the
    * overlay stacks above the chips, so tinting it would wash them instead.
@@ -492,7 +492,7 @@ function EventCalendarEvent<TData = unknown>({
         : cn(
             // @container removes intrinsic sizing; only grid chips are containers
             // py-1: room above/below inline badges (attendee pill etc.)
-            "@container gap-1.5 rounded-sm px-1.5 py-1 leading-normal",
+            "@container gap-1.5 rounded-md px-1.5 py-1 leading-normal",
             // soft tint + inset ring, not an accent border: legible on both themes
             "bg-(--ec-event-color)/15 hover:bg-(--ec-event-color)/25",
             // a flat tint reads darker on a dark surface, so lift it there

@@ -687,7 +687,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
   let carryDX = 0
   let carryDY = 0
   const CARRY_CLASS =
-    "bg-background pointer-events-none fixed top-0 left-0 z-100 overflow-hidden rounded-sm opacity-90 shadow-md will-change-transform" +
+    "bg-background pointer-events-none fixed top-0 left-0 z-100 overflow-hidden rounded-md opacity-90 shadow-md will-change-transform" +
     (ui?.dragCarry ? " " + ui.dragCarry : "")
   const CARRY_INVALID_CLASS =
     `${CARRY_CLASS} ring-destructive/60 ring-1` +

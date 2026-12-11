@@ -33,7 +33,7 @@ function TimeChart({
   const config = { [dataKey]: { label: title, color } } satisfies ChartConfig
   const data = DAYS.filter((d) => d.day >= range[0] && d.day <= range[1])
   return (
-    <a href="#" className="grid min-w-0 grid-cols-1 gap-2 rounded-lg bg-card p-5 shadow-soft">
+    <a href="#" className="grid min-w-0 grid-cols-1 gap-2 rounded-2xl bg-card p-5 shadow-soft">
       <span className="text-sm">{title}</span>
       <ChartContainer config={config} className="h-40 w-full select-none">
         <AreaChart
@@ -74,21 +74,21 @@ export default function DashboardTilesSample() {
         <span className="text-xs text-muted-foreground">Drag across a chart to zoom both.</span>
       </div>
       <div className="grid gap-4 @2xl:grid-cols-3">
-        <a href="#" className="grid gap-1 rounded-lg bg-card p-5 shadow-soft">
+        <a href="#" className="grid gap-1 rounded-2xl bg-card p-5 shadow-soft">
           <span className="text-sm">Active projects</span>
           <span className="text-3xl font-title">42</span>
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             <ArrowUpRightIcon className="size-3.5 text-success" /> 6 more than last month
           </span>
         </a>
-        <a href="#" className="grid gap-1 rounded-lg bg-card p-5 shadow-soft">
+        <a href="#" className="grid gap-1 rounded-2xl bg-card p-5 shadow-soft">
           <span className="text-sm">Open incidents</span>
           <span className="text-3xl font-title">3</span>
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             <ArrowDownRightIcon className="size-3.5 text-success" /> 2 fewer than last week
           </span>
         </a>
-        <section className="grid gap-2 rounded-lg bg-card p-5 shadow-soft">
+        <section className="grid gap-2 rounded-2xl bg-card p-5 shadow-soft">
           <span className="text-sm">Recent activity</span>
           <ul className="grid gap-1 text-sm text-muted-foreground">
             <li>Ada closed Billing revamp</li>

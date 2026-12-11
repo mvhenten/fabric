@@ -192,7 +192,7 @@ export default function AppShellSample() {
               </Tabs>
               <div className="mt-6 grid gap-4 @lg:grid-cols-3">
                 {["Open tasks", "Due this week", "Done"].map((label, i) => (
-                  <div key={label} className="rounded-lg bg-card p-5 shadow-soft">
+                  <div key={label} className="rounded-2xl bg-card p-5 shadow-soft">
                     <p className="text-xs text-faint">{label}</p>
                     <p className="text-2xl font-title">{[24, 7, 112][i]}</p>
                   </div>

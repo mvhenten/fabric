@@ -144,10 +144,11 @@
   --tracking-title: 0.005em;
   --tracking-label: 0.1em;
 
-  --radius-sm: 4px;
+  --radius-*: initial;
   --radius-md: 5px;
   --radius-lg: 7px;
-  --radius-xl: 9px;
+  --radius-xl: 11px;
+  --radius-2xl: 15px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
