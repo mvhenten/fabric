@@ -96,7 +96,7 @@ function App() {
   }
 
   return (
-    <div className="@container relative flex h-dvh overflow-hidden wash text-foreground">
+    <div className="@container relative flex h-full overflow-hidden wash text-foreground">
       <aside
         className={cn(
           "hidden h-full shrink-0 flex-col gap-5 px-3 py-4 transition-[width] duration-200 md:flex",

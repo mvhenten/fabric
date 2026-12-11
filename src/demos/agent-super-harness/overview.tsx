@@ -26,7 +26,7 @@ export function OverviewSection() {
   return (
     <div className="grid h-full content-start gap-3 overflow-y-auto px-4 pt-2 pb-24 @md:gap-6 @md:px-10 @md:pt-8 @md:pb-8">
       <PageHeader trail={[]} title="Overview" />
-      <div className="grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2 @4xl:grid-cols-4">
         {tiles.map((tile) => (
           <button
             key={tile.label}
@@ -49,7 +49,7 @@ export function OverviewSection() {
           <span className="text-3xl font-title">{money.format(spend)}</span>
         </button>
       </div>
-      <div className="grid gap-4 @4xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Latest activity</CardTitle>

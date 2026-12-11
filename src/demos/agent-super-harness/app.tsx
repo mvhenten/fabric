@@ -114,7 +114,7 @@ export default function AgentSuperHarness() {
     <QueryClientProvider client={client}>
       <HarnessContext.Provider value={harness}>
         <TooltipProvider delay={300}>
-          <div className="@container relative flex h-dvh overflow-hidden wash text-foreground">
+          <div className="@container relative flex h-full overflow-hidden wash text-foreground">
             <aside
               className={cn(
                 "hidden h-full shrink-0 flex-col gap-6 px-3 py-5 transition-[width] duration-200 @md:flex",

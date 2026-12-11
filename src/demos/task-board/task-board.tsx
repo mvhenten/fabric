@@ -160,7 +160,7 @@ export default function TaskBoardApp() {
 
   return (
     <TooltipProvider delay={300}>
-      <div className="not-content @container relative flex h-dvh overflow-hidden wash text-[14px] leading-normal text-foreground">
+      <div className="not-content @container relative flex h-full overflow-hidden wash text-[14px] leading-normal text-foreground">
         {/* The sidebar collapses Outlook-style to icons; phones get the tab bar below. */}
         <aside
           className={cn(

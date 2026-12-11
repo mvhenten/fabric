@@ -1,8 +1,10 @@
 ---
 // A demo app on its own, full window, at /demos/<name>/app/: no sidebar, page header or
-// site nav around it, only a small link back to the demo's page in the site. The same
-// route fills the frame on that page, where the link hides and links that leave the
-// app open in the whole window. A sample's pop-out passes the page it links back to.
+// site nav around it, only a thin bar on top with a link back to the demo's page in the
+// site. The app fills the rest of the window below the bar, so the link never covers the
+// app's own navigation. The same route fills the frame on that page, where the bar hides
+// and links that leave the app open in the whole window. A sample's pop-out passes the
+// page it links back to.
 interface Props {
   title: string;
   description: string;
@@ -30,8 +32,10 @@ const page = back ?? Astro.url.pathname.replace(/app\/?$/, "");
   </head>
   <!-- not-content gives the app the site's reset for lists and links. -->
   <body class="not-content">
-    <slot />
-    <a class="demo-back" href={page}>Back to the {title} page</a>
+    <nav class="demo-bar" aria-label="Fabric">
+      <a href={page}>← Back to the {title} page</a>
+    </nav>
+    <div class="demo-app"><slot /></div>
   </body>
 </html>
 
@@ -46,29 +50,31 @@ const page = back ?? Astro.url.pathname.replace(/app\/?$/, "");
 </script>
 
 <style>
-  .demo-back {
-    position: fixed;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    z-index: 100;
-    padding: 0.25rem 0.625rem;
-    border: 1px solid var(--fabric-line);
-    border-radius: 5px;
+  /* The bar and the app share the window: the app's own h-full fills what the bar leaves. */
+  body {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+    margin: 0;
+  }
+  .demo-bar {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--fabric-line);
     background: var(--background);
-    color: var(--fabric-ink);
     font: 12px/1.5 var(--font-sans);
+  }
+  .demo-bar a {
+    color: var(--fabric-ink);
     text-decoration: none;
   }
-  /* Below 768px the floating tab bar holds the bottom edge, so the link sits above it. */
-  @media (max-width: 47.99rem) {
-    .demo-back {
-      bottom: 5.5rem;
-    }
-  }
-  .demo-back:hover {
+  .demo-bar a:hover {
     text-decoration: underline;
   }
-  :global([data-framed]) .demo-back {
+  .demo-app {
+    min-width: 0;
+    overflow: auto;
+  }
+  :global([data-framed]) .demo-bar {
     display: none;
   }
 </style>
