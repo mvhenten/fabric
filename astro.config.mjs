@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Fabric",
-      description: "Matthijs's design system: tokens, UI rules, components and a starter kit.",
+      description: "A design system: tokens, UI rules, components and a starter kit.",
       customCss: ["./src/styles/global.css"],
       components: {
         Header: "./src/components/shell/Header.astro",

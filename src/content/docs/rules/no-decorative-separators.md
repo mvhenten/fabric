@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-Matthijs, 2026-12-11. This rule applies to the [App shell](/components/app-shell/), every component and every demo.
+This rule applies to the [App shell](/components/app-shell/), every component and every demo.
 
 A line on the screen must do a job. We never draw a line, border or divider between regions or sections. White space and type hierarchy show where one part ends and the next begins.
 

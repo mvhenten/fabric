@@ -49,7 +49,7 @@ const SECTIONS = [
   { label: "Files", icon: FileIcon },
 ]
 
-// The shell every page sits in: a sidebar that collapses Outlook-style to icons, a top
+// The shell every page sits in: a sidebar that collapses to icons, a top
 // bar with search, notifications and the account menu, and a compact page header.
 // Open, the viewer drags the sidebar's edge to resize it; width and collapsed state persist.
 // The sample answers to its own width: below the md container size it shows the

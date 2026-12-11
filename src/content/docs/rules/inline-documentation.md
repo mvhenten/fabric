@@ -5,8 +5,6 @@ sidebar:
   order: 4
 ---
 
-Matthijs, 2026-12-11.
-
 Help sits behind a small (i) button next to the thing it explains. The button opens the help in the [right-hand panel](/components/right-hand-panel/), and the page beside it stays as it was.
 
 **Use it** for any help that takes more than a few words: what a setting does, what a number on a tile means, how a field is filled in.

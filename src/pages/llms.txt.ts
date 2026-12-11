@@ -20,9 +20,9 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     "# Fabric",
     "",
-    "> Matthijs's design system: design tokens, UI rules, a page per component with a live sample, the preferred stack, testing, and a starter kit.",
+    "> A design system: design tokens, UI rules, a page per component with a live sample, the preferred stack, testing, and a starter kit.",
     "",
-    "Every page below is plain markdown. Read only the pages the task needs. The HTML page is the same path without .md.",
+    "Every page below is plain markdown. Read only the pages the task needs. Every HTML page on the site has its markdown at the same path with .md added, and a page's markdown includes the source of its live sample.",
     "",
   ];
   for (const [key, label] of SECTIONS) {

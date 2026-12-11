@@ -1,9 +1,7 @@
 /*
   Fabric design tokens.
 
-  Colours, type, radius and shadows come from the recall dashboard
-  (github.com/mvhenten/recall, dashboard/src/styles.css). Recall's names are
-  kept with a `--fabric-` prefix, so they never collide with shadcn/ui's own
+  The palette's names carry a `--fabric-` prefix, so they never collide with shadcn/ui's own
   variable names (`--accent`, `--primary`, `--chart-1`, ...).
 
   The file has three parts:

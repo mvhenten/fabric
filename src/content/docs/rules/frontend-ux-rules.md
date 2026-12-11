@@ -1,16 +1,14 @@
 ---
 title: "Frontend and UX rules"
-description: "Matthijs's rules for data loading, live updates, tabs and workers, building, and layout in any web app."
+description: "Rules for data loading, live updates, tabs and workers, building, and layout in any web app."
 sidebar:
   order: 5
 ---
 
-From the Recall memory "frontend-ux-rules" (Matthijs, 2026-12-06). Read it before you design or build UI.
-
 ## Design first
 
-- Design before building. Every UI change starts as a reviewable design: Storybook stories, or a clickable recall artifact.
-- Building starts after Matthijs approves the design.
+- Design before building. Every UI change starts as a reviewable design: Storybook stories, or a clickable prototype.
+- Building starts after the design is approved.
 
 ## Data loading
 
