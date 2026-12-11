@@ -58,6 +58,12 @@ const page = back ?? Astro.url.pathname.replace(/app\/?$/, "");
     font: 12px/1.5 var(--font-sans);
     text-decoration: none;
   }
+  /* Below 768px the floating tab bar holds the bottom edge, so the link sits above it. */
+  @media (max-width: 47.99rem) {
+    .demo-back {
+      bottom: 5.5rem;
+    }
+  }
   .demo-back:hover {
     text-decoration: underline;
   }

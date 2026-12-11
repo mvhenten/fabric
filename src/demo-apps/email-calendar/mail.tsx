@@ -147,7 +147,7 @@ function MessageList({
         <PageHeader trail={[{ label: "Northwind" }, { label: "Mail" }]} title={label} action={newMessage} />
         {/* On a phone the top bar searches this list. */}
         {!small && <MailSearch params={params} navigate={navigate} className="hidden md:block" />}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* On wider screens the sidebar lists the folders. */}
           <Button variant="secondary" size="sm" className="md:hidden" onClick={onFolders}>
             <FolderIcon /> Folders
