@@ -24,7 +24,6 @@ Node 22.18 or later runs the `.ts` tests without a build step.
 - `src/styles/tokens.css`: the Fabric design tokens. Keep it in step with the copy in the design system.
 - `src/components/shell.tsx`: the app shell. Add top-level sections to `SECTIONS`.
 - `src/components/right-panel.tsx`: the right-hand panel.
-- `src/components/page-header.tsx`: the page title and breadcrumbs.
 - `src/router.tsx`: the routes.
 - `src/main.tsx`: TanStack Query with the app-wide defaults.
 - `src/api.ts`: a stand-in API. Replace it.

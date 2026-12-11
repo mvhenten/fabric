@@ -1,4 +1,4 @@
-import { Link, Outlet, useNavigate } from "@tanstack/react-router"
+import { Link, Outlet, useNavigate, useSearch } from "@tanstack/react-router"
 import {
   BellIcon,
   CheckIcon,
@@ -88,6 +88,26 @@ function SideLink({ to, label, icon: Icon, collapsed }: { to: string; label: str
   )
 }
 
+// The one search, in the top bar. This app's only list is the projects, so it searches
+// them; the search lives in the link, so a shared link opens the same list.
+function TopSearch() {
+  const { q = "" } = useSearch({ strict: false })
+  const navigate = useNavigate()
+  return (
+    <div className="relative max-w-md flex-1">
+      <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Input
+        type="search"
+        aria-label="Search projects"
+        placeholder="Search projects"
+        className="pl-9"
+        value={q}
+        onChange={(event) => navigate({ to: "/projects", search: { q: event.target.value || undefined }, replace: true })}
+      />
+    </div>
+  )
+}
+
 // The frame every page sits in: a sidebar that collapses Outlook-style to icons and
 // remembers it, a top bar with search, notifications and the account menu, and on a
 // phone a floating tab bar instead of the sidebar. One right-hand panel at a time.
@@ -132,10 +152,7 @@ export function Shell() {
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-30 flex h-14 items-center gap-2 bg-background/70 px-4 backdrop-blur-md md:px-10">
-            <div className="relative max-w-md flex-1">
-              <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-              <Input aria-label="Search" placeholder="Search" className="pl-9" />
-            </div>
+            <TopSearch />
             <Button
               variant="ghost"
               size="icon"

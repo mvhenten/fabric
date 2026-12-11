@@ -322,7 +322,7 @@ export const CREWS: Crew[] = [
       Done: [
         { id: "t9", title: "New sidebar", session: null, pr: 970, note: "Merged." },
         { id: "t10", title: "Show save errors on the field", session: null, pr: 975, note: "Merged." },
-        { id: "t11", title: "Breadcrumbs on every page", session: null, pr: 981, note: "Merged." },
+        { id: "t11", title: "One search in the top bar", session: null, pr: 981, note: "Merged." },
       ],
     },
   },

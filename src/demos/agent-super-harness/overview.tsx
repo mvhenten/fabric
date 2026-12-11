@@ -6,7 +6,7 @@ import { Progress } from "@/components/ui/progress"
 
 import { progress } from "./crews"
 import { ago, money } from "./data"
-import { PageHeader, StateLabel, useHarness } from "./parts"
+import { StateLabel, useHarness } from "./parts"
 
 // The Overview: the few numbers that say how the agents are doing, and the latest
 // activity. Every tile links to the page behind it.
@@ -25,7 +25,6 @@ export function OverviewSection() {
     .slice(0, 6)
   return (
     <div className="grid h-full content-start gap-3 overflow-y-auto px-4 pt-2 pb-24 @md:gap-6 @md:px-10 @md:pt-8 @md:pb-8">
-      <PageHeader trail={[]} title="Overview" />
       <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2 @4xl:grid-cols-4">
         {tiles.map((tile) => (
           <button

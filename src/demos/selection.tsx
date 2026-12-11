@@ -34,7 +34,6 @@ export default function SelectionSample() {
     <div className="grid gap-4 p-6">
       {selected.size === 0 ? (
         <div className="flex flex-wrap items-center gap-2">
-          <Input aria-label="Search workspaces" placeholder="Search workspaces" className="max-w-xs" />
           <Button variant="secondary" onClick={() => setSelected(new Set(items))}>
             Select all
           </Button>

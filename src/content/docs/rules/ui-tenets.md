@@ -1,6 +1,6 @@
 ---
 title: "UI tenets and rules"
-description: "The five foundational tenets and the 22 UI rules every interface follows."
+description: "The guiding principle (if you don't need it, don't add it), the five foundational tenets and the 22 UI rules every interface follows."
 sidebar:
   order: 1
 ---
@@ -8,6 +8,10 @@ sidebar:
 These tenets, rules, layouts and components apply to every UI we build on shadcn/ui and Tailwind.
 
 [App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages hold the details. Each later rule has its own page: [Inline documentation](/rules/inline-documentation/), [Collapsible, resizable panes](/rules/resizable-panes/), [No decorative separators](/rules/no-decorative-separators/) and [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/).
+
+## Guiding principle
+
+**If you don't need it, don't add it.** Every element, control and line of text earns its place. When in doubt, leave it out.
 
 ## Foundational tenets
 

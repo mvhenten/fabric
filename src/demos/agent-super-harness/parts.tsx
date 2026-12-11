@@ -1,7 +1,6 @@
 import { ArrowLeftIcon, CircleIcon, CircleAlertIcon, CircleDotIcon, CirclePauseIcon, CircleStopIcon, MessageCircleQuestionIcon, CircleCheckIcon } from "lucide-react"
 import { type ReactNode, createContext, useContext } from "react"
 
-import { PageHeader as ShellPageHeader } from "@/components/shell/PageHeader"
 import { Button } from "@/components/ui/button"
 import { cn } from "cn"
 
@@ -63,17 +62,6 @@ export function StateLabel({ state, className }: { state: string; className?: st
       <Icon className={cn("size-3.5", state === "Running" && "motion-safe:animate-pulse")} aria-hidden="true" />
       {state}
     </span>
-  )
-}
-
-// The shell's page header, with a trail of sections.
-export function PageHeader({ trail, title, children }: { trail: Array<[string, Section]>; title: string; children?: ReactNode }) {
-  const { go } = useHarness()
-  const crumbs = trail.map(([label, section]) => ({ label, onClick: () => go(section, { session: null, crew: null }) }))
-  return (
-    <ShellPageHeader trail={crumbs} title={title}>
-      {children}
-    </ShellPageHeader>
   )
 }
 
