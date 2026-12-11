@@ -490,7 +490,7 @@ export function ComposePanel({ draft, onChange, onSent }: { draft: Draft; onChan
             value={draft.body}
             onChange={(e) => onChange({ ...draft, body: e.target.value })}
           />
-          <FieldDescription>Your draft is kept as you type, even if you close this panel.</FieldDescription>
+          <FieldDescription>Your draft saves as you type, even if you close this panel.</FieldDescription>
         </Field>
       </fieldset>
       <div className="flex gap-2">

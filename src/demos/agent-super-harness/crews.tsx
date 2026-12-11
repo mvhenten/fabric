@@ -172,7 +172,7 @@ export function CrewPanel({ crew }: { crew: Crew }) {
             Open the foreman
           </Button>
         </div>
-        {crew.state === "Done" && <p className="text-xs text-faint">This crew reached its goal, so there is nothing to pause.</p>}
+        {crew.state === "Done" && <p className="text-xs text-faint">This crew reached its goal, so it can't pause.</p>}
       </ReadSection>
     </>
   )

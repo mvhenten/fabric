@@ -68,13 +68,13 @@ export function Settings() {
     {
       category: "Snapshots",
       label: "Keep snapshots for",
-      help: "Older snapshots are deleted every night. The newest one of each box always stays.",
+      help: "Older snapshots are deleted every night. Each box keeps its newest one.",
       control: <Choice id="keep-snapshots-for" value={keep} items={{ "7": "7 days", "14": "14 days", "30": "30 days" }} onChange={setKeep} />,
     },
     {
       category: "Hosts",
       label: "Start new boxes on draining hosts",
-      help: "Turned off for every fleet: a draining host waits for its boxes to end before it updates.",
+      help: "Off for every fleet. A draining host waits for its boxes to end, then updates.",
       control: <Switch id="start-new-boxes-on-draining-hosts" checked={false} disabled />,
     },
   ]
