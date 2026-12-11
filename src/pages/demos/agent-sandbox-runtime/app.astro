@@ -1,0 +1,38 @@
+---
+// The agent sandbox runtime demo, full window: a whole app built only from Fabric's parts,
+// in its own app shell.
+import DemoApp from "../../../components/demo/DemoApp.astro";
+import "../../../styles/global.css";
+import AgentSandboxRuntime from "../../../demos/agent-sandbox-runtime/app";
+---
+
+<DemoApp title="Agent sandbox runtime" description="A sample app for the hosts and boxes that run agent sessions, built from Fabric's components.">
+  <AgentSandboxRuntime client:only="react" />
+</DemoApp>
+
+<style is:global>
+  /* Starlight's reset isn't loaded on this page, so set what it would have, in the base
+     layer, so Tailwind's utilities still win. */
+  @layer base {
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+    }
+    h1, h2, h3, h4, p, dl, dd, ol, ul, figure, fieldset, button {
+      margin: 0;
+      padding: 0;
+    }
+    h1, h2, h3, h4 {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--fabric-ink);
+    }
+  }
+</style>
