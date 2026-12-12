@@ -7,6 +7,7 @@ import {
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
   SearchIcon,
+  SettingsIcon,
   Share2Icon,
   UserIcon,
   UsersIcon,
@@ -115,11 +116,21 @@ function Shell() {
               {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
             </Button>
           </div>
-          <nav aria-label="Sections" className="grid gap-1">
+          <nav aria-label="Sections" className="sidebar-nav grid gap-1">
             {SECTIONS.map((item) => (
               <NavItem key={item.id} item={item} current={item.id === section.id} collapsed={collapsed} />
             ))}
           </nav>
+          <Button
+            variant="ghost"
+            className={cn(collapsed ? "justify-center" : "justify-start px-3")}
+            aria-label="Settings"
+            render={<a href="/settings/" />}
+            nativeButton={false}
+          >
+            <SettingsIcon />
+            {!collapsed && "Settings"}
+          </Button>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex h-14 shrink-0 items-center gap-2 px-4 @3xl:px-8">

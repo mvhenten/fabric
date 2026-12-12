@@ -120,7 +120,7 @@ export default function AgentSuperHarness() {
                   {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
                 </Button>
               </div>
-              <nav aria-label="Sections" className="grid gap-1">
+              <nav aria-label="Sections" className="sidebar-nav grid gap-1">
                 {SECTIONS.map((item) => (
                   <Tooltip key={item.id} disabled={!collapsed}>
                     <TooltipTrigger
@@ -145,7 +145,7 @@ export default function AgentSuperHarness() {
               </nav>
               <Button
                 variant="ghost"
-                className={cn("mt-auto", collapsed ? "justify-center" : "justify-start px-3")}
+                className={cn(collapsed ? "justify-center" : "justify-start px-3")}
                 aria-label="Settings"
                 render={<a href="/settings/" />}
                 nativeButton={false}

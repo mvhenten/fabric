@@ -1,0 +1,44 @@
+---
+// The App shell, full window, at /app/: the shell every page sits in, as a whole app
+// on its own route, with a link back to its page in the site.
+import DemoApp from "../components/demo/DemoApp.astro";
+import AppShell from "../demos/app-shell";
+import "../styles/global.css";
+---
+
+<DemoApp
+  title="App shell"
+  description="The shell every page sits in: a collapsible sidebar, and a top bar with the app-wide search, the primary action, notifications and the account menu."
+  back="/components/app-shell/"
+>
+  <div class="app"><AppShell client:only="react" /></div>
+</DemoApp>
+
+<style is:global>
+  /* Outside the docs shell, so the page brings the bit of reset the components
+     expect, in the base layer so every utility still wins. */
+  @layer base {
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--fabric-bg);
+      font-family: var(--font-sans);
+    }
+  }
+</style>
+
+<style>
+  /* The shell fills the window below the bar instead of its height on the docs page. */
+  .app {
+    --app-shell-height: 100%;
+    height: 100%;
+    color: var(--fabric-ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+</style>
