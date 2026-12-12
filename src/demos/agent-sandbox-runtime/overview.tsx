@@ -36,7 +36,7 @@ export function Overview({ onHelp }: { onHelp: () => void }) {
   const go = (patch: Record<string, string | string[] | null>) => navigate(patch, true, true)
   return (
     <div className="grid gap-4">
-      <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2 @4xl:grid-cols-4">
+      <div className="grid stat-row gap-4">
         <Tile label="Boxes running" onOpen={() => go({ section: "boxes", state: ["Running", "Starting"] })}>
           <p className="text-3xl font-title tabular-nums">{number(running)}</p>
           <p className="text-xs text-muted-foreground">6 more than this time yesterday</p>

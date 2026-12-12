@@ -114,14 +114,12 @@ function Shell() {
               {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
             </Button>
           </div>
-          <nav aria-label="Sections" className="grid gap-1">
+          <nav aria-label="Sections" className="sidebar-nav grid gap-1">
             {SECTIONS.map((item) => (
               <NavItem key={item.id} item={item} current={item.id === section.id} collapsed={collapsed} />
             ))}
           </nav>
-          <div className="mt-auto">
-            <NavItem item={SETTINGS} current={section.id === "settings"} collapsed={collapsed} />
-          </div>
+          <NavItem item={SETTINGS} current={section.id === "settings"} collapsed={collapsed} />
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex h-14 shrink-0 items-center gap-2 px-4 @md:px-10">
