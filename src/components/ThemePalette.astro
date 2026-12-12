@@ -1,9 +1,10 @@
 ---
 interface Props {
-  theme: "normandy";
+  theme: "normandy" | "santorini";
 }
 
 const { theme } = Astro.props;
+const font = { normandy: "Manrope Variable", santorini: "Figtree Variable" }[theme];
 const groups = [
   { label: "Surfaces and text", tokens: ["bg", "surface", "surface2", "ink", "dim", "faint"] },
   { label: "Roles and controls", tokens: ["primary", "on-accent", "accent", "good", "warn", "bad", "line", "line2"] },
@@ -15,7 +16,7 @@ const groups = [
   {(["light", "dark"] as const).map((mode) => (
     <section class="palette" data-color-theme={theme} data-theme={mode}>
       <h3>{mode === "light" ? "Day" : "Night"}</h3>
-      <p class="type">Manrope Variable, with JetBrains Mono for code.</p>
+      <p class="type">{font}, with JetBrains Mono for code.</p>
       {groups.map((group) => (
         <div class="group">
           <h4>{group.label}</h4>
