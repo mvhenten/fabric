@@ -23,7 +23,9 @@ const page = back ?? Astro.url.pathname.replace(/app\/?$/, "");
     <title>{title} · Fabric demo</title>
     <meta name="description" content={description} />
     <script is:inline>
-      // The site's theme pick, stored or the system's, applied before the first paint.
+      // The site's independent colour theme and mode, applied before the first paint.
+      const colorTheme = localStorage.getItem("fabric-color-theme");
+      if (colorTheme && colorTheme !== "fabric") document.documentElement.dataset.colorTheme = colorTheme;
       const theme = localStorage.getItem("starlight-theme");
       const light = matchMedia("(prefers-color-scheme: light)").matches;
       document.documentElement.dataset.theme = theme || (light ? "light" : "dark");
@@ -40,6 +42,23 @@ const page = back ?? Astro.url.pathname.replace(/app\/?$/, "");
 </html>
 
 <script>
+  import { subscribeColorTheme } from "../../lib/color-theme";
+
+  subscribeColorTheme(() => {});
+
+  // A framed demo also follows mode changes made in its documentation page.
+  const syncMode = () => {
+    const mode = localStorage.getItem("starlight-theme");
+    const light = mode === "light" || (!mode && matchMedia("(prefers-color-scheme: light)").matches);
+    document.documentElement.dataset.theme = light ? "light" : "dark";
+  };
+  window.addEventListener("storage", (event) => {
+    if (event.key === "starlight-theme" || event.key === null) syncMode();
+  });
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+    if (!localStorage.getItem("starlight-theme")) syncMode();
+  });
+
   // In the demo page's frame, a link out of the app opens in the whole window.
   if (window.top !== window.self) {
     document.addEventListener("click", (event) => {

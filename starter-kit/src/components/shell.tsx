@@ -1,16 +1,12 @@
 import { Link, Outlet, useNavigate, useSearch } from "@tanstack/react-router"
 import {
   BellIcon,
-  CheckIcon,
   FolderIcon,
   HomeIcon,
-  MonitorIcon,
-  MoonIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
   SearchIcon,
   SettingsIcon,
-  SunIcon,
   UserIcon,
 } from "lucide-react"
 import { useState } from "react"
@@ -19,14 +15,18 @@ import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { cn } from "cn"
 
-import { type ThemeChoice, useTheme } from "../theme.tsx"
+import { COLOR_THEMES, type ColorTheme, type ThemeChoice, useTheme } from "../theme.tsx"
 import { RightPanel } from "./right-panel.tsx"
 
 // The top-level sections. Add yours here; the sidebar and the phone tab bar read this list.
@@ -37,14 +37,14 @@ const SECTIONS = [
 
 const COLLAPSED_KEY = "sidebar-collapsed"
 
-const THEMES: Array<{ choice: ThemeChoice; label: string; icon: typeof SunIcon }> = [
-  { choice: "system", label: "System", icon: MonitorIcon },
-  { choice: "light", label: "Light", icon: SunIcon },
-  { choice: "dark", label: "Dark", icon: MoonIcon },
+const MODES: Array<{ choice: ThemeChoice; label: string }> = [
+  { choice: "system", label: "System" },
+  { choice: "light", label: "Light" },
+  { choice: "dark", label: "Dark" },
 ]
 
 function AccountMenu() {
-  const { choice, choose } = useTheme()
+  const { choice, choose, colorTheme, chooseColorTheme } = useTheme()
   const navigate = useNavigate()
   return (
     <DropdownMenu>
@@ -53,13 +53,26 @@ function AccountMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
         <DropdownMenuItem onClick={() => navigate({ to: "/settings" })}>Preferences</DropdownMenuItem>
-        {THEMES.map((theme) => (
-          <DropdownMenuItem key={theme.choice} onClick={() => choose(theme.choice)}>
-            <theme.icon />
-            {theme.label}
-            {choice === theme.choice && <CheckIcon className="ml-auto" />}
-          </DropdownMenuItem>
-        ))}
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Theme</DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={colorTheme} onValueChange={(value) => chooseColorTheme(value as ColorTheme)}>
+            {COLOR_THEMES.map((theme) => (
+              <DropdownMenuRadioItem key={theme.value} value={theme.value}>
+                {theme.label}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuGroup>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Mode</DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={choice} onValueChange={(value) => choose(value as ThemeChoice)}>
+            {MODES.map((mode) => (
+              <DropdownMenuRadioItem key={mode.choice} value={mode.choice}>
+                {mode.label}
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )

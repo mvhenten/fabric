@@ -18,6 +18,8 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
+import { ColorModeMenuGroup } from "@/components/shell/ColorModeMenuGroup"
+import { ColorThemeMenuGroup } from "@/components/shell/ColorThemeMenuGroup"
 import { PageHeader } from "@/components/shell/PageHeader"
 import { type PrimaryAction, PrimaryActionButton } from "@/components/shell/PrimaryAction"
 import { TabBar } from "@/components/shell/TabBar"
@@ -27,11 +29,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
@@ -101,18 +99,6 @@ function writeUrl(view: View, query: TaskQuery, task: string | null) {
   window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname)
 }
 
-// The theme follows the Fabric site's own pick, kept under the same key.
-type Theme = "light" | "dark" | "auto"
-function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem("starlight-theme") || "auto") as Theme)
-  useEffect(() => {
-    const light = window.matchMedia("(prefers-color-scheme: light)").matches
-    document.documentElement.dataset.theme = theme === "auto" ? (light ? "light" : "dark") : theme
-    localStorage.setItem("starlight-theme", theme === "auto" ? "" : theme)
-  }, [theme])
-  return [theme, setTheme] as const
-}
-
 type Panel = { kind: "task"; id: string } | { kind: "notifications" } | null
 
 // A sample project app: the same tasks as a board, a list, a Gantt chart and a
@@ -127,7 +113,6 @@ export default function TaskBoardApp() {
   const [creating, setCreating] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(() => window.matchMedia("(min-width: 72rem)").matches)
-  const [theme, setTheme] = useTheme()
 
   const selectedId = panel?.kind === "task" ? panel.id : null
   const selected = tasks.find((task) => task.id === selectedId)
@@ -224,12 +209,7 @@ export default function TaskBoardApp() {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <TopBar
-            action={newTask}
-            theme={theme}
-            onTheme={setTheme}
-            onNotifications={() => setPanel({ kind: "notifications" })}
-          />
+          <TopBar action={newTask} onNotifications={() => setPanel({ kind: "notifications" })} />
 
           <main className="flex min-h-0 flex-1 flex-col px-4 pt-3 pb-24 @3xl:px-8 @3xl:pb-6">
             {/* The title bar: the title with its trail, the views, and a smaller copy of
@@ -388,17 +368,7 @@ export default function TaskBoardApp() {
 
 // The top bar: the app-wide search, the primary action, notifications and the account
 // menu. This sample app has no other projects or people to search.
-function TopBar({
-  action,
-  theme,
-  onTheme,
-  onNotifications,
-}: {
-  action: PrimaryAction
-  theme: Theme
-  onTheme: (theme: Theme) => void
-  onNotifications: () => void
-}) {
+function TopBar({ action, onNotifications }: { action: PrimaryAction; onNotifications: () => void }) {
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 px-4 @3xl:px-8">
       <div className="relative max-w-md flex-1">
@@ -419,14 +389,8 @@ function TopBar({
           <UserIcon />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Theme</DropdownMenuLabel>
-            <DropdownMenuRadioGroup value={theme} onValueChange={(value) => onTheme(value as Theme)}>
-              <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="auto">Match the system</DropdownMenuRadioItem>
-            </DropdownMenuRadioGroup>
-          </DropdownMenuGroup>
+          <ColorThemeMenuGroup />
+          <ColorModeMenuGroup />
           <DropdownMenuItem render={<a href="/settings/" />}>Preferences</DropdownMenuItem>
           <DropdownMenuItem render={<a href="/" />}>Back to Fabric</DropdownMenuItem>
         </DropdownMenuContent>
