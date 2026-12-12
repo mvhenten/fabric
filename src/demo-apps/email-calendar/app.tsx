@@ -116,7 +116,7 @@ function App() {
             {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
           </Button>
         </div>
-        <nav aria-label="Sections" className="grid gap-4 overflow-y-auto">
+        <nav aria-label="Sections" className="sidebar-nav grid gap-4">
           <div className="grid gap-1">
             <SideLink
               label="Mail"
@@ -157,7 +157,7 @@ function App() {
             )}
           </div>
         </nav>
-        <div className="mt-auto grid gap-1 pt-3">
+        <div className="grid gap-1 pt-3">
           <SideLink label="Back to Fabric" icon={ArrowLeftIcon} collapsed={collapsed} href="/" />
           <SideLink label="Settings" icon={SettingsIcon} collapsed={collapsed} href="/settings/" />
         </div>

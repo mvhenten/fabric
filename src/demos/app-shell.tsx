@@ -76,7 +76,7 @@ export default function AppShellSample() {
   const newTask: PrimaryAction = { label: "New task", icon: PlusIcon, onClick: () => {} }
   return (
     <TooltipProvider delay={300}>
-      <div className="@container relative h-[560px] wash">
+      <div className="@container relative h-(--app-shell-height,560px) wash">
         <div className="flex h-full">
           <aside
             ref={sidebar}
@@ -110,7 +110,7 @@ export default function AppShellSample() {
                 {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
               </Button>
             </div>
-            <nav aria-label="Sections" className="grid gap-1">
+            <nav aria-label="Sections" className="sidebar-nav grid gap-1">
               {SECTIONS.map((item) => (
                 <Tooltip key={item.label} disabled={!collapsed}>
                   <TooltipTrigger
@@ -135,7 +135,7 @@ export default function AppShellSample() {
             </nav>
             <Button
               variant="ghost"
-              className={cn("mt-auto", collapsed ? "justify-center" : "justify-start px-3")}
+              className={cn(collapsed ? "justify-center" : "justify-start px-3")}
               aria-label="Settings"
             >
               <SettingsIcon />
@@ -196,7 +196,7 @@ export default function AppShellSample() {
                   </DropdownMenuContent>
                 </DropdownMenu>
               </PageHeader>
-              <div className="mt-6 grid gap-4 @lg:grid-cols-3">
+              <div className="mt-6 grid stat-row gap-4">
                 {["Open tasks", "Due this week", "Done"].map((label, i) => (
                   <div key={label} className="rounded-2xl bg-card p-5 shadow-soft">
                     <p className="text-xs text-faint">{label}</p>

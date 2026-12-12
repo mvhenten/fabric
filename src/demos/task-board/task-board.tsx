@@ -168,7 +168,7 @@ export default function TaskBoardApp() {
               {collapsed ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
             </Button>
           </div>
-          <nav aria-label="Sections" className="grid gap-1">
+          <nav aria-label="Sections" className="sidebar-nav grid gap-1">
             {SECTIONS.map((item) => {
               const current = item.label === "Projects"
               return (
@@ -198,7 +198,7 @@ export default function TaskBoardApp() {
           </nav>
           <Button
             variant="ghost"
-            className={cn("mt-auto", collapsed ? "justify-center" : "justify-start px-3")}
+            className={cn(collapsed ? "justify-center" : "justify-start px-3")}
             aria-label="Settings"
             render={<a href="/settings/" />}
             nativeButton={false}

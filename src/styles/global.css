@@ -137,9 +137,29 @@ h1#_top {
     inset-block: 0;
     border-inline-end: 0;
   }
-  /* The logo row lines up with the top bar beside it. */
+  /* The logo row lines up with the top bar beside it. The content keeps to the
+     window's height, so its own section list scrolls instead of the whole pane. */
   .sidebar-content {
+    min-height: 0;
     padding-top: calc((var(--sl-nav-height) - 2.5rem) / 2);
+  }
+}
+
+/* An app sidebar's section list (see App shell): it fills the full-height sidebar
+   column and scrolls, so Settings after it sits at the very bottom. */
+@utility sidebar-nav {
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  overflow-y: auto;
+}
+
+/* A row of stat cards: as many columns as fit the content beside the sidebar, each
+   at least 11rem, and a card never grows past its column. */
+@utility stat-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  & > * {
+    min-width: 0;
   }
 }
 

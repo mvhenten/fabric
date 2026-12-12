@@ -130,16 +130,22 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
     margin: 0;
     padding: 0;
   }
+  /* A full-height column: the sections fill it and scroll, so Settings sits at the
+     very bottom. */
   .shell-nav {
     display: flex;
     flex-direction: column;
     gap: 1rem;
     flex: 1;
+    min-height: 0;
   }
   .sections {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
   }
   .section {
     display: flex;
@@ -183,10 +189,6 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
     font-weight: 500;
   }
   .foot {
-    position: sticky;
-    bottom: 0;
-    margin-top: auto;
-    background: var(--sl-color-bg-sidebar);
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
@@ -261,6 +263,9 @@ const onSettings = Astro.url.pathname.replace(/\/?$/, "/") === settingsHref;
     }
     :global(:root[data-sidebar="collapsed"]) .sidebar-toggle {
       margin-inline-start: 0;
+    }
+    :global(:root[data-sidebar="collapsed"]) .sections {
+      overflow: visible;
     }
     :global(:root[data-sidebar="collapsed"]) .section {
       position: relative;
