@@ -1,45 +1,24 @@
 import { StarIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
-import { useState } from "react"
 
 import { RightPanel } from "@/components/shell/RightPanel"
 import { cn } from "cn"
 
 import { Facts, Section } from "../agent-sandbox-runtime/parts"
+import { Gallery } from "../gallery"
 import { money } from "./bot"
-import { type Brief, HOMES, MEMBERS, ORIGIN, checks, nights, photoUrl, total, useVotes } from "./data"
+import { type Brief, HOMES, MEMBERS, ORIGIN, checks, nights, total, useVotes } from "./data"
 import { BudgetPill, CheckIcon, VoteButtons, drive } from "./parts"
 
-// A home in the right-hand panel: its photos, price, key facts, what the bot checked
+// A home in the right-hand panel: its pictures, price, key facts, what the bot checked
 // against the group's wishes, and the group's votes. The panel only shows data; voting
 // is the one thing you do here, and it saves at once.
 export function HomePanel({ id, brief, onClose }: { id: string; brief: Brief; onClose: () => void }) {
   const home = HOMES.find((h) => h.id === id)
   const votes = useVotes()
-  const [shown, setShown] = useState(0)
   if (!home) return null
   return (
     <RightPanel title={home.name} description={`${home.place}, ${home.region} · on ${home.site}`} onClose={onClose}>
-      <div className="grid gap-2">
-        <img
-          src={photoUrl(home.photos[shown])}
-          alt={`${home.name}, photo ${shown + 1} of ${home.photos.length}`}
-          className="aspect-[3/2] w-full rounded-lg object-cover"
-        />
-        <div className="flex gap-2">
-          {home.photos.map((photo, i) => (
-            <button
-              key={photo}
-              type="button"
-              aria-label={`Show photo ${i + 1}`}
-              aria-pressed={i === shown}
-              onClick={() => setShown(i)}
-              className="w-16 overflow-hidden rounded-md opacity-70 outline-offset-2 aria-pressed:opacity-100 aria-pressed:outline-2 aria-pressed:outline-ring"
-            >
-              <img src={photoUrl(photo)} alt="" className="aspect-[3/2] w-full object-cover" />
-            </button>
-          ))}
-        </div>
-      </div>
+      <Gallery images={home.photos} label={home.name} />
 
       <Section title="Your vote" description="The group sees your thumbs and your one favourite.">
         <VoteButtons home={home} />

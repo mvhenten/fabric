@@ -1,0 +1,54 @@
+---
+title: "Image gallery"
+description: "A set of images, as a hero or a grid, that opens full screen: swipe or use the arrow keys to move through it, swipe down or press Escape to close."
+sidebar:
+  order: 19
+---
+import Sample from "../../../components/Sample.astro";
+import Gallery from "../../../demos/gallery";
+
+<Sample file="gallery"><Gallery client:only="react" /></Sample>
+
+Tap an image. The viewer opens full screen on that image. Swipe, drag or press the arrow keys to move through the set, and swipe down, press Escape or tap Close to leave.
+
+The image gallery shows a set of images that belong to one item, such as the pictures of a home.
+
+**Use it** wherever an item has more than one image.
+**Don't use it** for a single icon or avatar, or for images that are content in a page of text.
+
+## Layouts
+
+- **Hero** shows the first image across the full width, with the number of images in its corner. Use it at the top of a card. The hero sits above the card's own click target, so a tap on the image opens the gallery and a tap anywhere else opens the item.
+- **Grid** shows the first image large and the rest as a row of thumbnails below it. Use it in a right-hand panel or on a detail page.
+
+## How it works
+
+- A tap on any image opens the viewer on that image.
+- The viewer fills the screen. Its header shows the item's name, the position, such as 3 / 8, and a Close button.
+- On a phone, users swipe left or right to move through the whole set and swipe down to close. The image follows the finger, and a short swipe springs back.
+- With a mouse or keyboard, previous and next buttons sit at the sides, and the arrow keys do the same. Escape closes. Touch screens hide the side buttons, because the swipe does their job.
+- The viewer is the one full-screen view that shows data (see [UI tenets, rule 5](/rules/ui-tenets/#5-no-blocking-overlays-for-normal-work)). It only shows images, so closing it never loses work.
+
+## Accessibility
+
+- Every image has alt text that says what it shows. The thumbnails are buttons labelled with the position and that text.
+- Focus moves into the viewer and stays there while it is open. When it closes, focus returns to the image that opened it.
+- Screen readers hear the position and the alt text each time the image changes.
+- With reduced motion, images change and the viewer opens without sliding or fading.
+
+## Look
+
+- The viewer uses the page background and text tokens, so it follows light and dark mode and every theme, and its text meets AA contrast.
+- Corners follow the [radius scale](/foundations/tokens/#radius): 5px on thumbnails and the count chip, 7px on the large grid image, 11px on the image in the viewer. A hero inside a card takes the card's corners.
+- No lines frame the images or split the viewer's header from the image. Space does that.
+- Images keep a 3:2 frame in the hero and grid, and show whole in the viewer.
+
+## Do
+
+- Put the image that best shows the item first. The hero only shows that one.
+- Give the viewer the item's name, so users know what they are looking at.
+
+## Don't
+
+- Start a slideshow that moves on its own.
+- Show the side buttons on touch screens.
