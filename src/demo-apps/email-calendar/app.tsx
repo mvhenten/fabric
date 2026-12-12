@@ -331,8 +331,8 @@ function SideLink({
   )
 }
 
-// The account menu holds preferences and the theme. The theme pick is the one the
-// rest of the site keeps, so the demo and the docs always match.
+// The account menu holds preferences, the colour theme and the light/dark mode.
+// Both picks are shared with the rest of the site.
 function AccountMenu() {
   return (
     <DropdownMenu>

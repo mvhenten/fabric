@@ -1,4 +1,4 @@
-// The palette as swatches. Switch the site between light and dark to see both themes.
+// The palette as swatches. Switch the site between light and dark to see both modes.
 const GROUPS: Record<string, string[]> = {
   Surfaces: ["bg", "surface", "surface2", "line", "line2"],
   Text: ["ink", "dim", "faint"],
@@ -25,8 +25,8 @@ export default function TokensSample() {
       ))}
       <section className="grid gap-2">
         <h3 className="text-xs tracking-label text-faint uppercase">Type</h3>
-        <p className="text-2xl font-title">Title, Inter 300</p>
-        <p className="text-body">Body, Inter 15px on a 1.7 line height.</p>
+        <p className="text-2xl font-title">Title, sans 300</p>
+        <p className="text-body">Body, sans 15px on a 1.7 line height.</p>
         <p className="text-dense text-muted-foreground">Dense, 13px for tables and meta text.</p>
         <code className="font-mono text-sm">Mono, JetBrains Mono</code>
       </section>

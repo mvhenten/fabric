@@ -47,7 +47,8 @@
   }
 }
 
-/* Starlight, coloured with the tokens. The palette switches with data-theme. */
+/* Starlight, coloured with the tokens. Mode uses data-theme; the optional colour
+   theme uses data-color-theme. */
 :root {
   --sl-font: var(--font-sans);
   --sl-font-mono: var(--font-mono);

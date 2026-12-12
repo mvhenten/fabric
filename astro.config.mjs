@@ -28,7 +28,8 @@ export default defineConfig({
         {
           tag: "script",
           content: `const root = document.documentElement;
-if (localStorage.getItem("fabric-color-theme") === "normandy") root.dataset.colorTheme = "normandy";
+const colorTheme = localStorage.getItem("fabric-color-theme");
+if (colorTheme && colorTheme !== "fabric") root.dataset.colorTheme = colorTheme;
 for (const pane of ["sidebar", "sections"]) {
   if (localStorage.getItem("fabric-" + pane) === "collapsed") root.dataset[pane] = "collapsed";
   const width = localStorage.getItem("fabric-" + pane + "-width");

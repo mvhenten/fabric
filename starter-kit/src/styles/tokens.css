@@ -5,12 +5,12 @@
   variable names (`--accent`, `--primary`, `--chart-1`, ...).
 
   The file has three parts:
-  1. The palette, light and dark.
+  1. The palette, with independent colour themes and light/dark modes.
   2. shadcn/ui's semantic variables, named from the palette.
   3. The Tailwind theme that turns both into utilities.
 
   Dark mode turns on with a `dark` class or a `data-theme="dark"` attribute on
-  any ancestor, usually <html>.
+  any ancestor, usually <html>. `data-color-theme` selects a palette independently.
 */
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
@@ -93,6 +93,7 @@
    grass, sea and sunset colours; it does not invert the day palette. */
 :root[data-color-theme="normandy"],
 [data-color-theme="normandy"] {
+  color-scheme: light;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --fabric-bg: #f3ebdd;
   --fabric-surface: #fff9ef;
@@ -110,7 +111,7 @@
   --fabric-bad: #a9342c;
   --fabric-grid: #ded2bf;
   --fabric-axis: #aa9c84;
-  --fabric-chart-1: #3f6f8e;
+  --fabric-chart-1: #386481;
   --fabric-chart-2: #b85c3b;
   --fabric-chart-3: #28766b;
   --fabric-chart-4: #8a650e;

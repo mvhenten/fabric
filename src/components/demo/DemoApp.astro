@@ -25,7 +25,7 @@ const page = back ?? Astro.url.pathname.replace(/app\/?$/, "");
     <script is:inline>
       // The site's independent colour theme and mode, applied before the first paint.
       const colorTheme = localStorage.getItem("fabric-color-theme");
-      if (colorTheme === "normandy") document.documentElement.dataset.colorTheme = colorTheme;
+      if (colorTheme && colorTheme !== "fabric") document.documentElement.dataset.colorTheme = colorTheme;
       const theme = localStorage.getItem("starlight-theme");
       const light = matchMedia("(prefers-color-scheme: light)").matches;
       document.documentElement.dataset.theme = theme || (light ? "light" : "dark");

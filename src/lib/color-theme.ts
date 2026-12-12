@@ -9,12 +9,13 @@ export const COLOR_THEMES = [
 export type ColorTheme = (typeof COLOR_THEMES)[number]["value"];
 
 export function storedColorTheme(): ColorTheme {
-  return localStorage.getItem(COLOR_THEME_KEY) === "normandy" ? "normandy" : "fabric";
+  const theme = localStorage.getItem(COLOR_THEME_KEY);
+  return COLOR_THEMES.some((item) => item.value === theme) ? (theme as ColorTheme) : "fabric";
 }
 
 export function applyColorTheme(theme: ColorTheme): void {
-  if (theme === "normandy") document.documentElement.dataset.colorTheme = theme;
-  else delete document.documentElement.dataset.colorTheme;
+  if (theme === "fabric") delete document.documentElement.dataset.colorTheme;
+  else document.documentElement.dataset.colorTheme = theme;
   document.querySelectorAll<HTMLSelectElement>("fabric-theme-select select").forEach((select) => {
     select.value = theme;
   });
