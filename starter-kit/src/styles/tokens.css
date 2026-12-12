@@ -5,12 +5,12 @@
   variable names (`--accent`, `--primary`, `--chart-1`, ...).
 
   The file has three parts:
-  1. The palette, light and dark.
+  1. The palette, with independent colour themes and light/dark modes.
   2. shadcn/ui's semantic variables, named from the palette.
   3. The Tailwind theme that turns both into utilities.
 
   Dark mode turns on with a `dark` class or a `data-theme="dark"` attribute on
-  any ancestor, usually <html>.
+  any ancestor, usually <html>. `data-color-theme` selects a palette independently.
 */
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
@@ -87,6 +87,79 @@
   --fabric-tint-soft: 9%;
   --fabric-deep: 70%;
   --fabric-scrim: rgb(0 0 0 / 30%);
+}
+
+/* Normandy keeps the same roles in both modes. The night palette darkens the sand,
+   grass, sea and sunset colours; it does not invert the day palette. */
+:root[data-color-theme="normandy"],
+[data-color-theme="normandy"] {
+  color-scheme: light;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --fabric-bg: #f3ebdd;
+  --fabric-surface: #fff9ef;
+  --fabric-surface2: #e7dcc8;
+  --fabric-ink: #1f382f;
+  --fabric-dim: #475c50;
+  --fabric-faint: #526257;
+  --fabric-line: #d7cab5;
+  --fabric-line2: #b9a98f;
+  --fabric-accent: #9e432c;
+  --fabric-on-accent: #fff9ef;
+  --fabric-live: #276445;
+  --fabric-good: #276445;
+  --fabric-warn: #76520a;
+  --fabric-bad: #a9342c;
+  --fabric-grid: #ded2bf;
+  --fabric-axis: #aa9c84;
+  --fabric-chart-1: #386481;
+  --fabric-chart-2: #b85c3b;
+  --fabric-chart-3: #28766b;
+  --fabric-chart-4: #8a650e;
+  --fabric-chart-5: #3e7253;
+  --fabric-chart-6: #9c4c58;
+  --fabric-chart-7: #626e87;
+  --fabric-chart-8: #337781;
+  --fabric-primary: #27676d;
+  --fabric-tint: 15%;
+  --fabric-tint-soft: 6%;
+  --fabric-deep: 78%;
+  --fabric-scrim: rgb(31 56 47 / 12%);
+}
+
+:root[data-color-theme="normandy"].dark,
+:root[data-color-theme="normandy"][data-theme="dark"],
+[data-color-theme="normandy"].dark,
+[data-color-theme="normandy"][data-theme="dark"] {
+  color-scheme: dark;
+  --fabric-bg: #242823;
+  --fabric-surface: #30352e;
+  --fabric-surface2: #40463b;
+  --fabric-ink: #eee6d5;
+  --fabric-dim: #bcc1af;
+  --fabric-faint: #b0b7a4;
+  --fabric-line: #3b4238;
+  --fabric-line2: #606a59;
+  --fabric-accent: #f5a584;
+  --fabric-on-accent: #19312d;
+  --fabric-live: #96cba2;
+  --fabric-good: #96cba2;
+  --fabric-warn: #ddbb73;
+  --fabric-bad: #f99a88;
+  --fabric-grid: #343a31;
+  --fabric-axis: #626b5c;
+  --fabric-chart-1: #8fb7cf;
+  --fabric-chart-2: #e59a77;
+  --fabric-chart-3: #82bcae;
+  --fabric-chart-4: #d3b77c;
+  --fabric-chart-5: #9ec49b;
+  --fabric-chart-6: #da9492;
+  --fabric-chart-7: #b0a7c8;
+  --fabric-chart-8: #8cc1c5;
+  --fabric-primary: #83bdb8;
+  --fabric-tint: 24%;
+  --fabric-tint-soft: 9%;
+  --fabric-deep: 60%;
+  --fabric-scrim: rgb(10 18 14 / 42%);
 }
 
 /* 2. shadcn/ui's semantic variables, named from the palette. */

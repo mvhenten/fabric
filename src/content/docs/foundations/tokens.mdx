@@ -1,15 +1,16 @@
 ---
 title: Design tokens
-description: "Colour, type, spacing, radius, shadows, and the light and dark themes, in one CSS file."
+description: "Colour, type, spacing, radius, shadows, light and dark modes, and colour themes."
 sidebar:
   order: 1
 ---
 import Sample from "../../../components/Sample.astro";
 import Tokens from "../../../demos/tokens";
+import ThemePalette from "../../../components/ThemePalette.astro";
 
 <Sample file="tokens"><Tokens client:only="react" /></Sample>
 
-Switch the site's theme in the header to see both palettes.
+Switch the site's mode in the header to see both palettes.
 
 The tokens live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css), which this site and every new project import. The file holds the values. This page explains them.
 
@@ -74,8 +75,41 @@ Corner radius grows with size on a 5/7/11/15 scale. Nothing is rounder than 15px
 
 ## Shadow
 
-`shadow-soft` sits under cards, `shadow-lift` under raised cards, and `shadow-float` under panels and menus. Each is a pair of faint ink shadows that work in both themes.
+`shadow-soft` sits under cards, `shadow-lift` under raised cards, and `shadow-float` under panels and menus. Each is a pair of faint ink shadows that work in both modes.
 
 ## Themes
 
-A `dark` class or a `data-theme="dark"` attribute on `<html>` turns on dark mode. The starter kit keeps the reader's choice of System, Light or Dark in the browser. When the system asks for reduced motion, the tokens file turns animations and transitions off.
+Fabric is the default theme. Normandy uses beach sand, dune grass, a steel-blue sky, the greenish-blue North Sea and a red-orange sunset.
+
+Normandy night darkens the same colours and uses a few light accents; it is not an inverse of day. Its sans-serif is Manrope Variable, served by the site from `@fontsource-variable/manrope`. Theme and mode are independent, so Fabric and Normandy each have light and dark combinations.
+
+<ThemePalette theme="normandy" />
+
+### Contrast
+
+Every normal-text pairing meets AA at 4.5:1 or higher. These ratios use the resolved sRGB colours; base is `--fabric-bg`, card is `--fabric-surface`, and muted is `--fabric-surface2`.
+
+| Text | Day base | Day card | Day muted | Night base | Night card | Night muted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Body | 10.65:1 | 12.04:1 | 9.29:1 | 12.06:1 | 10.10:1 | 7.84:1 |
+| Secondary | 6.09:1 | 6.88:1 | 5.31:1 | 8.12:1 | 6.80:1 | 5.28:1 |
+| Meta | 5.47:1 | 6.18:1 | 4.77:1 | 7.24:1 | 6.07:1 | 4.71:1 |
+| Warm accent | 5.39:1 | 6.09:1 | 4.70:1 | 7.55:1 | 6.33:1 | 4.91:1 |
+| Primary text | 5.46:1 | 6.17:1 | 4.76:1 | 7.08:1 | 5.93:1 | 4.61:1 |
+| Info (steel blue) | 5.36:1 | 6.06:1 | 4.68:1 | 7.02:1 | 5.88:1 | 4.56:1 |
+| Success | 5.92:1 | 6.69:1 | 5.16:1 | 8.10:1 | 6.79:1 | 5.27:1 |
+| Warning | 5.95:1 | 6.72:1 | 5.19:1 | 8.15:1 | 6.83:1 | 5.30:1 |
+| Danger | 5.52:1 | 6.24:1 | 4.81:1 | 7.13:1 | 5.98:1 | 4.64:1 |
+
+Text on a primary button has a ratio of **6.17:1** in Normandy day and **6.54:1** at night. Tinted accent, success, warning and danger text ranges from **5.86–6.23:1** by day and **4.65–4.78:1** at night. Danger remains a clear sunset red in both modes.
+
+Steel blue is chart colour 1 and the informational colour. The North Sea colour is primary, and the red-orange colour is the warm accent. Success uses dune green, warning uses dark sand, and borders and controls use the two line tokens.
+
+### Add a theme
+
+1. In [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css), copy Normandy's day and night blocks. Replace `normandy` in `data-color-theme` and map the new colours to the same `--fabric-*` tokens. Do not change the radius tokens or add theme conditions to components.
+2. Add the theme's value and label to `COLOR_THEMES` in `src/lib/color-theme.ts` and `starter-kit/src/theme.tsx`. The site, settings and account menus read these lists.
+3. For a different sans-serif, install its Fontsource package in both packages and import it in `src/styles/global.css` and `starter-kit/src/index.css`. Set `--font-sans` only in the new theme block.
+4. Check every text role on all three surfaces in both modes, text on primary, and tinted statuses. Keep the lowest ratio at 4.5:1 or higher.
+
+A `dark` class or a `data-theme="dark"` attribute on `<html>` turns on dark mode independently of `data-color-theme`. The starter kit keeps the reader's System, Light or Dark mode in the browser. When the system asks for reduced motion, the tokens file turns animations and transitions off.

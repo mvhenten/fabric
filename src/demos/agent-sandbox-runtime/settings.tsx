@@ -3,16 +3,9 @@ import { useState } from "react"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
-
-type Theme = "auto" | "light" | "dark"
-
-// The site and this demo share one theme choice, stored the way Starlight stores it.
-export function applyTheme(theme: Theme) {
-  localStorage.setItem("starlight-theme", theme === "auto" ? "" : theme)
-  const dark = theme === "dark" || (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)
-  document.documentElement.dataset.theme = dark ? "dark" : "light"
-}
-const storedTheme = (): Theme => (localStorage.getItem("starlight-theme") as Theme | null) || "auto"
+import { type ColorMode, useColorMode } from "@/lib/color-mode"
+import { COLOR_THEMES, type ColorTheme } from "@/lib/color-theme"
+import { useColorTheme } from "@/lib/use-color-theme"
 
 type Setting = { category: string; label: string; help: string; control: React.ReactNode }
 
@@ -36,23 +29,34 @@ function Choice({ id, value, items, onChange }: { id: string; value: string; ite
 // The Settings layout: categories on the left and the settings on the right. The top
 // bar's search finds a setting. Each setting saves the moment it changes; there is no "save all".
 export function Settings({ search }: { search: string }) {
-  const [theme, setTheme] = useState<Theme>(storedTheme)
+  const [colorTheme, setColorTheme] = useColorTheme()
+  const [theme, setTheme] = useColorMode()
   const [snapshotEveryTurn, setSnapshotEveryTurn] = useState(true)
   const [keep, setKeep] = useState("14")
   const settings: Setting[] = [
     {
       category: "Appearance",
       label: "Theme",
+      help: "Fabric or Normandy, independent of the light or dark mode.",
+      control: (
+        <Choice
+          id="color-theme"
+          value={colorTheme}
+          items={Object.fromEntries(COLOR_THEMES.map((theme) => [theme.value, theme.label]))}
+          onChange={(value) => setColorTheme(value as ColorTheme)}
+        />
+      ),
+    },
+    {
+      category: "Appearance",
+      label: "Mode",
       help: "Light, dark, or the same as your system.",
       control: (
         <Choice
           id="theme"
           value={theme}
           items={{ auto: "Match the system", light: "Light", dark: "Dark" }}
-          onChange={(value) => {
-            setTheme(value as Theme)
-            applyTheme(value as Theme)
-          }}
+          onChange={(value) => setTheme(value as ColorMode)}
         />
       ),
     },

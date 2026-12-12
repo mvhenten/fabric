@@ -14,11 +14,14 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
+import { ColorModeMenuGroup } from "@/components/shell/ColorModeMenuGroup"
+import { ColorThemeMenuGroup } from "@/components/shell/ColorThemeMenuGroup"
 import { TabBar } from "@/components/shell/TabBar"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { applyColorMode, storedColorMode } from "@/lib/color-mode"
 import { cn } from "cn"
 
 import { RightPanel } from "../right-hand-panel"
@@ -28,7 +31,7 @@ import { BOXES, HOSTS } from "./data"
 import { Hosts } from "./hosts"
 import { Overview } from "./overview"
 import { ago, navigate, useUrl } from "./parts"
-import { Settings, applyTheme } from "./settings"
+import { Settings } from "./settings"
 
 type SectionId = "overview" | "hosts" | "boxes" | "settings"
 
@@ -73,7 +76,7 @@ function Shell() {
   // Follow the system theme while the user hasn't picked one.
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)")
-    const follow = () => !localStorage.getItem("starlight-theme") && applyTheme("auto")
+    const follow = () => storedColorMode() === "auto" && applyColorMode("auto")
     media.addEventListener("change", follow)
     return () => media.removeEventListener("change", follow)
   }, [])
@@ -154,6 +157,8 @@ function Shell() {
                 <UserIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
+                <ColorThemeMenuGroup />
+                <ColorModeMenuGroup />
                 <DropdownMenuItem onClick={() => go("settings")}>Preferences</DropdownMenuItem>
                 <DropdownMenuItem render={<a href="/" />}>Back to Fabric</DropdownMenuItem>
               </DropdownMenuContent>

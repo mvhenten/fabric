@@ -14,17 +14,15 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
+import { ColorModeMenuGroup } from "@/components/shell/ColorModeMenuGroup"
+import { ColorThemeMenuGroup } from "@/components/shell/ColorThemeMenuGroup"
 import { TabBar } from "@/components/shell/TabBar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
@@ -84,25 +82,12 @@ function useLiveTranscripts(setSessions: (update: (all: Session[]) => Session[])
   }, [setSessions])
 }
 
-type Theme = "light" | "dark" | "auto"
-function useTheme() {
-  // Shares the choice with the rest of the site, which keeps it under the same key.
-  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem("starlight-theme") as Theme | null) || "auto")
-  useEffect(() => {
-    const dark = theme === "dark" || (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches)
-    document.documentElement.dataset.theme = dark ? "dark" : "light"
-    localStorage.setItem("starlight-theme", theme === "auto" ? "" : theme)
-  }, [theme])
-  return [theme, setTheme] as const
-}
-
 export default function AgentSuperHarness() {
   const [sessions, setSessions] = useState<Session[]>(SESSIONS)
   const [crews, setCrews] = useState<Crew[]>(CREWS)
   const [link, setLink] = useLink()
   const [panel, openPanel] = useState<Panel | null>(null)
   const [collapsed, setCollapsed] = useState(false)
-  const [theme, setTheme] = useTheme()
   const [read, setRead] = useState<Set<string>>(new Set())
   useLiveTranscripts(setSessions)
   const section = (link.get("section") as Section | null) ?? "sessions"
@@ -188,14 +173,8 @@ export default function AgentSuperHarness() {
                     <UserIcon />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-48">
-                    <DropdownMenuGroup>
-                      <DropdownMenuLabel>Theme</DropdownMenuLabel>
-                      <DropdownMenuRadioGroup value={theme} onValueChange={(value) => setTheme(value as Theme)}>
-                        <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="auto">Match the system</DropdownMenuRadioItem>
-                      </DropdownMenuRadioGroup>
-                    </DropdownMenuGroup>
+                    <ColorThemeMenuGroup />
+                    <ColorModeMenuGroup />
                     <DropdownMenuItem render={<a href="/settings/" />}>Preferences</DropdownMenuItem>
                     <DropdownMenuItem render={<a href="/" />}>Back to Fabric</DropdownMenuItem>
                   </DropdownMenuContent>

@@ -16,6 +16,7 @@ export default defineConfig({
       customCss: ["./src/styles/global.css"],
       components: {
         Header: "./src/components/shell/Header.astro",
+        MobileMenuFooter: "./src/components/shell/MobileMenuFooter.astro",
         Sidebar: "./src/components/shell/Sidebar.astro",
         PageTitle: "./src/components/shell/PageTitle.astro",
         PageSidebar: "./src/components/shell/PageSidebar.astro",
@@ -26,8 +27,10 @@ export default defineConfig({
         // never jump (see src/components/shell/pane.ts).
         {
           tag: "script",
-          content: `for (const pane of ["sidebar", "sections"]) {
-  const root = document.documentElement;
+          content: `const root = document.documentElement;
+const colorTheme = localStorage.getItem("fabric-color-theme");
+if (colorTheme && colorTheme !== "fabric") root.dataset.colorTheme = colorTheme;
+for (const pane of ["sidebar", "sections"]) {
   if (localStorage.getItem("fabric-" + pane) === "collapsed") root.dataset[pane] = "collapsed";
   const width = localStorage.getItem("fabric-" + pane + "-width");
   if (width) root.style.setProperty("--fabric-" + pane + "-width", width + "px");
