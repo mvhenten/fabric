@@ -90,13 +90,13 @@ One item at full width, such as a project, reached from a list or cards of its k
 
 A detail page has three parts, and every detail page lays them out the same way.
 
-The **title bar** runs the width of the page, at the top of the content. On its left is the page title, with the breadcrumbs under it, never beside it or above it. Users reach a detail page from a list or cards, so the trail shows the way back. The page's views, such as Board, List, Gantt and Calendar, sit in the title bar next to the title. On its right is a smaller button that repeats the app's big call to action, such as "New task", and a menu button (⋯) for advanced actions. The big call to action itself stays in the top bar (see [App shell](/components/app-shell/#top-bar)).
+The **title bar** runs the width of the page, at the top of the content. On its left is the page title, with the breadcrumbs directly under it. Users reach a detail page from a list or cards, and the breadcrumbs lead back there. The page's views, such as Board, List, Gantt and Calendar, sit in the title bar next to the title. On its right is a smaller button that repeats the app's big call to action, such as "New task", and a menu button (⋯) for advanced actions. The big call to action itself stays in the top bar (see [App shell](/components/app-shell/#top-bar)).
 
 The **view header** sits directly above the board, list or table. On its left are the counts and stats, such as "26 tasks", then the view's own search, such as "Search tasks", then the Filters toggle. This search looks only through the view under it. The top bar search stays app-wide.
 
-The **filter sidebar** starts level with the view header and runs as tall as the board or table beside it.
+The **filter sidebar** starts level with the view header and runs the height of the board or table beside it.
 
-On a phone the title bar is one compact line with the title and the menu, and the views move to the line under it. It has no breadcrumbs and no small call to action; the call to action sits in the tab bar (see [Phones and tablets](/rules/phones-and-tablets/)). Open filters take the place of the view.
+On a phone the title bar is one compact line with the title and the menu, and the views move to the line under it. Breadcrumbs and the small call to action are hidden. The call to action sits in the tab bar (see [Phones and tablets](/rules/phones-and-tablets/)). Open filters take the place of the view.
 
 Do:
 - Use the views when the item has several ways to look at the same data.
