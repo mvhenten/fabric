@@ -4,5 +4,6 @@ export const DEMO_APPS = [
   { label: "Agent super harness", link: "/demos/agent-super-harness/" },
   { label: "Agent sandbox runtime", link: "/demos/agent-sandbox-runtime/" },
   { label: "Email and calendar", link: "/demos/email-calendar/" },
+  { label: "Holiday home search", link: "/demos/holiday-search/" },
   { label: "Task board", link: "/demos/task-board/" },
 ];

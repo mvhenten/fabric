@@ -1,0 +1,568 @@
+// Sample data for the holiday home search: the group, the search the bot sets up, the homes
+// the bots found on several sites, and the group's votes. No backend: a pretend server
+// searches, filters, sorts and pages, and the votes live in a small store in the tab.
+import { useSyncExternalStore } from "react"
+
+export const REGIONS = ["Ardennes", "Eifel", "Veluwe", "Sauerland"] as const
+export type Region = (typeof REGIONS)[number]
+
+export const WISHES = {
+  fireplace: "Fireplace",
+  walks: "Walks from the door",
+  table: "Big table",
+  sauna: "Sauna",
+  hottub: "Hot tub",
+  wifi: "Good wifi",
+} as const
+export type Wish = keyof typeof WISHES
+type Check = "Met" | "Missed" | "Unknown"
+
+export type Brief = {
+  checkIn: string
+  checkOut: string
+  people: number
+  dogs: number
+  regions: Region[]
+  budget: number
+  wishes: Wish[]
+}
+
+export const FIRST_BRIEF: Brief = {
+  checkIn: "2026-12-30",
+  checkOut: "2027-01-02",
+  people: 8,
+  dogs: 1,
+  regions: ["Ardennes", "Eifel"],
+  budget: 1800,
+  wishes: ["fireplace", "walks", "table", "sauna"],
+}
+
+export const ORIGIN = "Utrecht"
+
+export type Member = { id: string; name: string }
+export const YOU = "you"
+export const MEMBERS: Member[] = [
+  { id: YOU, name: "You" },
+  { id: "anna", name: "Anna" },
+  { id: "bram", name: "Bram" },
+  { id: "chris", name: "Chris" },
+  { id: "dewi", name: "Dewi" },
+  { id: "eva", name: "Eva" },
+  { id: "femke", name: "Femke" },
+  { id: "gijs", name: "Gijs" },
+]
+
+export type Home = {
+  id: string
+  name: string
+  place: string
+  region: Region
+  site: string
+  photos: number[]
+  night: number
+  cleaning: number
+  sleeps: number
+  bedrooms: number
+  drive: number
+  dog: [Check, string]
+  checks: Partial<Record<Wish, [Check, string]>>
+  verdict: string
+}
+
+const DOGS_OK: [Check, string] = ["Met", "Dogs welcome, €10 a night."]
+const NO_DOGS: [Check, string] = ["Missed", "No pets allowed."]
+
+export const HOMES: Home[] = [
+  {
+    id: "chalet-fagnes",
+    name: "Le Chalet des Fagnes",
+    place: "Ovifat",
+    region: "Ardennes",
+    site: "Gîtes de Wallonie",
+    photos: [424, 625, 62],
+    night: 420,
+    cleaning: 120,
+    sleeps: 9,
+    bedrooms: 4,
+    drive: 205,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Wood stove in the living room, logs included."],
+      walks: ["Met", "Trails onto the high moor start at the gate."],
+      table: ["Met", "Oak table for ten."],
+      sauna: ["Missed", "No sauna listed."],
+      wifi: ["Met", "Fibre wifi."],
+    },
+    verdict: "A warm wooden chalet at the edge of the moor. Quiet, and snow is likely at New Year.",
+  },
+  {
+    id: "ferme-ourthe",
+    name: "La Ferme de l'Ourthe",
+    place: "Hotton",
+    region: "Ardennes",
+    site: "Ardennes-Étape",
+    photos: [206, 635, 128],
+    night: 540,
+    cleaning: 180,
+    sleeps: 12,
+    bedrooms: 6,
+    drive: 190,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Open fire in the old barn room."],
+      walks: ["Met", "A river path along the Ourthe from the garden."],
+      table: ["Met", "Table for 14 in the barn room."],
+      sauna: ["Met", "Barrel sauna in the garden."],
+      hottub: ["Missed", "No hot tub."],
+    },
+    verdict: "A big stone farm with room to spare. Every wish is met, and it is still under budget.",
+  },
+  {
+    id: "cabane-semois",
+    name: "Cabane de la Semois",
+    place: "Bouillon",
+    region: "Ardennes",
+    site: "Natuurhuisje",
+    photos: [76, 311, 11],
+    night: 330,
+    cleaning: 90,
+    sleeps: 8,
+    bedrooms: 3,
+    drive: 230,
+    dog: NO_DOGS,
+    checks: {
+      fireplace: ["Met", "Cast-iron stove."],
+      walks: ["Met", "Forest walks above the river bend."],
+      sauna: ["Missed", "No sauna."],
+    },
+    verdict: "Cheap and pretty, but it takes no dogs and the bedrooms are small.",
+  },
+  {
+    id: "chateau-mirwart",
+    name: "Aile du Château de Mirwart",
+    place: "Mirwart",
+    region: "Ardennes",
+    site: "Belvilla",
+    photos: [142, 691, 566],
+    night: 760,
+    cleaning: 250,
+    sleeps: 14,
+    bedrooms: 7,
+    drive: 215,
+    dog: ["Missed", "Dogs are not allowed in the castle."],
+    checks: {
+      fireplace: ["Met", "Two marble fireplaces."],
+      walks: ["Met", "Castle grounds and forest trails."],
+      table: ["Met", "Banquet table for 16."],
+      sauna: ["Met", "Sauna in the cellar."],
+    },
+    verdict: "A wing of a real castle. Over budget, and the dog would have to stay home.",
+  },
+  {
+    id: "maison-durbuy",
+    name: "Maison du Vieux Durbuy",
+    place: "Durbuy",
+    region: "Ardennes",
+    site: "Gîtes de Wallonie",
+    photos: [369, 42, 251],
+    night: 390,
+    cleaning: 110,
+    sleeps: 8,
+    bedrooms: 4,
+    drive: 185,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Missed", "Central heating, no fireplace."],
+      walks: ["Met", "Walks start in the old town."],
+      table: ["Met", "Table for eight in the kitchen."],
+      sauna: ["Missed", "No sauna."],
+      wifi: ["Met", "Wifi in every room."],
+    },
+    verdict: "A town house in the smallest town in the world. Great for New Year's Eve out, less cosy in.",
+  },
+  {
+    id: "villa-sapins",
+    name: "Villa Les Sapins",
+    place: "Spa",
+    region: "Ardennes",
+    site: "Belvilla",
+    photos: [116, 445, 547],
+    night: 520,
+    cleaning: 160,
+    sleeps: 10,
+    bedrooms: 5,
+    drive: 170,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Gas fire in the lounge."],
+      table: ["Met", "Table for twelve."],
+      sauna: ["Met", "Infrared sauna."],
+      hottub: ["Met", "Hot tub on the terrace."],
+    },
+    verdict: "Comfortable and close. The listing doesn't say whether you can walk from the door.",
+  },
+  {
+    id: "gite-lesse",
+    name: "Gîte de la Lesse",
+    place: "Han-sur-Lesse",
+    region: "Ardennes",
+    site: "Ardennes-Étape",
+    photos: [236, 755, 93],
+    night: 330,
+    cleaning: 95,
+    sleeps: 8,
+    bedrooms: 4,
+    drive: 200,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Open fireplace."],
+      walks: ["Met", "The caves walk starts 200 m away."],
+      sauna: ["Missed", "No sauna."],
+    },
+    verdict: "A simple cottage for a low price. It doesn't mention the size of the table.",
+  },
+  {
+    id: "moulin-vierre",
+    name: "Le Moulin de la Vierre",
+    place: "Chiny",
+    region: "Ardennes",
+    site: "Gîtes de Wallonie",
+    photos: [556, 225, 216],
+    night: 480,
+    cleaning: 140,
+    sleeps: 10,
+    bedrooms: 5,
+    drive: 240,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Wood stove by the old mill wheel."],
+      walks: ["Met", "The Vierre valley trail runs past."],
+      table: ["Met", "Long farm table for twelve."],
+    },
+    verdict: "An old water mill deep in the woods. The longest drive on the list.",
+  },
+  {
+    id: "maison-stavelot",
+    name: "Petite Maison Stavelot",
+    place: "Stavelot",
+    region: "Ardennes",
+    site: "Natuurhuisje",
+    photos: [514, 431, 480],
+    night: 280,
+    cleaning: 70,
+    sleeps: 6,
+    bedrooms: 3,
+    drive: 195,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Small wood stove."],
+      walks: ["Met", "Walks up the valley."],
+    },
+    verdict: "Lovely, but it sleeps six.",
+  },
+  {
+    id: "alte-kapelle",
+    name: "Alte Kapelle Monschau",
+    place: "Monschau",
+    region: "Eifel",
+    site: "FeWo-direkt",
+    photos: [719, 513, 688],
+    night: 460,
+    cleaning: 130,
+    sleeps: 8,
+    bedrooms: 4,
+    drive: 175,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Tiled stove in the nave."],
+      walks: ["Met", "Trails into the Rur valley."],
+      table: ["Met", "Table for ten under the old rafters."],
+      sauna: ["Missed", "No sauna."],
+      wifi: ["Missed", "The host says the wifi is weak."],
+    },
+    verdict: "A chapel made into a home. Unusual and cosy, with a short drive.",
+  },
+  {
+    id: "eifelhof-rursee",
+    name: "Eifelhof am Rursee",
+    place: "Simmerath",
+    region: "Eifel",
+    site: "Eifel tourism",
+    photos: [510, 635, 434],
+    night: 620,
+    cleaning: 200,
+    sleeps: 12,
+    bedrooms: 6,
+    drive: 180,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Open fire."],
+      walks: ["Met", "The lake path starts at the farm."],
+      table: ["Met", "Table for twelve."],
+      sauna: ["Met", "Finnish sauna."],
+      hottub: ["Met", "Hot tub with a lake view."],
+    },
+    verdict: "Everything on the list and a lake view, at the top of the budget.",
+  },
+  {
+    id: "haus-maar",
+    name: "Haus am Maar",
+    place: "Daun",
+    region: "Eifel",
+    site: "FeWo-direkt",
+    photos: [305, 691, 456],
+    night: 400,
+    cleaning: 120,
+    sleeps: 9,
+    bedrooms: 4,
+    drive: 225,
+    dog: DOGS_OK,
+    checks: {
+      walks: ["Met", "Around three crater lakes."],
+      sauna: ["Met", "Sauna in the basement."],
+    },
+    verdict: "Near the crater lakes. The listing says nothing about a fireplace or the table.",
+  },
+  {
+    id: "forsthaus-hellenthal",
+    name: "Forsthaus Hellenthal",
+    place: "Hellenthal",
+    region: "Eifel",
+    site: "Eifel tourism",
+    photos: [230, 775, 17],
+    night: 510,
+    cleaning: 150,
+    sleeps: 10,
+    bedrooms: 5,
+    drive: 190,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Big open hearth."],
+      walks: ["Met", "Straight into the national park."],
+      table: ["Met", "Table for ten."],
+      sauna: ["Missed", "No sauna."],
+      hottub: ["Missed", "No hot tub."],
+    },
+    verdict: "An old forester's house at the edge of the national park.",
+  },
+  {
+    id: "vulkanblick",
+    name: "Ferienhaus Vulkanblick",
+    place: "Gerolstein",
+    region: "Eifel",
+    site: "FeWo-direkt",
+    photos: [28, 445, 566],
+    night: 370,
+    cleaning: 100,
+    sleeps: 8,
+    bedrooms: 4,
+    drive: 235,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Missed", "No fireplace."],
+      walks: ["Met", "The volcano trail passes the house."],
+      table: ["Met", "Table for eight."],
+      sauna: ["Met", "Sauna in the garden house."],
+    },
+    verdict: "Modern and bright, with a sauna but no fire.",
+  },
+  {
+    id: "winzerhaus-ahr",
+    name: "Winzerhäuschen an der Ahr",
+    place: "Mayschoß",
+    region: "Eifel",
+    site: "FeWo-direkt",
+    photos: [164, 42, 699],
+    night: 300,
+    cleaning: 80,
+    sleeps: 6,
+    bedrooms: 3,
+    drive: 200,
+    dog: DOGS_OK,
+    checks: { walks: ["Met", "The red wine trail starts behind the house."] },
+    verdict: "A wine grower's cottage. Too small for eight.",
+  },
+  {
+    id: "boshuis-soeren",
+    name: "Boshuis Hoog Soeren",
+    place: "Hoog Soeren",
+    region: "Veluwe",
+    site: "Natuurhuisje",
+    photos: [17, 311, 216],
+    night: 440,
+    cleaning: 120,
+    sleeps: 8,
+    bedrooms: 4,
+    drive: 60,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Wood stove."],
+      walks: ["Met", "Forest and heath from the door."],
+      table: ["Met", "Table for ten."],
+      sauna: ["Missed", "No sauna."],
+    },
+    verdict: "An hour from home, deep in the forest.",
+  },
+  {
+    id: "schaapskooi-ede",
+    name: "De Schaapskooi",
+    place: "Ede",
+    region: "Veluwe",
+    site: "Belvilla",
+    photos: [480, 635, 699],
+    night: 490,
+    cleaning: 140,
+    sleeps: 10,
+    bedrooms: 5,
+    drive: 45,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Open fire."],
+      walks: ["Met", "On the edge of the heath."],
+      table: ["Met", "Table for twelve."],
+      sauna: ["Met", "Sauna in the old stable."],
+    },
+    verdict: "A sheep barn turned holiday home, close to home.",
+  },
+  {
+    id: "berghuette-winterberg",
+    name: "Berghütte Winterberg",
+    place: "Winterberg",
+    region: "Sauerland",
+    site: "FeWo-direkt",
+    photos: [688, 755, 547],
+    night: 560,
+    cleaning: 160,
+    sleeps: 10,
+    bedrooms: 5,
+    drive: 210,
+    dog: DOGS_OK,
+    checks: {
+      fireplace: ["Met", "Tiled stove."],
+      walks: ["Met", "Ski slopes and trails nearby."],
+      table: ["Met", "Table for ten."],
+      sauna: ["Met", "Sauna."],
+    },
+    verdict: "A mountain hut close to the ski slopes.",
+  },
+]
+
+export const SITES = [...new Set(HOMES.map((home) => home.site))].sort()
+
+export const photoUrl = (id: number) => `/demos/holiday-search/photos/${id}.webp`
+
+const DAY = 86_400_000
+export const nights = (brief: Brief) => Math.round((Date.parse(brief.checkOut) - Date.parse(brief.checkIn)) / DAY)
+export const total = (home: Home, brief: Brief) => home.night * nights(brief) + home.cleaning
+
+// What the bot checked against each thing the group asked for, the dog included.
+export function checks(home: Home, brief: Brief): Array<{ label: string; check: Check; note: string }> {
+  const asked = brief.wishes.map((wish) => {
+    const [check, note] = home.checks[wish] ?? ["Unknown", "The listing doesn't say."]
+    return { label: WISHES[wish], check, note }
+  })
+  return brief.dogs > 0 ? [{ label: "Dogs welcome", check: home.dog[0], note: home.dog[1] }, ...asked] : asked
+}
+export const met = (home: Home, brief: Brief) => checks(home, brief).filter((c) => c.check === "Met").length
+
+// The group's votes: each member gives a home a thumb up or down, and stars one favourite.
+type Votes = { votes: Record<string, Record<string, 1 | -1>>; stars: Record<string, string> }
+let state: Votes = {
+  votes: {
+    "ferme-ourthe": { anna: 1, bram: 1, chris: 1, eva: 1, femke: -1 },
+    "chalet-fagnes": { anna: 1, bram: 1, dewi: 1, gijs: 1 },
+    "alte-kapelle": { chris: 1, dewi: 1, eva: 1, gijs: -1 },
+    "eifelhof-rursee": { femke: 1, gijs: 1, anna: -1 },
+    "chateau-mirwart": { bram: 1, chris: -1, dewi: -1, eva: -1 },
+    "villa-sapins": { eva: 1, femke: 1 },
+    "moulin-vierre": { gijs: 1 },
+    "cabane-semois": { anna: -1 },
+  },
+  stars: {
+    anna: "ferme-ourthe",
+    bram: "chalet-fagnes",
+    chris: "alte-kapelle",
+    dewi: "chalet-fagnes",
+    eva: "ferme-ourthe",
+    femke: "villa-sapins",
+    gijs: "eifelhof-rursee",
+  },
+}
+const listeners = new Set<() => void>()
+const subscribe = (listener: () => void) => {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+const set = (next: Votes) => {
+  state = next
+  for (const listener of listeners) listener()
+}
+export const useVotes = () => useSyncExternalStore(subscribe, () => state)
+export const score = (votes: Votes, id: string) => Object.values(votes.votes[id] ?? {}).reduce<number>((sum, v) => sum + v, 0)
+
+// A tap on the thumb you already gave takes your vote back. Each tap saves at once.
+export function vote(id: string, value: 1 | -1) {
+  const { [YOU]: mine, ...others } = state.votes[id] ?? {}
+  set({ ...state, votes: { ...state.votes, [id]: mine === value ? others : { ...others, [YOU]: value } } })
+}
+export function star(id: string) {
+  const { [YOU]: mine, ...others } = state.stars
+  set({ ...state, stars: mine === id ? others : { ...others, [YOU]: id } })
+}
+
+export type Facet = "site" | "region" | "budget"
+export type HomeQuery = {
+  brief: Brief
+  search: string
+  site: string[]
+  region: string[]
+  budget: string[]
+  sort: string
+  desc: boolean
+  page: number
+  pageSize: number
+}
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+const fitsBudget = (home: Home, brief: Brief) => (total(home, brief) <= brief.budget ? "Within budget" : "Over budget")
+
+// The homes that fit the search: in its regions and big enough for the group.
+export const found = (brief: Brief) => HOMES.filter((home) => brief.regions.includes(home.region) && home.sleeps >= brief.people)
+
+// The pretend server: it searches, filters, sorts and pages the homes the bots found.
+export async function fetchHomes(query: HomeQuery) {
+  await wait(200)
+  const { brief } = query
+  const words = query.search.toLowerCase()
+  const value = (home: Home, facet: Facet) => (facet === "budget" ? fitsBudget(home, brief) : home[facet])
+  const passes = (home: Home, skip?: Facet) =>
+    `${home.name} ${home.place} ${home.region} ${home.site}`.toLowerCase().includes(words) &&
+    (["site", "region", "budget"] as const).every((f) => f === skip || query[f].length === 0 || query[f].includes(value(home, f)))
+  const all = found(brief)
+  const key: Record<string, (home: Home) => number | string> = {
+    match: (home) => met(home, brief) * 10_000 - total(home, brief),
+    price: (home) => total(home, brief),
+    votes: (home) => score(state, home.id),
+    drive: (home) => home.drive,
+    sleeps: (home) => home.sleeps,
+    name: (home) => home.name,
+    site: (home) => home.site,
+    region: (home) => home.region,
+  }
+  const by = key[query.sort] ?? key.match
+  const rows = all
+    .filter((home) => passes(home))
+    .sort((a, b) => (by(a) < by(b) ? -1 : by(a) > by(b) ? 1 : 0) * (query.desc ? -1 : 1))
+  // Each facet counts what the other filters leave, so a count says what a tick would show.
+  const facet = (f: Facet, values: string[]) =>
+    values.map((v) => ({ value: v, count: all.filter((home) => value(home, f) === v && passes(home, f)).length }))
+  return {
+    rows: rows.slice(query.page * query.pageSize, (query.page + 1) * query.pageSize),
+    total: rows.length,
+    facets: {
+      site: facet("site", SITES),
+      region: facet("region", brief.regions),
+      budget: facet("budget", ["Within budget", "Over budget"]),
+    },
+  }
+}
