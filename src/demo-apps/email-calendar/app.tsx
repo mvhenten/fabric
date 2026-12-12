@@ -4,24 +4,22 @@ import {
   ArrowLeftIcon,
   BellIcon,
   CalendarDaysIcon,
-  CheckIcon,
   FileTextIcon,
   InboxIcon,
   LifeBuoyIcon,
   MailIcon,
-  MonitorIcon,
-  MoonIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
   PencilIcon,
   SendIcon,
   SettingsIcon,
-  SunIcon,
   Trash2Icon,
   UserIcon,
 } from "lucide-react"
 import { type ComponentType, type ReactNode, useState } from "react"
 
+import { ColorModeMenuGroup } from "@/components/shell/ColorModeMenuGroup"
+import { ColorThemeMenuGroup } from "@/components/shell/ColorThemeMenuGroup"
 import { type PrimaryAction, PrimaryActionButton } from "@/components/shell/PrimaryAction"
 import { Sheet } from "@/components/shell/Sheet"
 import { TabBar } from "@/components/shell/TabBar"
@@ -333,22 +331,9 @@ function SideLink({
   )
 }
 
-const THEMES = [
-  { choice: "", label: "System", icon: MonitorIcon },
-  { choice: "light", label: "Light", icon: SunIcon },
-  { choice: "dark", label: "Dark", icon: MoonIcon },
-] as const
-
 // The account menu holds preferences and the theme. The theme pick is the one the
 // rest of the site keeps, so the demo and the docs always match.
 function AccountMenu() {
-  const [choice, setChoice] = useState(() => localStorage.getItem("starlight-theme") ?? "")
-  const choose = (next: string) => {
-    localStorage.setItem("starlight-theme", next)
-    const light = next === "light" || (next === "" && window.matchMedia("(prefers-color-scheme: light)").matches)
-    document.documentElement.dataset.theme = light ? "light" : "dark"
-    setChoice(next)
-  }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Account" />}>
@@ -356,13 +341,8 @@ function AccountMenu() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
         <DropdownMenuItem render={<a href="/settings/" />}>Preferences</DropdownMenuItem>
-        {THEMES.map((theme) => (
-          <DropdownMenuItem key={theme.label} onClick={() => choose(theme.choice)}>
-            <theme.icon />
-            {theme.label}
-            {choice === theme.choice && <CheckIcon className="ml-auto" />}
-          </DropdownMenuItem>
-        ))}
+        <ColorThemeMenuGroup />
+        <ColorModeMenuGroup />
       </DropdownMenuContent>
     </DropdownMenu>
   )

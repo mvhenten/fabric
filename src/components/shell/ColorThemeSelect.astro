@@ -1,0 +1,35 @@
+---
+import Select from "@astrojs/starlight/components/Select.astro";
+import { Palette } from "lucide-react";
+import { COLOR_THEMES } from "../../lib/color-theme";
+---
+
+<fabric-theme-select>
+  <Select
+    label="Colour theme"
+    options={COLOR_THEMES.map((theme) => ({ ...theme, selected: theme.value === "fabric" }))}
+    width="7.25em"
+  >
+    <Palette slot="icon" aria-hidden="true" size={14} strokeWidth={1.75} />
+  </Select>
+</fabric-theme-select>
+
+<script>
+  import {
+    chooseColorTheme,
+    storedColorTheme,
+    subscribeColorTheme,
+    type ColorTheme,
+  } from "../../lib/color-theme";
+
+  class FabricThemeSelect extends HTMLElement {
+    constructor() {
+      super();
+      const select = this.querySelector("select");
+      if (select) select.value = storedColorTheme();
+      select?.addEventListener("change", () => chooseColorTheme(select.value as ColorTheme));
+    }
+  }
+  if (!customElements.get("fabric-theme-select")) customElements.define("fabric-theme-select", FabricThemeSelect);
+  subscribeColorTheme(() => {});
+</script>

@@ -7,6 +7,7 @@
 @layer base, starlight, theme, components, utilities;
 
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);

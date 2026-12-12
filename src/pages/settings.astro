@@ -4,6 +4,7 @@
 // saves the moment it changes.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import ColorThemeSelect from "../components/shell/ColorThemeSelect.astro";
 ---
 
 <StarlightPage
@@ -11,9 +12,13 @@ import ThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
   headings={[{ depth: 2, slug: "appearance", text: "Appearance" }]}
 >
   <h2 id="appearance">Appearance</h2>
-  <p>Pick a light or dark theme, or follow your system. This browser remembers your choice.</p>
+  <p>Pick a colour theme and a light or dark mode. This browser remembers both choices.</p>
   <div class="not-content setting">
     <span>Theme</span>
+    <ColorThemeSelect />
+  </div>
+  <div class="not-content setting">
+    <span>Mode</span>
     <ThemeSelect />
   </div>
 </StarlightPage>
