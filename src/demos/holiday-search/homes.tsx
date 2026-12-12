@@ -188,7 +188,7 @@ export function Homes({ params, brief, onPlan }: { params: URLSearchParams; brie
           <Empty className="rounded-lg border border-dashed">
             <EmptyHeader>
               <EmptyTitle>No homes match</EmptyTitle>
-              <EmptyDescription>Try other words, clear the filters, or ask the bot to widen the search.</EmptyDescription>
+              <EmptyDescription>Try other words, clear the filters, or ask the bot for a wider search.</EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
               <Button variant="secondary" onClick={clear}>
