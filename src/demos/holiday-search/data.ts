@@ -58,7 +58,7 @@ export type Home = {
   place: string
   region: Region
   site: string
-  photos: Photo[]
+  photos: number[]
   night: number
   cleaning: number
   sleeps: number
@@ -68,19 +68,6 @@ export type Home = {
   checks: Partial<Record<Wish, [Check, string]>>
   verdict: string
 }
-
-// The pictures are our own drawings: one of the house, then the rooms and walks it has.
-export type Photo = { src: string; alt: string }
-const ALT: Record<string, string> = {
-  house: "The house from outside",
-  hearth: "The living room and its fire",
-  table: "The dining table",
-  bedroom: "A bedroom",
-  sauna: "The sauna",
-  walk: "A walk from the door",
-}
-const art = (...names: string[]): Photo[] =>
-  names.map((name) => ({ src: `/demos/holiday-search/art/${name}.svg`, alt: ALT[name.split("-")[0]] }))
 
 const DOGS_OK: [Check, string] = ["Met", "Dogs welcome, €10 a night."]
 const NO_DOGS: [Check, string] = ["Missed", "No pets allowed."]
@@ -92,7 +79,7 @@ export const HOMES: Home[] = [
     place: "Sart-Lambert",
     region: "Ardennes",
     site: "Gîtes du Bois",
-    photos: art("house-haute-lande", "hearth-warm", "table-warm", "bedroom-warm", "walk-snow"),
+    photos: [424, 625, 62],
     night: 420,
     cleaning: 120,
     sleeps: 9,
@@ -114,7 +101,7 @@ export const HOMES: Home[] = [
     place: "Rocheval",
     region: "Ardennes",
     site: "Valley Stays",
-    photos: art("house-ferme-roches", "hearth-warm", "table-warm", "sauna-wood", "bedroom-warm", "walk-forest"),
+    photos: [206, 635, 128],
     night: 530,
     cleaning: 180,
     sleeps: 12,
@@ -136,7 +123,7 @@ export const HOMES: Home[] = [
     place: "Vallonbrume",
     region: "Ardennes",
     site: "Hutfinder",
-    photos: art("house-cabane", "hearth-light", "bedroom-light", "walk-forest"),
+    photos: [76, 311, 11],
     night: 330,
     cleaning: 90,
     sleeps: 8,
@@ -156,7 +143,7 @@ export const HOMES: Home[] = [
     place: "Mirebois",
     region: "Ardennes",
     site: "Cottage Club",
-    photos: art("house-chateau", "hearth-warm", "table-warm", "sauna-wood", "bedroom-warm", "walk-forest"),
+    photos: [142, 691, 566],
     night: 760,
     cleaning: 250,
     sleeps: 14,
@@ -177,7 +164,7 @@ export const HOMES: Home[] = [
     place: "Chêneroux",
     region: "Ardennes",
     site: "Gîtes du Bois",
-    photos: art("house-vieille-ville", "table-light", "bedroom-light", "walk-heath"),
+    photos: [369, 42, 251],
     night: 390,
     cleaning: 110,
     sleeps: 8,
@@ -199,7 +186,7 @@ export const HOMES: Home[] = [
     place: "Hautepierre",
     region: "Ardennes",
     site: "Cottage Club",
-    photos: art("house-sapins", "hearth-light", "table-light", "sauna-wood", "bedroom-light"),
+    photos: [116, 445, 547],
     night: 520,
     cleaning: 160,
     sleeps: 10,
@@ -220,7 +207,7 @@ export const HOMES: Home[] = [
     place: "Lesseval",
     region: "Ardennes",
     site: "Valley Stays",
-    photos: art("house-lesseval", "hearth-warm", "bedroom-warm", "walk-forest"),
+    photos: [236, 755, 93],
     night: 330,
     cleaning: 95,
     sleeps: 8,
@@ -240,7 +227,7 @@ export const HOMES: Home[] = [
     place: "Fagnebourg",
     region: "Ardennes",
     site: "Gîtes du Bois",
-    photos: art("house-moulin", "hearth-warm", "table-warm", "bedroom-warm", "walk-forest"),
+    photos: [556, 225, 216],
     night: 480,
     cleaning: 140,
     sleeps: 10,
@@ -260,7 +247,7 @@ export const HOMES: Home[] = [
     place: "Bois-Clairmont",
     region: "Ardennes",
     site: "Hutfinder",
-    photos: art("house-petite", "hearth-light", "bedroom-light", "walk-heath"),
+    photos: [514, 431, 480],
     night: 280,
     cleaning: 70,
     sleeps: 6,
@@ -279,7 +266,7 @@ export const HOMES: Home[] = [
     place: "Tannenrode",
     region: "Eifel",
     site: "Haus & Hof",
-    photos: art("house-kapelle", "hearth-warm", "table-warm", "bedroom-warm", "walk-snow"),
+    photos: [719, 513, 688],
     night: 460,
     cleaning: 130,
     sleeps: 8,
@@ -301,7 +288,7 @@ export const HOMES: Home[] = [
     place: "Lindenwald",
     region: "Eifel",
     site: "Moorland Homes",
-    photos: art("house-seehof", "hearth-light", "table-light", "sauna-wood", "bedroom-light", "walk-lake"),
+    photos: [510, 635, 434],
     night: 620,
     cleaning: 200,
     sleeps: 12,
@@ -323,7 +310,7 @@ export const HOMES: Home[] = [
     place: "Kraterbach",
     region: "Eifel",
     site: "Haus & Hof",
-    photos: art("house-kraterblick", "sauna-wood", "bedroom-light", "walk-lake"),
+    photos: [305, 691, 456],
     night: 400,
     cleaning: 120,
     sleeps: 9,
@@ -342,7 +329,7 @@ export const HOMES: Home[] = [
     place: "Eichengrund",
     region: "Eifel",
     site: "Moorland Homes",
-    photos: art("house-forsthaus", "hearth-warm", "table-warm", "bedroom-warm", "walk-snow"),
+    photos: [230, 775, 17],
     night: 510,
     cleaning: 150,
     sleeps: 10,
@@ -364,7 +351,7 @@ export const HOMES: Home[] = [
     place: "Aschenfeld",
     region: "Eifel",
     site: "Haus & Hof",
-    photos: art("house-vulkan", "table-light", "sauna-wood", "bedroom-light", "walk-heath"),
+    photos: [28, 445, 566],
     night: 370,
     cleaning: 100,
     sleeps: 8,
@@ -385,7 +372,7 @@ export const HOMES: Home[] = [
     place: "Rebbach",
     region: "Eifel",
     site: "Haus & Hof",
-    photos: art("house-winzer", "bedroom-light", "walk-heath"),
+    photos: [164, 42, 699],
     night: 300,
     cleaning: 80,
     sleeps: 6,
@@ -401,7 +388,7 @@ export const HOMES: Home[] = [
     place: "Uilenveld",
     region: "Veluwe",
     site: "Hutfinder",
-    photos: art("house-boshuis", "hearth-warm", "table-warm", "bedroom-warm", "walk-forest"),
+    photos: [17, 311, 216],
     night: 440,
     cleaning: 120,
     sleeps: 8,
@@ -422,7 +409,7 @@ export const HOMES: Home[] = [
     place: "Heideloo",
     region: "Veluwe",
     site: "Cottage Club",
-    photos: art("house-schaapskooi", "hearth-warm", "table-warm", "sauna-wood", "bedroom-warm", "walk-heath"),
+    photos: [480, 635, 699],
     night: 490,
     cleaning: 140,
     sleeps: 10,
@@ -443,7 +430,7 @@ export const HOMES: Home[] = [
     place: "Schneekopf",
     region: "Sauerland",
     site: "Haus & Hof",
-    photos: art("house-berghut", "hearth-light", "table-light", "sauna-wood", "bedroom-light", "walk-snow"),
+    photos: [688, 755, 547],
     night: 560,
     cleaning: 160,
     sleeps: 10,
@@ -461,6 +448,16 @@ export const HOMES: Home[] = [
 ]
 
 export const SITES = [...new Set(HOMES.map((home) => home.site))].sort()
+
+// The photos are Lorem Picsum stock, loaded at the size each place needs: a small
+// thumbnail, a card or panel image, and a large one for the full-screen viewer.
+export const photoUrl = (id: number, width: number, height: number) => `https://picsum.photos/id/${id}/${width}/${height}`
+export const gallery = (home: Home) =>
+  home.photos.map((id, i) => ({
+    thumb: photoUrl(id, 720, 480),
+    src: photoUrl(id, 1800, 1200),
+    alt: `${home.name}, photo ${i + 1} of ${home.photos.length}`,
+  }))
 
 const DAY = 86_400_000
 export const nights = (brief: Brief) => Math.round((Date.parse(brief.checkOut) - Date.parse(brief.checkIn)) / DAY)
