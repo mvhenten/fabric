@@ -79,13 +79,17 @@ Corner radius grows with size on a 5/7/11/15 scale. Nothing is rounder than 15px
 
 ## Themes
 
-Fabric is the default theme. Normandy uses beach sand, dune grass, a steel-blue sky, the greenish-blue North Sea and a red-orange sunset.
+Fabric is the default theme. Theme and mode are independent, so every theme has a light and a dark combination.
 
-Normandy night darkens the same colours and uses a few light accents; it is not an inverse of day. Its sans-serif is Manrope Variable, served by the site from `@fontsource-variable/manrope`. Theme and mode are independent, so Fabric and Normandy each have light and dark combinations.
+### Normandy
+
+Normandy uses beach sand, dune grass, a steel-blue sky, the greenish-blue North Sea and a red-orange sunset.
+
+Normandy night darkens the same colours and uses a few light accents; it is not an inverse of day. Its sans-serif is Manrope Variable, served by the site from `@fontsource-variable/manrope`.
 
 <ThemePalette theme="normandy" />
 
-### Contrast
+#### Normandy contrast
 
 Every normal-text pairing meets AA at 4.5:1 or higher. These ratios use the resolved sRGB colours; base is `--fabric-bg`, card is `--fabric-surface`, and muted is `--fabric-surface2`.
 
@@ -104,6 +108,34 @@ Every normal-text pairing meets AA at 4.5:1 or higher. These ratios use the reso
 Text on a primary button has a ratio of **6.17:1** in Normandy day and **6.54:1** at night. Tinted accent, success, warning and danger text ranges from **5.86–6.23:1** by day and **4.65–4.78:1** at night. Danger remains a clear sunset red in both modes.
 
 Steel blue is chart colour 1 and the informational colour. The North Sea colour is primary, and the red-orange colour is the warm accent. Success uses dune green, warning uses dark sand, and borders and controls use the two line tokens.
+
+### Santorini
+
+Santorini by day has whitewashed walls, cobalt church domes as primary, an Aegean blue for information and dark volcanic rock for text. Bougainvillea magenta is the warm accent, used sparingly. A golden-orange sunset marks warnings, and the iron-oxide brick red of the red beach marks danger.
+
+Santorini night is the same place after dark, not an inverse of day. The caldera sits under a navy sky above a near-black sea. Lamp-lit houses give a warm yellow accent, the domes turn a soft night blue, and the brick red stays the danger colour. Its sans-serif is Figtree Variable, served by the site from `@fontsource-variable/figtree`.
+
+<ThemePalette theme="santorini" />
+
+#### Santorini contrast
+
+Every normal-text pairing meets AA at 4.5:1 or higher, with the same surfaces as Normandy.
+
+| Text | Day base | Day card | Day muted | Night base | Night card | Night muted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Body | 13.80:1 | 15.10:1 | 12.23:1 | 15.06:1 | 13.29:1 | 11.20:1 |
+| Secondary | 7.67:1 | 8.39:1 | 6.80:1 | 9.81:1 | 8.66:1 | 7.30:1 |
+| Meta | 6.57:1 | 7.18:1 | 5.82:1 | 8.61:1 | 7.59:1 | 6.40:1 |
+| Warm accent | 6.34:1 | 6.94:1 | 5.62:1 | 11.38:1 | 10.04:1 | 8.47:1 |
+| Primary text | 7.09:1 | 7.76:1 | 6.29:1 | 8.94:1 | 7.89:1 | 6.65:1 |
+| Info (Aegean blue) | 5.37:1 | 5.88:1 | 4.76:1 | 8.33:1 | 7.35:1 | 6.20:1 |
+| Success | 5.90:1 | 6.46:1 | 5.23:1 | 10.03:1 | 8.85:1 | 7.46:1 |
+| Warning | 6.22:1 | 6.80:1 | 5.51:1 | 8.99:1 | 7.93:1 | 6.69:1 |
+| Danger | 6.19:1 | 6.77:1 | 5.48:1 | 8.46:1 | 7.47:1 | 6.30:1 |
+
+Text on a primary button has a ratio of **7.76:1** in Santorini day and **8.94:1** at night. Tinted accent, success, warning and danger text ranges from **5.20–5.41:1** by day and **4.66–5.62:1** at night.
+
+Aegean blue is chart colour 1 and the informational colour, and brick red is chart colour 2. Success uses a caper green. Borders and controls use the two line tokens.
 
 ### Add a theme
 
