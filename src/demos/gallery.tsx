@@ -5,7 +5,9 @@ import { type PointerEvent, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { cn } from "cn"
 
-export type GalleryImage = { src: string; alt: string }
+// An image is a URL, never a bundled file. `thumb` is an optional smaller variant for the
+// hero and grid; the full-screen viewer always loads `src`.
+export type GalleryImage = { src: string; thumb?: string; alt: string }
 
 // A collection of images. "hero" shows the first image with the count; "grid" shows the
 // first image large and the rest as thumbnails. A tap on any image opens the viewer there.
@@ -31,7 +33,7 @@ export function Gallery({
           onClick={() => setIndex(0)}
           className={cn("relative block w-full", focus, className)}
         >
-          <img src={images[0].src} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" />
+          <img src={images[0].thumb ?? images[0].src} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" />
           <span className="absolute right-2 bottom-2 flex items-center gap-1 rounded-md bg-card/90 px-2 py-0.5 text-xs text-foreground tabular-nums">
             <ImagesIcon className="size-3.5" aria-hidden="true" />
             {images.length}
@@ -47,7 +49,7 @@ export function Gallery({
                 onClick={() => setIndex(i)}
                 className={cn("block w-full overflow-hidden", i === 0 ? "rounded-lg" : "rounded-md", focus)}
               >
-                <img src={image.src} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover hover:opacity-90" />
+                <img src={image.thumb ?? image.src} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover hover:opacity-90" />
               </button>
             </li>
           ))}
@@ -180,20 +182,25 @@ export function GalleryViewer({
   )
 }
 
-const art = (name: string, alt: string) => ({ src: `/demos/holiday-search/art/${name}.svg`, alt })
+// The sample loads stock photos from Lorem Picsum by id, in two sizes.
+const picsum = (id: number, alt: string) => ({
+  thumb: `https://picsum.photos/id/${id}/720/480`,
+  src: `https://picsum.photos/id/${id}/1800/1200`,
+  alt,
+})
 const CABIN = [
-  art("house-haute-lande", "The cabin from outside, in snow"),
-  art("hearth-warm", "The living room and its fire"),
-  art("table-warm", "The dining table"),
-  art("bedroom-warm", "A bedroom"),
-  art("sauna-wood", "The sauna"),
-  art("walk-snow", "A walk from the door"),
+  picsum(424, "Photo 1 of the cabin"),
+  picsum(625, "Photo 2 of the cabin"),
+  picsum(62, "Photo 3 of the cabin"),
+  picsum(17, "Photo 4 of the cabin"),
+  picsum(311, "Photo 5 of the cabin"),
+  picsum(216, "Photo 6 of the cabin"),
 ]
 const MILL = [
-  art("house-moulin", "The mill from outside"),
-  art("hearth-light", "The living room and its fire"),
-  art("table-light", "The dining table"),
-  art("walk-forest", "A walk from the door"),
+  picsum(556, "Photo 1 of the mill"),
+  picsum(225, "Photo 2 of the mill"),
+  picsum(216, "Photo 3 of the mill"),
+  picsum(76, "Photo 4 of the mill"),
 ]
 
 export default function GallerySample() {
@@ -209,7 +216,7 @@ export default function GallerySample() {
         </section>
         <section className="grid content-start gap-2">
           <h3 className="font-label">Grid</h3>
-          <Gallery images={CABIN} label="The snow cabin" className="max-w-lg" />
+          <Gallery images={CABIN} label="The cabin" className="max-w-lg" />
         </section>
       </div>
     </div>

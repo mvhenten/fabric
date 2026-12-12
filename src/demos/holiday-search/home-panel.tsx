@@ -6,7 +6,7 @@ import { cn } from "cn"
 import { Facts, Section } from "../agent-sandbox-runtime/parts"
 import { Gallery } from "../gallery"
 import { money } from "./bot"
-import { type Brief, HOMES, MEMBERS, ORIGIN, checks, nights, total, useVotes } from "./data"
+import { type Brief, HOMES, MEMBERS, ORIGIN, checks, gallery, nights, total, useVotes } from "./data"
 import { BudgetPill, CheckIcon, VoteButtons, drive } from "./parts"
 
 // A home in the right-hand panel: its pictures, price, key facts, what the bot checked
@@ -18,7 +18,7 @@ export function HomePanel({ id, brief, onClose }: { id: string; brief: Brief; on
   if (!home) return null
   return (
     <RightPanel title={home.name} description={`${home.place}, ${home.region} · on ${home.site}`} onClose={onClose}>
-      <Gallery images={home.photos} label={home.name} />
+      <Gallery images={gallery(home)} label={home.name} />
 
       <Section title="Your vote" description="The group sees your thumbs and your one favourite.">
         <VoteButtons home={home} />

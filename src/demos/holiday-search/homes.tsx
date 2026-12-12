@@ -22,7 +22,7 @@ import { cn } from "cn"
 import { navigate } from "../agent-sandbox-runtime/parts"
 import { Gallery } from "../gallery"
 import { describe, money } from "./bot"
-import { type Brief, type Facet, type Home, type HomeQuery, checks, fetchHomes, met, total, useVotes } from "./data"
+import { type Brief, type Facet, type Home, type HomeQuery, checks, fetchHomes, gallery, met, photoUrl, total, useVotes } from "./data"
 import { BudgetPill, Score, VoteButtons, drive } from "./parts"
 
 const FACETS: Array<{ facet: Facet; label: string }> = [
@@ -253,7 +253,7 @@ export function Homes({ params, brief, onPlan }: { params: URLSearchParams; brie
                               open(home.id)
                             }}
                           >
-                            <img src={home.photos[0].src} alt="" className="aspect-[3/2] w-12 rounded-md object-cover" />
+                            <img src={photoUrl(home.photos[0], 96, 64)} alt="" className="aspect-[3/2] w-12 rounded-md object-cover" />
                             {home.name}
                           </button>
                         </TableCell>
@@ -307,7 +307,7 @@ function HomeCard({ home, brief, selected, onOpen }: { home: Home; brief: Brief;
   return (
     <article className={cn("relative grid overflow-hidden rounded-lg bg-card shadow-xs", selected && "ring-2 ring-ring")}>
       <div className="relative">
-        <Gallery images={home.photos} label={home.name} layout="hero" className="z-10" />
+        <Gallery images={gallery(home)} label={home.name} layout="hero" className="z-10" />
         <span className="pointer-events-none absolute top-2 left-2 z-10 rounded-md bg-card/90 px-2 py-0.5 text-xs">{home.site}</span>
       </div>
       <div className="grid gap-2 p-4">
