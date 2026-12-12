@@ -30,7 +30,7 @@ export function Group({ brief, selected }: { brief: Brief; selected: string | nu
           <h1 className="text-base font-title">Group votes</h1>
           <p className="text-xs text-muted-foreground">
             {voted.length} of {MEMBERS.length} people have voted.{" "}
-            {youVoted ? "Thanks for voting." : "You haven't voted yet: open Homes and give a thumb up to the ones you like."}
+            {youVoted ? "Thanks for voting." : "You haven't voted yet. Open Homes and give a thumb up to the homes you like."}
           </p>
         </div>
         <ol className="grid gap-2">

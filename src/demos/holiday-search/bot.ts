@@ -141,7 +141,7 @@ export const homesFound = (brief: Brief) => {
 // The bot's reply to a step it understood, before it asks the next question.
 export function confirm(step: Step | null, brief: Brief): string {
   if (step === null) return `Done. ${homesFound(brief)} fit the search now.`
-  if (step === "wishes") return `All set. The bots searched ${SITES.length} sites and found ${homesFound(brief)} for you.`
+  if (step === "wishes") return `All set. I searched ${SITES.length} sites and found ${homesFound(brief)}.`
   return `${describe[step](brief)}. Got it.`
 }
 

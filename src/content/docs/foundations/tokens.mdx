@@ -79,19 +79,19 @@ Corner radius grows with size on a 5/7/11/15 scale. Nothing is rounder than 15px
 
 ## Themes
 
-Fabric is the default theme. Theme and mode are independent, so every theme has a light and a dark combination.
+Fabric is the default theme. Theme and mode are separate settings, so every theme has a light and a dark version.
 
 ### Normandy
 
-Normandy uses beach sand, dune grass, a steel-blue sky, the greenish-blue North Sea and a red-orange sunset.
+Normandy takes its colours from beach sand, dune grass, a steel-blue sky, the greenish-blue North Sea and a red-orange sunset.
 
-Normandy night darkens the same colours and uses a few light accents; it is not an inverse of day. Its sans-serif is Manrope Variable, served by the site from `@fontsource-variable/manrope`.
+Normandy night darkens the same colours and adds a few light accents. Its sans-serif is Manrope Variable, served by the site from `@fontsource-variable/manrope`.
 
 <ThemePalette theme="normandy" />
 
 #### Normandy contrast
 
-Every normal-text pairing meets AA at 4.5:1 or higher. These ratios use the resolved sRGB colours; base is `--fabric-bg`, card is `--fabric-surface`, and muted is `--fabric-surface2`.
+Every normal-text pairing meets AA at 4.5:1 or higher. The ratios use the resolved sRGB colours. Base is `--fabric-bg`, card is `--fabric-surface` and muted is `--fabric-surface2`.
 
 | Text | Day base | Day card | Day muted | Night base | Night card | Night muted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -105,21 +105,21 @@ Every normal-text pairing meets AA at 4.5:1 or higher. These ratios use the reso
 | Warning | 5.95:1 | 6.72:1 | 5.19:1 | 8.15:1 | 6.83:1 | 5.30:1 |
 | Danger | 5.52:1 | 6.24:1 | 4.81:1 | 7.13:1 | 5.98:1 | 4.64:1 |
 
-Text on a primary button has a ratio of **6.17:1** in Normandy day and **6.54:1** at night. Tinted accent, success, warning and danger text ranges from **5.86–6.23:1** by day and **4.65–4.78:1** at night. Danger remains a clear sunset red in both modes.
+Text on a primary button is 6.17:1 by day and 6.54:1 at night. Tinted accent, success, warning and danger text runs from 5.86:1 to 6.23:1 by day and from 4.65:1 to 4.78:1 at night. Danger is sunset red in both modes.
 
 Steel blue is chart colour 1 and the informational colour. The North Sea colour is primary, and the red-orange colour is the warm accent. Success uses dune green, warning uses dark sand, and borders and controls use the two line tokens.
 
 ### Santorini
 
-Santorini by day has whitewashed walls, cobalt church domes as primary, an Aegean blue for information and dark volcanic rock for text. Bougainvillea magenta is the warm accent, used sparingly. A golden-orange sunset marks warnings, and the iron-oxide brick red of the red beach marks danger.
+Santorini day has whitewashed surfaces and volcanic brown-black text. Cobalt blue is primary and Aegean blue is the informational colour. Bougainvillea magenta is the warm accent, used sparingly. Golden orange marks warnings and brick red marks danger.
 
-Santorini night is the same place after dark, not an inverse of day. The caldera sits under a navy sky above a near-black sea. Lamp-lit houses give a warm yellow accent, the domes turn a soft night blue, and the brick red stays the danger colour. Its sans-serif is Figtree Variable, served by the site from `@fontsource-variable/figtree`.
+Santorini night uses navy surfaces and cream text. The warm accent turns lamp yellow, primary turns a soft blue, and danger stays brick red. Its sans-serif is Figtree Variable, served by the site from `@fontsource-variable/figtree`.
 
 <ThemePalette theme="santorini" />
 
 #### Santorini contrast
 
-Every normal-text pairing meets AA at 4.5:1 or higher, with the same surfaces as Normandy.
+Every normal-text pairing meets AA at 4.5:1 or higher, on the same three surfaces as Normandy.
 
 | Text | Day base | Day card | Day muted | Night base | Night card | Night muted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -133,9 +133,9 @@ Every normal-text pairing meets AA at 4.5:1 or higher, with the same surfaces as
 | Warning | 6.22:1 | 6.80:1 | 5.51:1 | 8.99:1 | 7.93:1 | 6.69:1 |
 | Danger | 6.19:1 | 6.77:1 | 5.48:1 | 8.46:1 | 7.47:1 | 6.30:1 |
 
-Text on a primary button has a ratio of **7.76:1** in Santorini day and **8.94:1** at night. Tinted accent, success, warning and danger text ranges from **5.20–5.41:1** by day and **4.66–5.62:1** at night.
+Text on a primary button is 7.76:1 by day and 8.94:1 at night. Tinted accent, success, warning and danger text runs from 5.20:1 to 5.41:1 by day and from 4.66:1 to 5.62:1 at night.
 
-Aegean blue is chart colour 1 and the informational colour, and brick red is chart colour 2. Success uses a caper green. Borders and controls use the two line tokens.
+Aegean blue is chart colour 1 and the informational colour. Brick red is chart colour 2. Success is caper green. Borders and controls use the two line tokens.
 
 ### Add a theme
 
@@ -144,4 +144,4 @@ Aegean blue is chart colour 1 and the informational colour, and brick red is cha
 3. For a different sans-serif, install its Fontsource package in both packages and import it in `src/styles/global.css` and `starter-kit/src/index.css`. Set `--font-sans` only in the new theme block.
 4. Check every text role on all three surfaces in both modes, text on primary, and tinted statuses. Keep the lowest ratio at 4.5:1 or higher.
 
-A `dark` class or a `data-theme="dark"` attribute on `<html>` turns on dark mode independently of `data-color-theme`. The starter kit keeps the reader's System, Light or Dark mode in the browser. When the system asks for reduced motion, the tokens file turns animations and transitions off.
+A `dark` class or a `data-theme="dark"` attribute on `<html>` turns on dark mode, whatever `data-color-theme` says. The starter kit keeps the reader's System, Light or Dark mode in the browser. When the system asks for reduced motion, the tokens file turns animations and transitions off.
