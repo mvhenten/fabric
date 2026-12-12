@@ -37,7 +37,7 @@ export function Settings({ search }: { search: string }) {
     {
       category: "Appearance",
       label: "Theme",
-      help: "Fabric or Normandy, independent of the light or dark mode.",
+      help: "Fabric, Normandy or Santorini, independent of the light or dark mode.",
       control: (
         <Choice
           id="color-theme"

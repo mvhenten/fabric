@@ -4,6 +4,7 @@ export type ThemeChoice = "system" | "light" | "dark"
 export const COLOR_THEMES = [
   { value: "fabric", label: "Fabric" },
   { value: "normandy", label: "Normandy" },
+  { value: "santorini", label: "Santorini" },
 ] as const
 export type ColorTheme = (typeof COLOR_THEMES)[number]["value"]
 

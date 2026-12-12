@@ -162,6 +162,80 @@
   --fabric-scrim: rgb(10 18 14 / 42%);
 }
 
+/* Santorini keeps the same roles in both modes. Day is whitewash, cobalt and
+   volcanic rock; night is the caldera under a navy sky with lamp-lit houses. The
+   iron-oxide brick red is danger in both. */
+:root[data-color-theme="santorini"],
+[data-color-theme="santorini"] {
+  color-scheme: light;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --fabric-bg: #f2f5f8;
+  --fabric-surface: #ffffff;
+  --fabric-surface2: #e2e8ee;
+  --fabric-ink: #2b2522;
+  --fabric-dim: #544c47;
+  --fabric-faint: #5e5650;
+  --fabric-line: #d6dde4;
+  --fabric-line2: #aeb8c3;
+  --fabric-accent: #a3236f;
+  --fabric-on-accent: #ffffff;
+  --fabric-live: #2b6a46;
+  --fabric-good: #2b6a46;
+  --fabric-warn: #8a4b00;
+  --fabric-bad: #a3361d;
+  --fabric-grid: #e1e7ed;
+  --fabric-axis: #a7b1bc;
+  --fabric-chart-1: #1c6a99;
+  --fabric-chart-2: #b0452a;
+  --fabric-chart-3: #2e7a68;
+  --fabric-chart-4: #b97412;
+  --fabric-chart-5: #a8327a;
+  --fabric-chart-6: #3459ad;
+  --fabric-chart-7: #6d6560;
+  --fabric-chart-8: #3f8fb8;
+  --fabric-primary: #1f4fa3;
+  --fabric-tint: 15%;
+  --fabric-tint-soft: 6%;
+  --fabric-deep: 78%;
+  --fabric-scrim: rgb(43 37 34 / 12%);
+}
+
+:root[data-color-theme="santorini"].dark,
+:root[data-color-theme="santorini"][data-theme="dark"],
+[data-color-theme="santorini"].dark,
+[data-color-theme="santorini"][data-theme="dark"] {
+  color-scheme: dark;
+  --fabric-bg: #0f1526;
+  --fabric-surface: #182136;
+  --fabric-surface2: #232e47;
+  --fabric-ink: #f2e9d6;
+  --fabric-dim: #c6bea9;
+  --fabric-faint: #b9b2a1;
+  --fabric-line: #27324b;
+  --fabric-line2: #4a5874;
+  --fabric-accent: #f2c76a;
+  --fabric-on-accent: #0f1526;
+  --fabric-live: #8fcf9f;
+  --fabric-good: #8fcf9f;
+  --fabric-warn: #f2a65e;
+  --fabric-bad: #f49a80;
+  --fabric-grid: #1e2840;
+  --fabric-axis: #4a5874;
+  --fabric-chart-1: #7fb6dc;
+  --fabric-chart-2: #e8876d;
+  --fabric-chart-3: #7cc2ae;
+  --fabric-chart-4: #f2c76a;
+  --fabric-chart-5: #dd8cc2;
+  --fabric-chart-6: #9db6ec;
+  --fabric-chart-7: #bdb3a3;
+  --fabric-chart-8: #5fb0c9;
+  --fabric-primary: #9db6ec;
+  --fabric-tint: 24%;
+  --fabric-tint-soft: 9%;
+  --fabric-deep: 60%;
+  --fabric-scrim: rgb(4 8 18 / 50%);
+}
+
 /* 2. shadcn/ui's semantic variables, named from the palette. */
 :root {
   --background: var(--fabric-bg);
