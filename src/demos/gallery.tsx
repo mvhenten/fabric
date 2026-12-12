@@ -98,12 +98,15 @@ export function GalleryViewer({
     if (from.axis === "x") setDrag({ x: dx, y: 0 })
     if (from.axis === "y") setDrag({ x: 0, y: Math.max(0, dy) })
   }
-  const up = () => {
-    const axis = start.current?.axis
-    if (axis === "x" && Math.abs(drag.x) > 60) go(shown - Math.sign(drag.x))
-    if (axis === "y" && drag.y > 100) onIndexChange(null)
+  const up = (event: PointerEvent) => {
+    const from = start.current
     start.current = null
     setDrag({ x: 0, y: 0 })
+    if (!from || event.type === "pointercancel") return
+    const dx = event.clientX - from.x
+    const dy = event.clientY - from.y
+    if (from.axis === "x" && Math.abs(dx) > 60) go(shown - Math.sign(dx))
+    if (from.axis === "y" && dy > 100) onIndexChange(null)
   }
   const dragging = drag.x !== 0 || drag.y !== 0
 
