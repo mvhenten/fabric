@@ -20,8 +20,9 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "cn"
 
 import { navigate } from "../agent-sandbox-runtime/parts"
+import { Gallery } from "../gallery"
 import { describe, money } from "./bot"
-import { type Brief, type Facet, type Home, type HomeQuery, checks, fetchHomes, met, photoUrl, total, useVotes } from "./data"
+import { type Brief, type Facet, type Home, type HomeQuery, checks, fetchHomes, met, total, useVotes } from "./data"
 import { BudgetPill, Score, VoteButtons, drive } from "./parts"
 
 const FACETS: Array<{ facet: Facet; label: string }> = [
@@ -252,7 +253,7 @@ export function Homes({ params, brief, onPlan }: { params: URLSearchParams; brie
                               open(home.id)
                             }}
                           >
-                            <img src={photoUrl(home.photos[0])} alt="" className="aspect-[3/2] w-12 rounded object-cover" />
+                            <img src={home.photos[0].src} alt="" className="aspect-[3/2] w-12 rounded-md object-cover" />
                             {home.name}
                           </button>
                         </TableCell>
@@ -299,14 +300,15 @@ export function Homes({ params, brief, onPlan }: { params: URLSearchParams; brie
 }
 
 // One home as a card. Every card shows the same fields in the same place. The whole card
-// opens the home; the vote buttons sit above that and vote without opening it.
+// opens the home; the picture and the vote buttons sit above that, so the picture opens
+// the full-screen gallery and the buttons vote without opening the home.
 function HomeCard({ home, brief, selected, onOpen }: { home: Home; brief: Brief; selected: boolean; onOpen: () => void }) {
   const wishes = checks(home, brief)
   return (
     <article className={cn("relative grid overflow-hidden rounded-lg bg-card shadow-xs", selected && "ring-2 ring-ring")}>
       <div className="relative">
-        <img src={photoUrl(home.photos[0])} alt="" loading="lazy" className="aspect-[3/2] w-full object-cover" />
-        <span className="absolute top-2 left-2 rounded-md bg-card/90 px-2 py-0.5 text-xs">{home.site}</span>
+        <Gallery images={home.photos} label={home.name} layout="hero" className="z-10" />
+        <span className="pointer-events-none absolute top-2 left-2 z-10 rounded-md bg-card/90 px-2 py-0.5 text-xs">{home.site}</span>
       </div>
       <div className="grid gap-2 p-4">
         <div>

@@ -8,7 +8,7 @@ import { cn } from "cn"
 
 import { Section, navigate } from "../agent-sandbox-runtime/parts"
 import { listAnd, money } from "./bot"
-import { type Brief, HOMES, MEMBERS, YOU, found, photoUrl, score, total, useVotes } from "./data"
+import { type Brief, HOMES, MEMBERS, YOU, found, score, total, useVotes } from "./data"
 import { VoteButtons } from "./parts"
 
 // The Group section: the homes the group voted on, best first, who voted which way and
@@ -44,7 +44,7 @@ export function Group({ brief, selected }: { brief: Brief; selected: string | nu
                 className={cn("relative flex items-center gap-3 rounded-lg bg-card p-3 shadow-xs", home.id === selected && "ring-2 ring-ring")}
               >
                 <span className="w-5 text-right text-sm text-faint tabular-nums">{i + 1}</span>
-                <img src={photoUrl(home.photos[0])} alt="" className="hidden aspect-[3/2] w-20 rounded-md object-cover @md:block" />
+                <img src={home.photos[0].src} alt="" className="hidden aspect-[3/2] w-20 rounded-md object-cover @md:block" />
                 <div className="grid min-w-0 flex-1 gap-0.5">
                   <button
                     type="button"

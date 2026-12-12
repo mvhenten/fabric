@@ -49,7 +49,7 @@ An edit saves the smallest piece of data it can. A non-destructive edit, such as
 
 ### 5. No blocking overlays for normal work
 
-We never show or edit data in modals, blocking overlays or full-screen views. Wizards, delete confirmations and phone sheets are the only exceptions.
+We never show or edit data in modals, blocking overlays or full-screen views. Wizards, delete confirmations, phone sheets and the [image gallery](/components/gallery/) viewer are the only exceptions.
 
 ### 6. Complex flows are wizards
 
