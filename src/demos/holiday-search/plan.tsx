@@ -68,8 +68,12 @@ export function Plan({
   const latest = useRef(chat)
   latest.current = chat
   const input = useRef<HTMLTextAreaElement>(null)
+  // After the bot answers, the cursor goes back to the message box; never on first load,
+  // where it would open the keyboard on a phone.
+  const answered = useRef(false)
   useEffect(() => {
-    if (!thinking) input.current?.focus({ preventScroll: true })
+    if (thinking) answered.current = true
+    else if (answered.current) input.current?.focus({ preventScroll: true })
   }, [thinking])
 
   const last = chat.turns.at(-1)

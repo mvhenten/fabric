@@ -102,7 +102,7 @@ export const HOMES: Home[] = [
     region: "Ardennes",
     site: "Ardennes-Étape",
     photos: [206, 635, 128],
-    night: 540,
+    night: 530,
     cleaning: 180,
     sleeps: 12,
     bedrooms: 6,

@@ -74,7 +74,7 @@ export function BudgetPill({ home, brief }: { home: Home; brief: Brief }) {
         gap >= 0 ? "[--c:var(--fabric-good)]" : "[--c:var(--fabric-warn)]"
       )}
     >
-      {gap >= 0 ? `${money(gap)} under budget` : `${money(-gap)} over budget`}
+      {gap === 0 ? "Right on budget" : gap > 0 ? `${money(gap)} under budget` : `${money(-gap)} over budget`}
     </span>
   )
 }
