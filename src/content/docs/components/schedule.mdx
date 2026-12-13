@@ -1,0 +1,42 @@
+---
+title: "Schedule"
+description: "Picking when something runs: repeating as a cron expression in a named time zone, or once at a date and time, always read back in plain words."
+sidebar:
+  order: 20
+---
+import Sample from "../../../components/Sample.astro";
+import Schedule from "../../../demos/schedule";
+
+<Sample file="schedule"><Schedule client:only="react" /></Sample>
+
+Pick Custom expression and change a field, then switch the time zone and watch the next runs move.
+
+**Use it** wherever users set when a job, report or reminder runs.
+**Don't use it** for a date that is not a run time, such as a due date. That is a plain date field.
+
+## How it works
+
+- Two modes: Repeating and Once.
+- Repeating offers presets, such as every hour, every weekday at a time and every Monday, plus a custom expression. A preset with a time shows a time field.
+- Custom expression starts from the preset it replaces, so users edit rather than type from nothing.
+- Repeating always reads the expression back in plain words, with the expression itself and the next five runs in the chosen time zone.
+- Once shows a date and a time. Days before today are disabled, and a time that has passed says so.
+- The time zone picker searches by city or region and shows each zone's current offset, such as GMT+1. It starts on the user's own zone.
+- When the chosen zone is not the user's own, Once also shows the run in the user's time.
+- On phones every picker opens as a [sheet](/rules/phones-and-tablets/#phones).
+
+## Do
+
+- Store the cron expression and the zone's name, such as Europe/Amsterdam, never a UTC offset. An offset breaks when daylight saving starts or ends.
+- Say what is wrong with an expression in one sentence, with an example of one that works.
+
+## Don't
+
+- Show an expression without its plain-words read-back.
+
+## Built with
+
+- shadcn/ui's [Select](https://ui.shadcn.com/docs/components/base/select), [Combobox](https://ui.shadcn.com/docs/components/base/combobox) for the time zone search, and the [date picker](https://ui.shadcn.com/docs/components/base/date-picker) pattern: a Calendar in a Popover beside a time input.
+- [cronstrue](https://github.com/bradymholt/cRonstrue) reads the expression back in plain words.
+- [cron-parser](https://github.com/harrisiirak/cron-parser) checks the expression and works out the next runs in the time zone.
+- The zones come from the browser, through `Intl.supportedValuesOf("timeZone")`.
