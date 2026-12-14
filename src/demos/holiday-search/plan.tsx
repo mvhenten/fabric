@@ -142,7 +142,10 @@ export function Plan({
                         </Bubble>
                         {turn.done && turn.id === last?.id && (
                           <div className="flex flex-wrap gap-2">
-                            <Button size="sm" onClick={onShowHomes}>
+                            <Button
+                              size="sm"
+                              onClick={found(brief).length > 0 ? onShowHomes : () => input.current?.focus({ preventScroll: true })}
+                            >
                               {found(brief).length > 0 ? "View homes" : "Review search"}
                             </Button>
                           </div>

@@ -12,7 +12,7 @@ import ThemePalette from "../../../components/ThemePalette.astro";
 
 Switch the site's mode in the header to see both palettes.
 
-The tokens live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css), which this site and every new project import. Fabric and the starter kit share `starter-kit/src/styles/tokens.css`.
+Fabric and the starter kit share `starter-kit/src/styles/tokens.css`.
 
 The file has three parts. The palette holds Fabric's colours, prefixed `--fabric-` to keep them apart from shadcn/ui's names. shadcn/ui's semantic variables (`--background`, `--primary`, `--border` and the rest) point at the palette, so every shadcn/ui component takes on the look as it comes. A Tailwind `@theme` turns both into utilities such as `bg-card`, `text-faint` and `shadow-soft`.
 

@@ -109,7 +109,7 @@ function Share() {
   return (
     <Section title="Share the Homes view" description="This link opens Homes with the default search.">
       <div className="flex gap-2">
-        <Input readOnly aria-label="Link to the search" value={link} onFocus={(event) => event.target.select()} />
+        <Input readOnly aria-label="Link to the Homes view" value={link} onFocus={(event) => event.target.select()} />
         <Button
           variant="secondary"
           onClick={async () => {
