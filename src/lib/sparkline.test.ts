@@ -36,7 +36,7 @@ test("sparklineSegments breaks the line at missing values", () => {
   assert.deepEqual(sparklineSegments([1, null, 2, undefined, Number.NaN, 3], 40, 10, 0), [
     [[0, 10]],
     [[16, 5]],
-    [[32, 0]],
+    [[40, 0]],
   ])
 })
 
