@@ -1,0 +1,36 @@
+---
+title: "Sparkline"
+description: "A tiny inline trend line with no axes, for a table cell or a tile: an array of numbers in, a small SVG line out, and the trend stated in words."
+sidebar:
+  order: 21
+---
+import Sample from "../../../components/Sample.astro";
+import Sparkline from "../../../demos/sparkline";
+
+<Sample file="sparkline"><Sparkline client:only="react" /></Sample>
+
+A sparkline shows direction at a glance: one line, no axes, no legend. It sits beside a number on a [dashboard tile](/components/dashboard-tiles/) or in a cell of a [table](/components/table-view/).
+
+**Use it** where a full chart is too much, but the direction of a series matters: next to a key figure, or as a column in a table.
+**Don't use it** where the exact values matter. Those belong in a number, or in a full chart with axes.
+
+## How it works
+
+- An array of numbers goes in, a small SVG line comes out. The line stretches to its container, so the parent sets the size, such as `h-10 w-full` on a tile or `h-6 w-28` in a table cell.
+- The line is decorative on its own, so the component also states the trend in words — "Up from 3 to 9", "Down from 9 to 3", "Steady at 7" — as its accessible name. Show the same words beside the line where sighted users benefit too.
+- Missing values (`null`, `undefined`, `NaN`) leave a gap in the line. A single data point draws a dot and reads "One data point". No data reads "No data".
+- The line colour comes from the [tokens](/foundations/tokens/#colour): `--fabric-accent` by default, any token or chart colour to override.
+
+```tsx
+<Sparkline data={[12, 18, 15, 22, 19]} className="h-10 w-full" />
+```
+
+## Do
+
+- Give every sparkline its trend in words, at least as the accessible name, because the line alone says nothing to a screen reader.
+- Keep the data short — a sparkline is a glance, not a chart.
+
+## Don't
+
+- Draw axes, grid lines or tooltips on it. That is a chart, and [dashboard tiles](/components/dashboard-tiles/) have those.
+- Use it for one value that never changes; a number says that better.
