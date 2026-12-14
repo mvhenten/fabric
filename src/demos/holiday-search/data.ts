@@ -449,13 +449,11 @@ export const HOMES: Home[] = [
 
 export const SITES = [...new Set(HOMES.map((home) => home.site))].sort()
 
-// The photos are Lorem Picsum stock, loaded at the size each place needs: a small
-// thumbnail, a card or panel image, and a large one for the full-screen viewer.
-export const photoUrl = (id: number, width: number, height: number) => `https://picsum.photos/id/${id}/${width}/${height}`
+// The listing photos ship with Fabric, one bundled file per photo under /images/homes.
+export const photoUrl = (id: number) => `/images/homes/${id}.jpg`
 export const gallery = (home: Home) =>
   home.photos.map((id, i) => ({
-    thumb: photoUrl(id, 720, 480),
-    src: photoUrl(id, 1800, 1200),
+    src: photoUrl(id),
     alt: `${home.name}, photo ${i + 1} of ${home.photos.length}`,
   }))
 

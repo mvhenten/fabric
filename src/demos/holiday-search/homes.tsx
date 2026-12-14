@@ -253,7 +253,7 @@ export function Homes({ params, brief, onPlan }: { params: URLSearchParams; brie
                               open(home.id)
                             }}
                           >
-                            <img src={photoUrl(home.photos[0], 96, 64)} alt="" className="aspect-[3/2] w-12 rounded-md object-cover" />
+                            <img src={photoUrl(home.photos[0])} alt="" className="aspect-[3/2] w-12 rounded-md object-cover" />
                             {home.name}
                           </button>
                         </TableCell>

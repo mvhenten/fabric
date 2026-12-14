@@ -31,7 +31,7 @@ const P = {
   tom: { name: "Tom Becker", email: "tom.becker@greenfield.example" },
   ines: { name: "Inês Costa", email: "ines@studio-costa.example" },
   billing: { name: "Northwind Billing", email: "billing@northwind.example" },
-  github: { name: "GitHub", email: "notifications@github.example" },
+  github: { name: "Repository updates", email: "notifications@northwind.example" },
   hr: { name: "People Team", email: "people@northwind.example" },
   eva: { name: "Eva de Vries", email: "eva.devries@mail.example" },
   karim: { name: "Karim Benali", email: "karim@harbourlogistics.example" },

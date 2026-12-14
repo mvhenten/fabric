@@ -7,7 +7,7 @@ sidebar:
 
 These tenets, rules, layouts and components apply to every UI we build on shadcn/ui and Tailwind.
 
-[App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/), [Inline documentation](/rules/inline-documentation/), [Collapsible, resizable panes](/rules/resizable-panes/), [No decorative separators](/rules/no-decorative-separators/), [Full-height sidebar](/rules/sidebar-owns-left-edge/) and the component pages hold the details.
+[App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages hold the details.
 
 ## Guiding principle
 
@@ -97,6 +97,8 @@ Every UI has a light mode and a dark mode at least.
 - We never show alarming errors while the user is still filling in the form.
 - Submit validates on the client first for fast feedback, then on the server.
 - A field error is one sentence, with an example of valid input.
+
+See [Inline documentation](/rules/inline-documentation/).
 
 ### 12. Waiting has four limits
 

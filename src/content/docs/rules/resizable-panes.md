@@ -1,6 +1,6 @@
 ---
 title: "Collapsible, resizable panes"
-description: "Every sidebar, section list and right-hand panel collapses with one toggle and resizes by dragging its edge; each viewer's width and collapsed state persist."
+description: "Every sidebar, section list and right-hand panel collapses with one toggle and resizes by dragging its edge; each user's width and collapsed state persist."
 sidebar:
   order: 5
 ---
