@@ -1,0 +1,38 @@
+---
+title: "Copy value"
+description: "Copying a value to the clipboard: a button that copies and confirms in place, and a list of name and value pairs where each value can be copied, such as tokens, commands and IDs."
+sidebar:
+  order: 22
+---
+import Sample from "../../../components/Sample.astro";
+import CopyValue from "../../../demos/copy-value";
+
+<Sample file="copy-value"><CopyValue client:only="react" /></Sample>
+
+Click a copy button and it confirms in place, with a check, for a moment. No toast, no banner.
+
+**Use it** for tokens, commands, IDs and other short values the user needs to paste elsewhere.
+**Don't use it** for long text. Copy a link or a whole document instead.
+
+## How it works
+
+- `CopyButton` copies its value and confirms in place: the icon becomes a check and the label reads "Copied" for two seconds. The confirmation is the button itself, never a success message elsewhere (see [Errors and saving](/components/errors-and-saving/)).
+- The button's accessible name is "Copy" plus the value's name, such as "Copy API token". The confirmation is announced through a polite live region, and a tooltip repeats it for sighted users.
+- `CopyValues` is a list of name and value pairs, each with its own copy button. Long values wrap in a monospace face instead of running off the edge.
+- When the clipboard is unavailable, for example on a page that is not served over HTTPS, the button says so and the value stays there to select and copy by hand.
+- On a phone the list stacks: the name above, the value and its copy button below.
+
+## Do
+
+- Give every copy button a name that says what is copied: "Copy invite code", never just "Copy".
+- Keep the copied value visible next to the button, so the fallback is a manual select and copy.
+
+## Don't
+
+- Confirm a copy with a toast or a banner. The button itself is the confirmation.
+- Truncate a value without a way to see or copy all of it.
+
+## Built with
+
+- shadcn/ui's [Button](https://ui.shadcn.com/docs/components/base/button) and [Tooltip](https://ui.shadcn.com/docs/components/base/tooltip).
+- The browser's Clipboard API, with a hidden-textarea `document.execCommand("copy")` fallback when the API is unavailable.
