@@ -28,7 +28,6 @@ The sidebar, a list and the selected item side by side.
 **Don't use it** when users compare many columns across items (use Table), or when items move through stages (use Board).
 
 Do:
-- Keep the list and the selected item on one page when the screen allows.
 - On a phone, show the list alone and open the item as its own page.
 - Mark the selected item in the list.
 
@@ -40,7 +39,7 @@ Don't:
 A collapsible filter panel on the left and a large table on the right.
 
 **Use it** for large data sets that users search, filter, sort and compare.
-**Don't use it** for fewer than 10 items (use a sorted list or Cards), or for work that moves through stages (use Board).
+For fewer than 10 items, keep sorting and omit the filter panel. Use Board for work that moves through stages.
 
 Do:
 - Show active filters, with a way to clear them.
@@ -88,8 +87,6 @@ One item at full width, such as a project, reached from a list or cards of its k
 **Use it** when an item is too complex for the right-hand panel, such as a project with its own board or table of tasks.
 **Don't use it** when the item fits in the right-hand panel, or when users move between items quickly (use Three-column).
 
-A detail page has three parts, and every detail page lays them out the same way.
-
 The **title bar** runs the width of the page, at the top of the content. On its left is the page title, with the breadcrumbs directly under it. Users reach a detail page from a list or cards, and the breadcrumbs lead back there. The page's views, such as Board, List, Gantt and Calendar, sit in the title bar next to the title. On its right is a smaller button that repeats the app's big call to action, such as "New task", and a menu button (⋯) for advanced actions. The big call to action itself stays in the top bar (see [App shell](/components/app-shell/#top-bar)).
 
 The **view header** sits directly above the board, list or table. On its left are the counts and stats, such as "26 tasks", then the view's own search, such as "Search tasks", then the Filters toggle. This search looks only through the view under it. The top bar search stays app-wide.
@@ -99,7 +96,6 @@ The **filter sidebar** starts level with the view header and runs the height of 
 On a phone the title bar is one compact line with the title and the menu, and the views move to the line under it. Breadcrumbs and the small call to action are hidden. The call to action sits in the tab bar (see [Phones and tablets](/rules/phones-and-tablets/)). Open filters take the place of the view.
 
 Do:
-- Use the views when the item has several ways to look at the same data.
 - Keep the search and the filters when users switch views.
 
 Don't:

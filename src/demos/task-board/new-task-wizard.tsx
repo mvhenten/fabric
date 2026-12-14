@@ -15,7 +15,7 @@ type Draft = { title: string; description: string; assignee: string; priority: s
 
 const STEPS = [
   { title: "Task", description: "Say what needs doing.", optional: false },
-  { title: "People", description: "Pick who does it and how urgent it is.", optional: false },
+  { title: "Assignee and priority", description: "Pick who does it and how urgent it is.", optional: false },
   { title: "Dates", description: "Plan when the work starts and ends.", optional: false },
   { title: "Review", description: "Check every choice, then create the task.", optional: false },
 ] as const

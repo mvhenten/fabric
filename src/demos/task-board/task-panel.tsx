@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { RightPanel } from "../right-hand-panel"
 import { PEOPLE, PRIORITIES, STAGES, type Task, formatDate } from "./data"
 
-// One section of the panel: a title, a one-line description and its own edit button.
+// One section of the panel: a title, an optional one-line description and its own edit button.
 // It opens read-only; in edit mode each field saves on its own.
 function Section({
   title,
@@ -21,7 +21,7 @@ function Section({
   edit,
 }: {
   title: string
-  description: string
+  description?: string
   view: ReactNode
   edit: ReactNode
 }) {
@@ -31,7 +31,7 @@ function Section({
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="font-label">{title}</h3>
-          <p className="text-xs text-faint">{description}</p>
+          {description && <p className="text-xs text-faint">{description}</p>}
         </div>
         <Button variant="secondary" size="sm" onClick={() => setEditing(!editing)}>
           {editing ? "Done" : <><PencilIcon /> Edit</>}
@@ -126,7 +126,6 @@ export function TaskPanel({ task, onSave, onClose }: { task: Task; onSave: (patc
       <Section
         key={`about-${task.id}`}
         title="About"
-        description="What the task is for."
         view={
           <>
             <Row name="Title">{task.title}</Row>
@@ -153,7 +152,6 @@ export function TaskPanel({ task, onSave, onClose }: { task: Task; onSave: (patc
       <Section
         key={`status-${task.id}`}
         title="Status"
-        description="Where the task stands and who does it."
         view={
           <>
             <Row name="Stage">{task.stage}</Row>
@@ -172,7 +170,6 @@ export function TaskPanel({ task, onSave, onClose }: { task: Task; onSave: (patc
       <Section
         key={`schedule-${task.id}`}
         title="Schedule"
-        description="When the work happens and how far along it is."
         view={
           <>
             <Row name="Start">{formatDate(task.start)}</Row>

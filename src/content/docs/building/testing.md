@@ -5,18 +5,14 @@ sidebar:
   order: 2
 ---
 
-We use Node.js's built-in test runner, not Vitest. We use two tools:
-
-- **`node:test`** for logic: formatting, parsing, selection rules, query keys, anything in a plain `.ts` file.
+- Use `node:test` for logic in plain `.ts` files, such as formatting, parsing, selection and query keys. Keep this logic outside React components.
 - **Playwright** for browser behaviour: the shell, panels, forms, drag and drop, themes, phone layouts.
 
 The [starter kit](/building/starter-kit/) ships with both set up.
 
 ## What node:test does with TypeScript
 
-Node strips the types from a `.ts` file and runs it, with no build step or loader. This is on by default from Node 22.18 and 23.6. The checks below ran on Node 26.13.1.
-
-So:
+Node strips the types from a `.ts` file and runs it, with no build step or loader. This is on by default from Node 22.18 and 23.6.
 
 - Import with the real extension: `import { describeChange } from "./format.ts"`. Vite reads these imports too, so app code and tests share them. Set `allowImportingTsExtensions` in `tsconfig.json`.
 - Only erasable syntax works. Enums, namespaces and constructor parameter properties fail. Set `erasableSyntaxOnly` so the type checker catches them first.
@@ -46,11 +42,7 @@ TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".tsx"
 
 Node has no DOM either: no `document` and no `window`.
 
-We checked that both can be added. A loader such as `tsx` compiles JSX (`node --import tsx --test`). `@happy-dom/global-registrator` puts a fake DOM on the global object. Register it before React DOM loads, then import React DOM and Testing Library with `await import()`. A render-and-find test with `@testing-library/react` then passes.
-
 We still don't test components that way. A fake DOM has no layout, so sizes and positions read as zero. It has no real pointer events, so drag and drop (ReUI's board and Gantt) and Base UI's positioned popups act differently than in a browser. It skips Tailwind's CSS, media queries and container queries, so it can't see the phone layout or the dark theme. Only a browser shows the behaviours that break.
-
-So keep logic in `.ts` files, out of components, and test it with node:test. Test what the user sees and does in a real browser, with Playwright.
 
 ## Playwright
 
@@ -70,7 +62,7 @@ export default defineConfig({
 })
 ```
 
-Find elements by role and accessible name, as a person and a screen reader do. That checks accessibility too:
+Find controls by role and accessible name so the test verifies the control can be found by the name users hear:
 
 ```ts
 test("the search lives in the link, and an item opens in the right-hand panel", async ({ page }) => {
@@ -81,8 +73,6 @@ test("the search lives in the link, and an item opens in the right-hand panel", 
   await expect(page.getByRole("complementary", { name: "Search cleanup" })).toBeVisible()
 })
 ```
-
-Playwright's component testing is still experimental and brings its own build. Tests against the running app cover the same ground.
 
 ## Commands
 

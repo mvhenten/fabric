@@ -61,7 +61,7 @@ export function Projects() {
       )}
       {open && (
         <RightPanel title={open.name} description={`Owned by ${open.owner}`} onClose={() => setOpen(null)}>
-          <p className="text-sm text-muted-foreground">Show the project's sections here, each with its own edit button.</p>
+          <p className="text-sm text-muted-foreground">Status: {open.status}</p>
         </RightPanel>
       )}
     </>

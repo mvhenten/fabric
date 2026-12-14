@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "> A design system: design tokens, UI rules, a page per component with a live sample, the preferred stack, testing, and a starter kit.",
     "",
-    "Every page below is plain markdown. Read only the pages the task needs. Every HTML page on the site has its markdown at the same path with .md added, and a page's markdown includes the source of its live sample.",
+    "Open the Markdown links for the docs you need. Component pages include their sample code. Open the Demos links to try the apps in a browser.",
     "",
   ];
   for (const [key, label] of SECTIONS) {

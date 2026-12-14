@@ -21,7 +21,7 @@ Node 22.18 or later runs the `.ts` tests without a build step.
 
 ## What's where
 
-- `src/styles/tokens.css`: the Fabric design tokens. Keep it in step with the copy in the design system.
+- `src/styles/tokens.css` contains the Fabric design tokens. After copying the starter kit into a new project, sync that file when Fabric's tokens change.
 - `src/components/shell.tsx`: the app shell. Add top-level sections to `SECTIONS`.
 - `src/components/right-panel.tsx`: the right-hand panel.
 - `src/router.tsx`: the routes.

@@ -42,7 +42,7 @@ export default function WizardSample() {
   if (created)
     return (
       <div className="grid min-h-[480px] place-content-center gap-3 p-6 text-center">
-        <p>Project created. It now shows in your project list.</p>
+        <p>End of the wizard demo.</p>
         <Button variant="secondary" onClick={() => setCreated(false)}>
           Create another project
         </Button>
@@ -113,7 +113,7 @@ export default function WizardSample() {
               <Field data-invalid={stepHasErrors(0) && !!errors.repository}>
                 <FieldLabel htmlFor="wizard-repo">Repository</FieldLabel>
                 <Input id="wizard-repo" placeholder="owner/name" value={draft.repository} onChange={set("repository")} />
-                <FieldDescription>The GitHub owner and repository name.</FieldDescription>
+                <FieldDescription>Use `owner/repository`, for example `acme/website`.</FieldDescription>
                 {stepHasErrors(0) && <FieldError>{errors.repository}</FieldError>}
               </Field>
               <Field>

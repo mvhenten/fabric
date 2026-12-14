@@ -9,16 +9,15 @@ import Selection from "../../../demos/selection";
 
 <Sample file="selection"><Selection client:only="react" /></Sample>
 
-Click a card, then shift-click another. Delete asks you to type the count first.
+Select two cards, choose Delete and type `delete 2` to confirm.
 
 **Use it** in card grids and tables where users act on several items at once.
-**Don't use it** where users only ever act on one item.
 
 ## How it works
 
 - Selectable cards and rows get a checkbox.
 - The top of the list has Select all and Select none.
-- Shift-click selects a range, and Command-click adds or removes one item.
+- Shift-click selects a range. Command-click or Ctrl-click toggles one item.
 - While items are selected, the bulk action bar takes the place of the search, sort and filter bar. Clearing the selection brings it back.
 
 ## Do

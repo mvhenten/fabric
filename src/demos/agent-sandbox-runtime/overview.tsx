@@ -52,14 +52,14 @@ export function Overview({ onHelp }: { onHelp: () => void }) {
             <p className="text-3xl font-title tabular-nums">{percent(capacity ? used / capacity : 0)}</p>
           )}
           <p className="text-xs text-muted-foreground">
-            {number(used)} of {number(capacity)} slots on hosts that take new boxes
+            {number(used)} occupied slots across all hosts. Online hosts have {number(capacity)} slots in total.
           </p>
         </Tile>
         <Tile label="Failed boxes" onOpen={() => go({ section: "boxes", state: "Failed" })}>
           <p className="text-3xl font-title text-destructive tabular-nums">{number(failed)}</p>
           <p className="text-xs text-muted-foreground">Each can restore its last snapshot</p>
         </Tile>
-        <Tile label="Hosts that need a look" onOpen={() => go({ section: "hosts", host: trouble[0]?.id ?? null })}>
+        <Tile label="Draining or unreachable hosts" onOpen={() => go({ section: "hosts", host: trouble[0]?.id ?? null })}>
           <p className="text-3xl font-title tabular-nums">{hosts.isPending ? "…" : number(trouble.length)}</p>
           <div className="flex flex-wrap gap-1">
             {trouble.map((h) => (

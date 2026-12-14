@@ -128,7 +128,7 @@ h1#_top {
   :root[data-sidebar="collapsed"] .sidebar-content {
     padding-inline: 0.75rem;
   }
-  /* See The sidebar owns the left edge. */
+  /* See Full-height sidebar. */
   .page > .header {
     inset-inline-start: var(--sl-sidebar-width);
     width: auto;

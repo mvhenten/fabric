@@ -1,6 +1,6 @@
 ---
 title: "Buttons"
-description: "One primary button per area, secondary for the rest, red only for one-way actions."
+description: "Button hierarchy, disabled actions and confirmation before deletion."
 sidebar:
   order: 14
 ---
@@ -10,5 +10,5 @@ import Buttons from "../../../demos/buttons";
 <Sample file="buttons"><Buttons client:only="react" /></Sample>
 
 - Each area has at most one primary button.
-- All other actions use secondary buttons.
+- Use secondary buttons for supporting actions. Use a ghost button for a low-emphasis action such as Share.
 - Red is only for one-way actions, such as delete.

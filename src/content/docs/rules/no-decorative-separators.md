@@ -9,9 +9,6 @@ This rule applies to the [App shell](/components/app-shell/), every component an
 
 A line on the screen must do a job. We never draw a line, border or divider between regions or sections. White space and type hierarchy show where one part ends and the next begins.
 
-**Use a separator** only where it does something. The main case is a resize handle: its line shows where to grab, and dragging it moves the edge.
-**Don't use a separator** between the sidebar, the top bar and the content, between sections of a panel or page, between rows of a list or table, or between groups in a menu.
-
 ## How it works
 
 - The sidebar, top bar, section list and content meet with no line between them. Spacing and the surface colour set them apart.
@@ -26,7 +23,3 @@ A line on the screen must do a job. We never draw a line, border or divider betw
 ## Do
 
 - Use the type scale to show what leads and what follows.
-
-## Don't
-
-- Add a border, hairline or `<Separator />` to split regions or sections.

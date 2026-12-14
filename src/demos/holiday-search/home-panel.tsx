@@ -20,7 +20,7 @@ export function HomePanel({ id, brief, onClose }: { id: string; brief: Brief; on
     <RightPanel title={home.name} description={`${home.place}, ${home.region} · on ${home.site}`} onClose={onClose}>
       <Gallery images={gallery(home)} label={home.name} />
 
-      <Section title="Your vote" description="The group sees your thumbs and your one favourite.">
+      <Section title="Your vote" description="Vote on this home. You can mark one home as your favourite.">
         <VoteButtons home={home} />
       </Section>
 
@@ -45,7 +45,7 @@ export function HomePanel({ id, brief, onClose }: { id: string; brief: Brief; on
         />
       </Section>
 
-      <Section title="Your wishes" description="What the bot read in the listing.">
+      <Section title="Your wishes" description="See which preferences this home meets and which details are missing.">
         <ul className="grid gap-2 text-sm">
           {checks(home, brief).map((c) => (
             <li key={c.label} className="flex gap-2">
@@ -59,7 +59,7 @@ export function HomePanel({ id, brief, onClose }: { id: string; brief: Brief; on
         <p className="text-sm">{home.verdict}</p>
       </Section>
 
-      <Section title="Group votes" description="Who likes it, and whose favourite it is.">
+      <Section title="Group votes">
         <ul className="grid gap-1.5 text-sm">
           {MEMBERS.map((member) => {
             const value = votes.votes[home.id]?.[member.id]
@@ -67,9 +67,9 @@ export function HomePanel({ id, brief, onClose }: { id: string; brief: Brief; on
               <li key={member.id} className="flex items-center gap-2">
                 <span className="w-16">{member.name}</span>
                 {value === 1 ? (
-                  <ThumbsUpIcon className="size-4 text-(--fabric-good)" aria-label="Thumb up" />
+                  <ThumbsUpIcon className="size-4 text-(--fabric-good)" aria-label="Voted for" />
                 ) : value === -1 ? (
-                  <ThumbsDownIcon className="size-4 text-(--fabric-bad)" aria-label="Thumb down" />
+                  <ThumbsDownIcon className="size-4 text-(--fabric-bad)" aria-label="Voted against" />
                 ) : (
                   <span className="text-faint">No vote</span>
                 )}

@@ -23,7 +23,7 @@ export default function ButtonsSample() {
         <Button variant="secondary" disabled>
           Archive
         </Button>
-        <span className="text-sm text-muted-foreground">You can archive a project once every task is done.</span>
+        <span className="text-sm text-muted-foreground">Finish all tasks before archiving this project.</span>
       </section>
       <section className="grid max-w-md gap-3">
         {!confirming ? (

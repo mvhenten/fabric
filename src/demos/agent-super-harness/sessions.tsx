@@ -226,7 +226,7 @@ function Composer({ session }: { session: Session }) {
       failure: undefined,
       ago: 0,
       lines: [...s.lines, { id: `y${Date.now()}`, from: "you", text: draft, ago: 0 }],
-      script: running ? [`Steering: ${draft}`, ...s.script] : ["Got it. Picking this up now.", "Done. The change is pushed to the same branch."],
+      script: running ? [`Steering: ${draft}`, ...s.script] : ["Done. The change is pushed to the same branch."],
     }))
     // An answered question unblocks the crew task it belongs to.
     if (session.state === "Needs you")

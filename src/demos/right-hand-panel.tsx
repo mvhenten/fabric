@@ -3,7 +3,7 @@ import { useState } from "react"
 
 import { RightPanel } from "@/components/shell/RightPanel"
 import { Button } from "@/components/ui/button"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
+import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { cn } from "cn"
 
@@ -36,18 +36,20 @@ export function PanelSection({
         </Button>
       </div>
       {editing ? (
-        Object.entries(fields).map(([name, value]) => (
-          <Field key={name}>
-            <FieldLabel htmlFor={`field-${name}`}>{name}</FieldLabel>
-            {/* Each field saves on its own when it loses focus. */}
-            <Input
-              id={`field-${name}`}
-              defaultValue={value}
-              onBlur={(event) => onSave(name, event.target.value)}
-            />
-            <FieldDescription>Saves as you leave the field.</FieldDescription>
-          </Field>
-        ))
+        <>
+          <p className="text-xs text-faint">Changes save when you leave a field.</p>
+          {Object.entries(fields).map(([name, value]) => (
+            <Field key={name}>
+              <FieldLabel htmlFor={`field-${name}`}>{name}</FieldLabel>
+              {/* Each field saves on its own when it loses focus. */}
+              <Input
+                id={`field-${name}`}
+                defaultValue={value}
+                onBlur={(event) => onSave(name, event.target.value)}
+              />
+            </Field>
+          ))}
+        </>
       ) : (
         <dl className="grid grid-cols-[8rem_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
           {Object.entries(fields).map(([name, value]) => (
@@ -63,9 +65,9 @@ export function PanelSection({
 }
 
 const PEOPLE = [
-  { id: "1", Name: "Ada Lovelace", Role: "Engineer", Team: "Platform", Email: "ada@example.com" },
-  { id: "2", Name: "Grace Hopper", Role: "Architect", Team: "Compilers", Email: "grace@example.com" },
-  { id: "3", Name: "Alan Turing", Role: "Researcher", Team: "Theory", Email: "alan@example.com" },
+  { id: "1", Name: "Ada Patel", Role: "Engineer", Team: "Platform", Email: "ada@example.com" },
+  { id: "2", Name: "Grace Morgan", Role: "Architect", Team: "Compilers", Email: "grace@example.com" },
+  { id: "3", Name: "Alan Reed", Role: "Researcher", Team: "Theory", Email: "alan@example.com" },
 ]
 
 export default function RightHandPanelSample() {

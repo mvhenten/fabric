@@ -1,7 +1,7 @@
 import { RotateCwIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Alert, AlertAction, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -31,7 +31,6 @@ export default function ErrorsAndSavingSample() {
       {banner && (
         <Alert variant="destructive">
           <AlertTitle>We can't reach the server.</AlertTitle>
-          <AlertDescription>Your changes wait here until the connection is back.</AlertDescription>
           <AlertAction className="flex gap-1">
             <Button size="sm" variant="secondary">
               <RotateCwIcon /> Try again

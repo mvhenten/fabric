@@ -65,7 +65,6 @@ export function Hosts({ params, onHelp }: { params: URLSearchParams; onHelp: () 
           <Empty>
             <EmptyHeader>
               <EmptyTitle>There is no host named {selectedId}.</EmptyTitle>
-              <EmptyDescription>It may have been removed from the fleet.</EmptyDescription>
             </EmptyHeader>
             <Button variant="secondary" onClick={() => navigate({ host: null })}>
               Show all hosts
@@ -121,9 +120,6 @@ function HostDetail({ host, selectedBox }: { host: HostRow; selectedBox: string 
               <Button size="sm" variant="secondary" disabled={ping.isPending} onClick={() => ping.mutate()}>
                 <RotateCwIcon /> {ping.isPending ? "Trying…" : "Try again"}
               </Button>
-              <Button size="sm" variant="ghost" render={<a href="https://status.hetzner.com/" target="_blank" rel="noreferrer" />}>
-                Check the provider's status page
-              </Button>
             </div>
           </AlertDescription>
         </Alert>
@@ -142,11 +138,11 @@ function HostDetail({ host, selectedBox }: { host: HostRow; selectedBox: string 
           <Capacity host={host} label="Box slots" />
           {/* Boxes may get up to two vCPUs per core, since agents mostly wait on the model. */}
           <Progress value={(cpus / (host.cpus * 2)) * 100}>
-            <ProgressLabel className="font-body text-muted-foreground">vCPUs given out</ProgressLabel>
+            <ProgressLabel className="font-body text-muted-foreground">Allocated vCPUs</ProgressLabel>
             <ProgressValue>{() => `${cpus} of ${host.cpus * 2} · ${percent(cpus / (host.cpus * 2))}`}</ProgressValue>
           </Progress>
           <Progress value={(memory / host.memoryGb) * 100}>
-            <ProgressLabel className="font-body text-muted-foreground">Memory given out</ProgressLabel>
+            <ProgressLabel className="font-body text-muted-foreground">Allocated memory</ProgressLabel>
             <ProgressValue>{() => `${number(memory)} of ${host.memoryGb} GB · ${percent(memory / host.memoryGb)}`}</ProgressValue>
           </Progress>
         </div>

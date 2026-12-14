@@ -15,7 +15,7 @@ export function OverviewSection() {
   const count = (state: string) => sessions.filter((s) => s.state === state).length
   const tiles = [
     { label: "Running now", value: count("Running"), state: "Running" },
-    { label: "Need you", value: count("Needs you"), state: "Needs you" },
+    { label: "Needs you", value: count("Needs you"), state: "Needs you" },
     { label: "Failed", value: count("Failed"), state: "Failed" },
   ]
   const spend = sessions.reduce((sum, s) => sum + s.cost, 0)

@@ -6,8 +6,8 @@ import { Input } from "@/components/ui/input"
 const DATA = [
   { type: "Projects", icon: FolderIcon, title: "Billing revamp" },
   { type: "Projects", icon: FolderIcon, title: "Search cleanup" },
-  { type: "People", icon: UserIcon, title: "Barbara Liskov" },
-  { type: "People", icon: UserIcon, title: "Ada Lovelace" },
+  { type: "People", icon: UserIcon, title: "Barbara Chen" },
+  { type: "People", icon: UserIcon, title: "Ada Patel" },
   { type: "Documents", icon: FileTextIcon, title: "Billing runbook" },
   { type: "Documents", icon: FileTextIcon, title: "Search ranking notes" },
 ]

@@ -53,8 +53,7 @@ export function BoxPanel({ id, tab, onClose }: { id: string; tab: string | null;
       ) : !data ? (
         <Empty>
           <EmptyHeader>
-            <EmptyTitle>This box is gone.</EmptyTitle>
-            <EmptyDescription>It was destroyed, or the link points to a box that never existed.</EmptyDescription>
+            <EmptyTitle>Box not found</EmptyTitle>
           </EmptyHeader>
           <Button variant="secondary" onClick={onClose}>
             Back to the list
@@ -340,8 +339,7 @@ function Logs({ box }: { box: Box }) {
       {shown.length === 0 ? (
         <Empty className="border">
           <EmptyHeader>
-            <EmptyTitle>No lines match</EmptyTitle>
-            <EmptyDescription>Nothing in this box's log matches the level and search.</EmptyDescription>
+            <EmptyTitle>No log entries match</EmptyTitle>
           </EmptyHeader>
           <Button
             variant="secondary"

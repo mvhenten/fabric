@@ -30,7 +30,7 @@ export function Group({ brief, selected }: { brief: Brief; selected: string | nu
           <h1 className="text-base font-title">Group votes</h1>
           <p className="text-xs text-muted-foreground">
             {voted.length} of {MEMBERS.length} people have voted.{" "}
-            {youVoted ? "Thanks for voting." : "You haven't voted yet. Open Homes and give a thumb up to the homes you like."}
+            {youVoted ? "You've voted." : "Open Homes to vote on the listings."}
           </p>
         </div>
         <ol className="grid gap-2">
@@ -107,7 +107,7 @@ function Share() {
   const [copied, setCopied] = useState(false)
   const link = `${window.location.origin}${window.location.pathname}?section=homes`
   return (
-    <Section title="Share the search" description="Send this link to the group chat. It opens the homes.">
+    <Section title="Share the Homes view" description="This link opens Homes with the default search.">
       <div className="flex gap-2">
         <Input readOnly aria-label="Link to the search" value={link} onFocus={(event) => event.target.select()} />
         <Button

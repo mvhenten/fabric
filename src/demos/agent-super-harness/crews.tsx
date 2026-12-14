@@ -205,7 +205,7 @@ export function TaskPanel({ crew, task }: { crew: Crew; task: Task }) {
           )
         }
       />
-      <ReadSection title="Progress" description="Where the task stands on the board.">
+      <ReadSection title="Progress">
         <Facts facts={{ Column: <StateLabel state={column} />, "Pull request": task.pr ? `#${task.pr}` : "Not yet", Crew: crew.name }} />
       </ReadSection>
       <ReadSection title="Actions" description="Open the session that works on this task.">
