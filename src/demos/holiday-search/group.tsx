@@ -30,7 +30,7 @@ export function Group({ brief, selected }: { brief: Brief; selected: string | nu
           <h1 className="text-base font-title">Group votes</h1>
           <p className="text-xs text-muted-foreground">
             {voted.length} of {MEMBERS.length} people have voted.{" "}
-            {youVoted ? "Thanks for voting." : "You haven't voted yet. Open Homes and give a thumb up to the homes you like."}
+            {youVoted ? "You've voted." : "Open Homes to vote on the listings."}
           </p>
         </div>
         <ol className="grid gap-2">
@@ -44,7 +44,7 @@ export function Group({ brief, selected }: { brief: Brief; selected: string | nu
                 className={cn("relative flex items-center gap-3 rounded-lg bg-card p-3 shadow-xs", home.id === selected && "ring-2 ring-ring")}
               >
                 <span className="w-5 text-right text-sm text-faint tabular-nums">{i + 1}</span>
-                <img src={photoUrl(home.photos[0], 240, 160)} alt="" className="hidden aspect-[3/2] w-20 rounded-md object-cover @md:block" />
+                <img src={photoUrl(home.photos[0])} alt="" className="hidden aspect-[3/2] w-20 rounded-md object-cover @md:block" />
                 <div className="grid min-w-0 flex-1 gap-0.5">
                   <button
                     type="button"
@@ -107,9 +107,9 @@ function Share() {
   const [copied, setCopied] = useState(false)
   const link = `${window.location.origin}${window.location.pathname}?section=homes`
   return (
-    <Section title="Share the search" description="Send this link to the group chat. It opens the homes.">
+    <Section title="Share the Homes view" description="This link opens Homes with the default search.">
       <div className="flex gap-2">
-        <Input readOnly aria-label="Link to the search" value={link} onFocus={(event) => event.target.select()} />
+        <Input readOnly aria-label="Link to the Homes view" value={link} onFocus={(event) => event.target.select()} />
         <Button
           variant="secondary"
           onClick={async () => {

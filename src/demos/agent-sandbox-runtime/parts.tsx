@@ -106,7 +106,7 @@ export function Section({
   children,
 }: {
   title: string
-  description: string
+  description?: string
   action?: React.ReactNode
   children: React.ReactNode
 }) {
@@ -115,7 +115,7 @@ export function Section({
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="font-label">{title}</h3>
-          <p className="text-xs text-faint">{description}</p>
+          {description && <p className="text-xs text-faint">{description}</p>}
         </div>
         {action}
       </div>

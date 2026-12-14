@@ -71,8 +71,8 @@ export const SESSIONS: Session[] = [
       "Tests pass. Adding a test for the Dead state after the fifth attempt.",
       "$ npm test -- webhooks\n✓ 24 passed",
       "Pushing feat/webhook-retries and opening the pull request.",
-      "$ gh pr create --fill\nhttps://github.com/acme/payments-api/pull/412",
-      "Opened #412. Waiting for the review check.",
+      "$ gh pr create --fill\nPull request opened.",
+      "Waiting for the review check.",
     ],
   },
   {

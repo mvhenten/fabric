@@ -5,14 +5,14 @@ sidebar:
   order: 1
 ---
 
-Every new web app starts from this stack. The [starter kit](/building/starter-kit/) wires it up.
+The [starter kit](/building/starter-kit/) configures React, Vite, TanStack Router, TanStack Query, shadcn/ui and Tailwind.
 
 | Library | What it does here |
 | --- | --- |
 | [React](https://react.dev) | The UI library. |
 | [Vite](https://vite.dev) | Dev server and build. |
 | [TanStack Router](https://tanstack.com/router) | Type-safe routing, with search params as typed state. |
-| [TanStack Query](https://tanstack.com/query) | All data loading, used the plain way (see the [frontend and UX rules](/rules/frontend-ux-rules/)). |
+| [TanStack Query](https://tanstack.com/query) | Data loading and caching. See [Frontend and UX rules](/rules/frontend-ux-rules/#data-loading). |
 | [TanStack Table](https://tanstack.com/table) | The [table view](/components/table-view/), with sorting, paging and filters run on the server. |
 | [shadcn/ui](https://ui.shadcn.com) | The components, copied into the app and themed by the tokens, with the AI Elements for chat. |
 | [Tailwind CSS](https://tailwindcss.com) | Styling, with the [design tokens](/foundations/tokens/) as its theme. |

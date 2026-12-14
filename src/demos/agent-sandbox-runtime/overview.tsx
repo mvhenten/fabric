@@ -29,8 +29,9 @@ export function Overview({ onHelp }: { onHelp: () => void }) {
   const hosts = useQuery({ queryKey: ["hosts"], queryFn: fetchHosts })
   const running = BOXES.filter((b) => b.state === "Running" || b.state === "Starting").length
   const failed = BOXES.filter((b) => b.state === "Failed").length
-  const used = hosts.data?.reduce((sum, h) => sum + h.used, 0) ?? 0
-  const capacity = hosts.data?.filter((h) => h.state === "Online").reduce((sum, h) => sum + h.capacity, 0) ?? 0
+  const online = hosts.data?.filter((h) => h.state === "Online") ?? []
+  const onlineUsed = online.reduce((sum, h) => sum + h.used, 0)
+  const capacity = online.reduce((sum, h) => sum + h.capacity, 0)
   const trouble = hosts.data?.filter((h) => h.state !== "Online") ?? []
   const recent = [...BOXES].sort((a, b) => b.lastActivity - a.lastActivity).slice(0, 7)
   const go = (patch: Record<string, string | string[] | null>) => navigate(patch, true, true)
@@ -49,17 +50,15 @@ export function Overview({ onHelp }: { onHelp: () => void }) {
           {hosts.isPending ? (
             <Skeleton className="h-9 w-24" />
           ) : (
-            <p className="text-3xl font-title tabular-nums">{percent(capacity ? used / capacity : 0)}</p>
+            <p className="text-3xl font-title tabular-nums">{percent(capacity ? onlineUsed / capacity : 0)}</p>
           )}
-          <p className="text-xs text-muted-foreground">
-            {number(used)} of {number(capacity)} slots on hosts that take new boxes
-          </p>
+          <p className="text-xs text-muted-foreground">Online hosts use {number(onlineUsed)} of {number(capacity)} slots.</p>
         </Tile>
         <Tile label="Failed boxes" onOpen={() => go({ section: "boxes", state: "Failed" })}>
           <p className="text-3xl font-title text-destructive tabular-nums">{number(failed)}</p>
           <p className="text-xs text-muted-foreground">Each can restore its last snapshot</p>
         </Tile>
-        <Tile label="Hosts that need a look" onOpen={() => go({ section: "hosts", host: trouble[0]?.id ?? null })}>
+        <Tile label="Draining or unreachable hosts" onOpen={() => go({ section: "hosts", host: trouble[0]?.id ?? null })}>
           <p className="text-3xl font-title tabular-nums">{hosts.isPending ? "…" : number(trouble.length)}</p>
           <div className="flex flex-wrap gap-1">
             {trouble.map((h) => (

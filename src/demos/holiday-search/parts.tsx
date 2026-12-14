@@ -18,7 +18,7 @@ export function VoteButtons({ home, compact = false }: { home: Home; compact?: b
         variant={mine === 1 ? "default" : "ghost"}
         size={size}
         aria-pressed={mine === 1}
-        aria-label={`Thumb up for ${home.name}`}
+        aria-label={`Vote for ${home.name}`}
         onClick={() => vote(home.id, 1)}
       >
         <ThumbsUpIcon />
@@ -27,7 +27,7 @@ export function VoteButtons({ home, compact = false }: { home: Home; compact?: b
         variant={mine === -1 ? "default" : "ghost"}
         size={size}
         aria-pressed={mine === -1}
-        aria-label={`Thumb down for ${home.name}`}
+        aria-label={`Vote against ${home.name}`}
         onClick={() => vote(home.id, -1)}
       >
         <ThumbsDownIcon />

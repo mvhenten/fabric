@@ -16,8 +16,8 @@ import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 
 import { Facts } from "../agent-sandbox-runtime/parts"
-import { QUESTIONS, STEPS, type Step, confirm, describe, homesFound, puzzled, understand } from "./bot"
-import { type Brief, FIRST_BRIEF, ORIGIN } from "./data"
+import { QUESTIONS, STEPS, type Step, confirm, describe, puzzled, understand } from "./bot"
+import { type Brief, FIRST_BRIEF, ORIGIN, found } from "./data"
 
 export type Turn = { id: number; from: "you" | "bot"; text: string; done?: boolean }
 export type Chat = { turns: Turn[]; step: Step | null }
@@ -42,7 +42,7 @@ export const FIRST_CHAT: Chat = {
   }),
 }
 // The sample's first answers read as people type them.
-FIRST_CHAT.turns[1].text = "30 Dec – 2 Jan"
+FIRST_CHAT.turns[1].text = "30 Dec to 2 Jan"
 FIRST_CHAT.turns[3].text = "8 of us and a dog"
 FIRST_CHAT.turns[5].text = "Ardennes or Eifel"
 FIRST_CHAT.turns[7].text = "€1,800"
@@ -142,8 +142,11 @@ export function Plan({
                         </Bubble>
                         {turn.done && turn.id === last?.id && (
                           <div className="flex flex-wrap gap-2">
-                            <Button size="sm" onClick={onShowHomes}>
-                              Show the {homesFound(brief)}
+                            <Button
+                              size="sm"
+                              onClick={found(brief).length > 0 ? onShowHomes : () => input.current?.focus({ preventScroll: true })}
+                            >
+                              {found(brief).length > 0 ? "View homes" : "Review search"}
                             </Button>
                           </div>
                         )}

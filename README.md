@@ -2,11 +2,11 @@
 
 A design system, published at https://fabric.technischepartij.nl/.
 
-It holds the design tokens, the UI rules, a page per component with a live sample, the preferred stack, how we test, and a starter kit for new projects. People browse it, and agents read it. Every page is also raw markdown: add `.md` to its path. https://fabric.technischepartij.nl/llms.txt lists every page with one line on what it holds.
+Browse the docs on the Fabric site. Find the Markdown docs and demo links in [`llms.txt`](https://fabric.technischepartij.nl/llms.txt).
 
 ## Layout
 
-- `src/content/docs/`: the pages, in markdown. This is the source of truth.
+- `src/content/docs/` contains the Markdown and MDX pages.
 - `src/demos/`: the live samples, one React file per component page.
 - `src/components/ui/` and `src/components/reui/`: shadcn/ui and ReUI components, added with the shadcn CLI.
 - `src/pages/[...slug].md.ts` and `src/pages/llms.txt.ts`: the raw markdown pages and the index for agents.
@@ -23,4 +23,4 @@ npm run build   # into dist/
 
 ## Why the site uses Starlight
 
-Starlight builds a docs site from markdown, with search, navigation, and light and dark themes. Its React integration runs the live samples on the same pages. A few lines of Astro endpoint each add the raw `.md` pages and `llms.txt`.
+Starlight builds a docs site from markdown, with search, navigation, and light and dark themes. Its React integration runs the live samples on the same pages.

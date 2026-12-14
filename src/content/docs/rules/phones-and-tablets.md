@@ -9,9 +9,7 @@ The details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 
 ## Phones
 
-Phones use the native patterns of iOS and Android.
-
-- Every view is a full-screen page. Sheets are the only pop-ups or overlays.
+- Use full-screen pages for navigation and sheets for temporary controls. Open image sets in the [full-screen gallery](/components/gallery/).
 - A floating tab bar sits just above the bottom edge and holds the top-level sections, with a "More" tab for the rest.
 - Sheets slide up from the bottom: one swipe opens them to half height, a second to full height.
 - Users swipe from the left edge to go back.

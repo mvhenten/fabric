@@ -3,7 +3,7 @@ import { BellIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 
 import { EVENTS, fetchUnreadCounts } from "./data"
 
@@ -52,8 +52,7 @@ export function NotificationsPanel({ goTo }: { goTo: Goto }) {
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon"><BellIcon /></EmptyMedia>
-          <EmptyTitle>You're all caught up</EmptyTitle>
-          <EmptyDescription>New notifications show up here.</EmptyDescription>
+          <EmptyTitle>No unread notifications</EmptyTitle>
         </EmptyHeader>
       </Empty>
     )

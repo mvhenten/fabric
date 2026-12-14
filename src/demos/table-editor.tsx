@@ -60,7 +60,7 @@ export default function TableEditorSample() {
               {getValue() as number}
               {failure && (
                 <>
-                  <span className="text-xs text-destructive">Not saved: the limit is 99.</span>
+                  <span className="text-xs text-destructive">Enter a quantity of 99 or less.</span>
                   <Button size="icon-xs" variant="ghost" aria-label="Try again" onClick={() => write(failure)}>
                     <RotateCwIcon />
                   </Button>

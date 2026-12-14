@@ -18,31 +18,30 @@ The image gallery shows a set of images that belong to one item, such as the pic
 
 ## Images
 
-The gallery takes its images as a list of URLs, each with alt text. It never bundles image files. Each image gives `src`, the large version the full-screen viewer loads, and may give `thumb`, a smaller version for the hero and grid. The sample loads stock photos from [Lorem Picsum](https://picsum.photos/) in both sizes.
+Pass each image with `src` and `alt`. Optionally pass `thumb` for the hero or grid preview. The full-screen viewer loads `src`.
 
 ```tsx
 <Gallery
   label="The cabin"
-  images={[{ thumb: "https://picsum.photos/id/424/720/480", src: "https://picsum.photos/id/424/1800/1200", alt: "Photo 1 of the cabin" }]}
+  images={[{ thumb: "/images/cabin-front-thumb.jpg", src: "/images/cabin-front.jpg", alt: "Pale oval above a mauve field" }]}
 />
 ```
 
 ## Layouts
 
 - **Hero** shows the first image across the full width, with the number of images in its corner. Use it at the top of a card. The hero sits above the card's own click target, so a tap on the image opens the gallery and a tap anywhere else opens the item.
-- **Grid** shows the first image large and the rest as a row of thumbnails below it. Use it in a right-hand panel or on a detail page.
+- **Grid** shows the first image at full width and the remaining images in a thumbnail grid. Use it in a right-hand panel or on a detail page.
 
 ## How it works
 
-- A tap on any image opens the viewer on that image.
 - The viewer fills the screen. Its header shows the item's name, the position, such as 3 / 8, and a Close button.
 - On a phone, users swipe left or right to move through the whole set and swipe down to close. The image follows the finger, and a short swipe springs back.
 - With a mouse or keyboard, previous and next buttons sit at the sides, and the arrow keys do the same. Escape closes. Touch screens hide the side buttons, because the swipe does their job.
-- The viewer is the one full-screen view that shows data (see [UI tenets, rule 5](/rules/ui-tenets/#5-no-blocking-overlays-for-normal-work)). It only shows images, so closing it never loses work.
+- The viewer is the one full-screen view that shows data (see [UI tenets, rule 5](/rules/ui-tenets/#5-no-blocking-overlays-for-normal-work)).
 
 ## Accessibility
 
-- Every image has alt text that says what it shows. The thumbnails are buttons labelled with the position and that text.
+- Describe each image in `alt`. The viewer uses that description as image alt text. Grid buttons include the image number and description in their accessible names.
 - Focus moves into the viewer and stays there while it is open. When it closes, focus returns to the image that opened it.
 - Screen readers hear the position and the alt text each time the image changes.
 - With reduced motion, images change and the viewer opens without sliding or fading.
@@ -62,4 +61,3 @@ The gallery takes its images as a list of URLs, each with alt text. It never bun
 ## Don't
 
 - Start a slideshow that moves on its own.
-- Show the side buttons on touch screens.

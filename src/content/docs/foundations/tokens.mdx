@@ -12,7 +12,7 @@ import ThemePalette from "../../../components/ThemePalette.astro";
 
 Switch the site's mode in the header to see both palettes.
 
-The tokens live in one file, [`starter-kit/src/styles/tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css), which this site and every new project import. The file holds the values. This page explains them.
+Fabric and the starter kit share `starter-kit/src/styles/tokens.css`.
 
 The file has three parts. The palette holds Fabric's colours, prefixed `--fabric-` to keep them apart from shadcn/ui's names. shadcn/ui's semantic variables (`--background`, `--primary`, `--border` and the rest) point at the palette, so every shadcn/ui component takes on the look as it comes. A Tailwind `@theme` turns both into utilities such as `bg-card`, `text-faint` and `shadow-soft`.
 
@@ -29,7 +29,7 @@ The file has three parts. The palette holds Fabric's colours, prefixed `--fabric
 | `--fabric-line` | `#e2e5eb` | `#2a2f3a` | Borders, at 55% (`border-border`) |
 | `--fabric-line2` | `#d2d7e0` | `#394050` | Input borders (`border-input`) |
 | `--fabric-accent` | `#3451b2` | `#93aaff` | Links and the focus ring (`text-link`, `ring-ring`) |
-| `--fabric-primary` | accent 78% into ink | accent 62% into ink | Primary buttons (`bg-primary`) |
+| `--fabric-primary` | 78% accent, 22% ink | 62% accent, 38% ink | Primary buttons (`bg-primary`) |
 | `--fabric-on-accent` | `#fff` | `#121419` | Text on primary (`text-primary-foreground`) |
 | `--fabric-good` | `#157a42` | `#56c988` | Success (`text-success`) |
 | `--fabric-warn` | `#96670a` | `#d9a441` | Warnings (`text-warning`) |
@@ -71,7 +71,7 @@ Corner radius grows with size on a 5/7/11/15 scale. Nothing is rounder than 15px
 | `rounded-lg` | 7px | Cards, popovers and panels |
 | `rounded-xl` | 11px | Large surfaces, such as the right-hand panel and dialogs |
 | `rounded-2xl` | 15px | The largest containers, such as dashboard tiles and demo frames |
-| `rounded-full` | | Avatars and status dots only; there are no pills |
+| `rounded-full` | | Use for circular avatars and status dots. Keep the rounded ends of progress tracks and scrollbar thumbs |
 
 ## Shadow
 
@@ -105,7 +105,7 @@ Every normal-text pairing meets AA at 4.5:1 or higher. The ratios use the resolv
 | Warning | 5.95:1 | 6.72:1 | 5.19:1 | 8.15:1 | 6.83:1 | 5.30:1 |
 | Danger | 5.52:1 | 6.24:1 | 4.81:1 | 7.13:1 | 5.98:1 | 4.64:1 |
 
-Text on a primary button is 6.17:1 by day and 6.54:1 at night. Tinted accent, success, warning and danger text runs from 5.86:1 to 6.23:1 by day and from 4.65:1 to 4.78:1 at night. Danger is sunset red in both modes.
+Text on a primary button is 6.17:1 by day and 6.54:1 at night. Tinted accent, success, warning and danger text runs from 5.86:1 to 6.23:1 by day and from 4.65:1 to 4.78:1 at night.
 
 Steel blue is chart colour 1 and the informational colour. The North Sea colour is primary, and the red-orange colour is the warm accent. Success uses dune green, warning uses dark sand, and borders and controls use the two line tokens.
 
@@ -135,7 +135,7 @@ Every normal-text pairing meets AA at 4.5:1 or higher, on the same three surface
 
 Text on a primary button is 7.76:1 by day and 8.94:1 at night. Tinted accent, success, warning and danger text runs from 5.20:1 to 5.41:1 by day and from 4.66:1 to 5.62:1 at night.
 
-Aegean blue is chart colour 1 and the informational colour. Brick red is chart colour 2. Success is caper green. Borders and controls use the two line tokens.
+Chart colour 1 is Aegean blue. Chart colour 2 is brick red. Success is caper green.
 
 ### Add a theme
 

@@ -13,12 +13,12 @@ import { PEOPLE, PRIORITIES, type Task, formatDate } from "./data"
 
 type Draft = { title: string; description: string; assignee: string; priority: string; start: string; due: string }
 
-const STEPS = [
+const STEPS: ReadonlyArray<{ title: string; description?: string; optional: boolean }> = [
   { title: "Task", description: "Say what needs doing.", optional: false },
-  { title: "People", description: "Pick who does it and how urgent it is.", optional: false },
+  { title: "Assignee and priority", optional: false },
   { title: "Dates", description: "Plan when the work starts and ends.", optional: false },
   { title: "Review", description: "Check every choice, then create the task.", optional: false },
-] as const
+]
 
 const day = (date: Date) => format(date, "yyyy-MM-dd")
 
@@ -120,7 +120,6 @@ export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => 
                   </span>
                   <span className="hidden min-w-0 @lg:block">
                     <span className="block text-sm font-label">{s.title}</span>
-                    <span className="block text-xs text-muted-foreground">{s.description}</span>
                   </span>
                 </button>
               </li>
@@ -130,7 +129,7 @@ export function NewTaskWizard({ onCreate, onExit }: { onCreate: (task: Task) => 
         <section className="flex flex-1 flex-col gap-6 overflow-y-auto p-6">
           <div>
             <h2 className="text-lg font-title">{STEPS[step].title}</h2>
-            <p className="text-sm text-muted-foreground">{STEPS[step].description}</p>
+            {STEPS[step].description && <p className="text-sm text-muted-foreground">{STEPS[step].description}</p>}
           </div>
           {step === 0 && (
             <FieldGroup className="max-w-md">

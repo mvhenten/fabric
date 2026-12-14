@@ -86,7 +86,7 @@ export function CalendarPage({
 const when = (event: CalendarEvent<EventData>) =>
   event.allDay
     ? event.start.toLocaleDateString(undefined, { dateStyle: "full" })
-    : `${event.start.toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} – ${event.end.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`
+    : `${event.start.toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} to ${event.end.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`
 
 function EventPanel({
   event,

@@ -256,7 +256,7 @@ export function TurnPanel({ turn }: { turn: Turn }) {
                         failure: undefined,
                         ago: 0,
                         lines: [...s.lines, { id: `t${turn.id}-${Date.now()}`, from: "you", text: `Retry turn #${turn.id}: ${turn.prompt}.`, ago: 0 }],
-                        script: ["Running the turn again.", "Done. This time it went through."],
+                        script: ["Running the turn again.", "The retried turn completed."],
                       }
                     : s
                 )

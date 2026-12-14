@@ -182,25 +182,24 @@ export function GalleryViewer({
   )
 }
 
-// The sample loads stock photos from Lorem Picsum by id, in two sizes.
-const picsum = (id: number, alt: string) => ({
-  thumb: `https://picsum.photos/id/${id}/720/480`,
-  src: `https://picsum.photos/id/${id}/1800/1200`,
+const photo = (name: string, alt: string) => ({
+  thumb: `/images/${name}-thumb.jpg`,
+  src: `/images/${name}.jpg`,
   alt,
 })
 const CABIN = [
-  picsum(424, "Photo 1 of the cabin"),
-  picsum(625, "Photo 2 of the cabin"),
-  picsum(62, "Photo 3 of the cabin"),
-  picsum(17, "Photo 4 of the cabin"),
-  picsum(311, "Photo 5 of the cabin"),
-  picsum(216, "Photo 6 of the cabin"),
+  photo("cabin-front", "Pale oval above a mauve field"),
+  photo("cabin-living", "Pale oval above a brown field"),
+  photo("cabin-bedroom", "Green and violet bands"),
+  photo("cabin-bathroom", "Pale oval above a violet field"),
+  photo("cabin-garden", "Tan and green bands"),
+  photo("cabin-evening", "Small pale oval above a brown field"),
 ]
 const MILL = [
-  picsum(556, "Photo 1 of the mill"),
-  picsum(225, "Photo 2 of the mill"),
-  picsum(216, "Photo 3 of the mill"),
-  picsum(76, "Photo 4 of the mill"),
+  photo("mill-front", "Pale oval above a teal field"),
+  photo("mill-wheel", "Pale oval above a blue field"),
+  photo("mill-room", "Pale oval above a violet band"),
+  photo("mill-meadow", "Blue, mauve and brown bands"),
 ]
 
 export default function GallerySample() {

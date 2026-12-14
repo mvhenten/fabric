@@ -1,5 +1,5 @@
 ---
-title: "The sidebar owns the left edge"
+title: "Full-height sidebar"
 description: "The left sidebar runs the full height of the window and holds the logo, name and collapse button at its top; the top bar sits to its right and never covers it."
 sidebar:
   order: 7

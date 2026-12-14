@@ -32,7 +32,7 @@ export default function ChatSample() {
     setTurns((all) => [
       ...all,
       { id, from: "you", text: draft },
-      { id: `${id}-reply`, from: "agent", text: "I can't look that up yet. You asked: " + draft },
+      { id: `${id}-reply`, from: "agent", text: "This demo uses sample replies." },
     ])
     setDraft("")
   }

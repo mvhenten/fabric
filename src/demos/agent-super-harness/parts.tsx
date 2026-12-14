@@ -133,12 +133,12 @@ export function Facts({ facts }: { facts: Record<string, ReactNode> }) {
 }
 
 // A panel section without an edit button, for data the user cannot change.
-export function ReadSection({ title, description, children }: { title: string; description: string; children: ReactNode }) {
+export function ReadSection({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
     <section className="grid gap-3 pt-4">
       <div>
         <h3 className="font-label">{title}</h3>
-        <p className="text-xs text-faint">{description}</p>
+        {description && <p className="text-xs text-faint">{description}</p>}
       </div>
       {children}
     </section>

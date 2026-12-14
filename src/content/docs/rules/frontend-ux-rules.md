@@ -7,14 +7,13 @@ sidebar:
 
 ## Design first
 
-- Design before building. Every UI change starts as a reviewable design: Storybook stories, or a clickable prototype.
-- Building starts after the design is approved.
+- Show each UI change in a prototype or component story. Start building after the reviewer approves the design.
 
 ## Data loading
 
-- Load data through react-query, used the plain way, with no hand-made fetch, polling, pacing, retry or backoff code around it.
+- Load data through TanStack Query. Use its built-in options for polling, pacing, retries and backoff.
 - App-wide defaults: no refetch on window focus or reconnect, no automatic retry, never retry a 429.
-- No fast polling. Background refreshes total at most 3 requests per second per tab. Refreshes never aim for that ceiling.
+- Limit background refreshes to three requests per second per tab.
 - A hidden or unfocused tab does not refresh and may go stale. It catches up when someone looks at it again.
 - A page load may burst above the ceiling.
 - Slow-moving data: a background refresh every few seconds is fine.
@@ -23,16 +22,16 @@ sidebar:
 ## Tabs and workers
 
 - Tabs share data in the browser through one shared web worker. No polling per tab.
-- The worker only passes data along. The server holds the truth. The worker can die at any time, and every tab recovers from the server.
+- Use the worker to relay updates. When it stops, each tab reloads its state from the server.
 - The same holds on the server: never rely on in-memory or socket state in a Cloudflare Worker or Durable Object. Data lives in storage, and a reconnecting client catches up by cursor.
 - Keep work on the client: client CPU is free, and backend minutes cost money.
 
 ## Building
 
 - Use an off-the-shelf library where one exists, and name it and why.
-- Every input a person can give in a frontend is an event agents can subscribe to.
+- Publish an event for each user action so agents can subscribe to it.
 
 ## Layout and design
 
 - No centred layouts. Pages fill from the left, set once in the shared layout.
-- Wide-first and airy, nothing like Jira. Phones still work at 390px.
+- Use the available width on large screens. Keep the layout usable at 390px.

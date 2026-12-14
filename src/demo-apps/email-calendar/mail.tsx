@@ -104,8 +104,7 @@ export function MailPage({
           <Empty className="h-full">
             <EmptyHeader>
               <EmptyMedia variant="icon"><MailOpenIcon /></EmptyMedia>
-              <EmptyTitle>No message selected</EmptyTitle>
-              <EmptyDescription>Pick a message from the list to read it here.</EmptyDescription>
+              <EmptyTitle>Select a message</EmptyTitle>
             </EmptyHeader>
           </Empty>
         )}
@@ -196,9 +195,9 @@ function MessageList({
             <EmptyHeader>
               <EmptyMedia variant="icon"><InboxIcon /></EmptyMedia>
               <EmptyTitle>{filtered ? "No messages match" : `${label} is empty`}</EmptyTitle>
-              <EmptyDescription>
-                {filtered ? "Try other words, or show every message in this folder." : "Messages you move here show up in this list."}
-              </EmptyDescription>
+              {filtered && (
+                <EmptyDescription>Try other words, or show every message in this folder.</EmptyDescription>
+              )}
             </EmptyHeader>
             <EmptyContent>
               {filtered ? (
@@ -222,7 +221,7 @@ function MessageList({
       {data && data.total > PAGE_SIZE && (
         <nav aria-label="Pages" className="flex items-center gap-2 px-4 py-2 text-sm text-muted-foreground md:px-6">
           <span className="tabular-nums">
-            {query.page * PAGE_SIZE + 1}–{Math.min((query.page + 1) * PAGE_SIZE, data.total)} of {data.total}
+            {query.page * PAGE_SIZE + 1} to {Math.min((query.page + 1) * PAGE_SIZE, data.total)} of {data.total}
           </span>
           <Button variant="ghost" size="icon-sm" className="ml-auto" aria-label="Previous page" disabled={query.page === 0} onClick={() => navigate({ page: query.page - 1 })}>
             <ChevronLeftIcon />
@@ -309,7 +308,6 @@ function ReadingPane({
           <AlertCircleIcon />
           <AlertTitle>Can't open this message</AlertTitle>
           <AlertDescription>
-            <p>It may have been moved or deleted.</p>
             <Button size="sm" variant="secondary" className="mt-2" onClick={() => navigate({ message: null })}>Back to the list</Button>
           </AlertDescription>
         </Alert>
@@ -483,7 +481,7 @@ export function ComposePanel({ draft, onChange, onSent }: { draft: Draft; onChan
             value={draft.body}
             onChange={(e) => onChange({ ...draft, body: e.target.value })}
           />
-          <FieldDescription>Your draft saves as you type, even if you close this panel.</FieldDescription>
+          <FieldDescription>Send your message before closing this panel. Closing it clears your draft.</FieldDescription>
         </Field>
       </fieldset>
       <div className="flex gap-2">

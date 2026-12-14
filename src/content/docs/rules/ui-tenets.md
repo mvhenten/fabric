@@ -7,11 +7,11 @@ sidebar:
 
 These tenets, rules, layouts and components apply to every UI we build on shadcn/ui and Tailwind.
 
-[App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages hold the details. Each later rule has its own page: [Inline documentation](/rules/inline-documentation/), [Collapsible, resizable panes](/rules/resizable-panes/), [No decorative separators](/rules/no-decorative-separators/) and [The sidebar owns the left edge](/rules/sidebar-owns-left-edge/).
+[App shell](/components/app-shell/), [Phones and tablets](/rules/phones-and-tablets/), [Layouts](/rules/layouts/) and the component pages hold the details.
 
 ## Guiding principle
 
-**If you don't need it, don't add it.** Every element, control and line of text earns its place. When in doubt, leave it out.
+**If you don't need it, don't add it.**
 
 ## Foundational tenets
 
@@ -33,7 +33,7 @@ The server searches, filters and sorts, so tables use paginated lists with page 
 
 ### 3. Viewing and editing are separate
 
-A page only shows data. Each part that can change has an edit button. It opens an overlay over one third or two thirds of the page, as the task needs, and the page stays visible behind it. Clicking that page cancels the edit, like the cancel button.
+A page only shows data. Each part that can change has an edit button. It opens an overlay over one third or two thirds of the page, as the task needs, and the page stays visible behind it. Clicking outside the editor closes it.
 
 Users edit in place only where moving items is the main way they work:
 
@@ -45,7 +45,7 @@ Each of these changes saves at once.
 
 ### 4. Edits are atomic
 
-An edit saves the smallest piece of data it can. A non-destructive edit, such as a new name or a choice in a list, saves the moment the user makes it. So cancelling an overlay never throws work away.
+Save each non-destructive change on its own. Save text when the user leaves the field and selections when the user makes them. Keep completed saves when the user closes the editor.
 
 ### 5. No blocking overlays for normal work
 
@@ -57,7 +57,7 @@ A flow with several steps or complex interactions, such as onboarding or setting
 
 ### 7. Responsive means native to each device
 
-We never shrink the desktop design onto a phone. We design at least four or five layouts, each for a screen size and input device:
+Adapt the layout and controls to the screen size and input method:
 
 - Phone: native navigation, built for one thumb.
 - Tablet: its own way of working, with multi-finger gestures.
@@ -69,7 +69,7 @@ See [Phones and tablets](/rules/phones-and-tablets/).
 
 ### 8. Every page can be shared as a link
 
-A link to any page opens what the user sees. State in the URL is one way to do this. Not all state has to go there.
+A link to any page opens what the user sees.
 
 A link holds:
 
@@ -81,9 +81,9 @@ A link holds:
 
 A link never holds an open panel, such as the edit overlay or notifications, and never opens an edit.
 
-### 9. Everything is accessible
+### 9. Controls work with keyboards and screen readers
 
-Every button and link works with a keyboard and a screen reader.
+Give each interactive control an accessible name and support its operation by keyboard.
 
 ### 10. Every UI supports themes
 
@@ -98,16 +98,18 @@ Every UI has a light mode and a dark mode at least.
 - Submit validates on the client first for fast feedback, then on the server.
 - A field error is one sentence, with an example of valid input.
 
+See [Inline documentation](/rules/inline-documentation/).
+
 ### 12. Waiting has four limits
 
-- Under 0.1 seconds: no indicator. The result appears.
-- Up to 1 second: the form shows progress and locks.
-- Up to 10 seconds: a loading screen keeps the user engaged.
-- Over 10 seconds: the work runs in the background. Placeholders show where the result will appear, such as a new row in a list.
+- Under 0.1 seconds, show the result without a loading indicator.
+- From 0.1 seconds through 1 second, show progress and lock the form.
+- Above 1 second through 10 seconds, show a loading screen.
+- Above 10 seconds, run the work in the background and show a placeholder where the result will appear.
 
 ### 13. Delete with friction
 
-A one-way action, such as a delete, asks the user to type the item's name first. Bulk actions too.
+Before deleting one item, ask the user to type its name. For bulk deletion, ask the user to type `delete` followed by the number of selected items.
 
 ### 14. Empty states guide the user
 
@@ -115,7 +117,7 @@ Skeletons show while data loads. When there is no data, the page shows a short m
 
 ### 15. Never hide a control
 
-A control the user can't use shows disabled, with the reason. We never hide it.
+Keep unavailable controls visible and disabled. Explain why the user can't use them.
 
 ### 16. Navigation runs overview, detail, edit
 
@@ -139,19 +141,8 @@ The shape of a page's data picks its layout first (see [Layouts](/rules/layouts/
 
 ### 21. Items open in the right-hand panel
 
-An item selected from a list, board, table or card grid opens in the [right-hand panel](/components/right-hand-panel/). An item gets its own detail page only when it is too complex for the panel. We avoid detail pages where we can.
+An item selected from a list, board, table or card grid opens in the [right-hand panel](/components/right-hand-panel/). An item gets its own detail page only when it is too complex for the panel.
 
 ### 22. Use proven components, never build our own
 
-We never build our own calendar, Gantt chart, board, data grid or chat UI. We adopt an accessible, maintained component and use it as it comes (see Components).
-
-## Open
-
-- Design tokens: the spacing scale, type sizes and colours behind the white-space rhythm. Not yet defined.
-
-Fabric's [Design tokens](/foundations/tokens/) page is the first answer.
-
-## Libraries
-
-- [ReUI](https://github.com/keenthemes/reui): Event Calendar, Gantt, Kanban and Data Grid.
-- [AI Elements in shadcn/ui](https://ui.shadcn.com/docs/components)
+We never build our own calendar, Gantt chart, board, data grid or chat UI. We adopt an accessible, maintained component and use it as it comes (see Components). See [Preferred stack](/building/stack/) for the component libraries Fabric uses.

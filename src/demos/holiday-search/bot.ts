@@ -1,16 +1,16 @@
 // The setup bot. It asks for one thing at a time: dates, group, region, budget and wishes.
 // Once the search is set up, any message can change any of them. It only understands a
 // few plain phrasings; when it can't read an answer it says so, with an example.
-import { type Brief, REGIONS, SITES, WISHES, type Wish, found, nights } from "./data"
+import { type Brief, REGIONS, WISHES, type Wish, found, nights } from "./data"
 
 export type Step = "dates" | "group" | "region" | "budget" | "wishes"
 export const STEPS: Step[] = ["dates", "group", "region", "budget", "wishes"]
 
 export const QUESTIONS: Record<Step, { ask: string; options: string[]; example: string }> = {
   dates: {
-    ask: "Hi! I'll set up your holiday search. When do you want to go?",
-    options: ["30 Dec – 2 Jan", "27 Mar – 3 Apr", "14 May – 17 May"],
-    example: "30 Dec – 2 Jan",
+    ask: "What are your check-in and check-out dates?",
+    options: ["30 Dec to 2 Jan", "27 Mar to 3 Apr", "14 May to 17 May"],
+    example: "30 Dec to 2 Jan",
   },
   group: {
     ask: "How many people are coming, and any dogs?",
@@ -125,7 +125,7 @@ export const list = (items: string[]) => new Intl.ListFormat(undefined, { type: 
 export const listAnd = (items: string[]) => new Intl.ListFormat(undefined, { type: "conjunction" }).format(items)
 
 export const describe = {
-  dates: (brief: Brief) => `${day(brief.checkIn)} – ${day(brief.checkOut)}, ${nights(brief)} nights`,
+  dates: (brief: Brief) => `${day(brief.checkIn)} to ${day(brief.checkOut)}, ${nights(brief)} nights`,
   group: (brief: Brief) =>
     `${brief.people} people${brief.dogs ? `, ${brief.dogs} ${brief.dogs === 1 ? "dog" : "dogs"}` : ""}`,
   region: (brief: Brief) => list(brief.regions),
@@ -140,9 +140,8 @@ export const homesFound = (brief: Brief) => {
 
 // The bot's reply to a step it understood, before it asks the next question.
 export function confirm(step: Step | null, brief: Brief): string {
-  if (step === null) return `Done. ${homesFound(brief)} fit the search now.`
-  if (step === "wishes") return `All set. I searched ${SITES.length} sites and found ${homesFound(brief)}.`
-  return `${describe[step](brief)}. Got it.`
+  if (step === null || step === "wishes") return `Homes in your regions with room for your group: ${homesFound(brief)}.`
+  return `${describe[step](brief)}.`
 }
 
 export function puzzled(step: Step | null): string {

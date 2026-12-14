@@ -20,7 +20,6 @@ Help sits behind a small (i) button next to the thing it explains. The button op
 
 ## Do
 
-- Put the (i) button where the question comes up.
 - Write help as you'd explain it to a colleague.
 
 ## Don't
