@@ -449,12 +449,11 @@ export const HOMES: Home[] = [
 
 export const SITES = [...new Set(HOMES.map((home) => home.site))].sort()
 
-// The listing photos ship with Fabric, one bundled file per photo under /images/homes.
 export const photoUrl = (id: number) => `/images/homes/${id}.jpg`
 export const gallery = (home: Home) =>
   home.photos.map((id, i) => ({
     src: photoUrl(id),
-    alt: `${home.name}, photo ${i + 1} of ${home.photos.length}`,
+    alt: `${home.name}, sample illustration ${i + 1} of ${home.photos.length}`,
   }))
 
 const DAY = 86_400_000

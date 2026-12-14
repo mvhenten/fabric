@@ -188,18 +188,18 @@ const photo = (name: string, alt: string) => ({
   alt,
 })
 const CABIN = [
-  photo("cabin-front", "Photo 1 of the cabin"),
-  photo("cabin-living", "Photo 2 of the cabin"),
-  photo("cabin-bedroom", "Photo 3 of the cabin"),
-  photo("cabin-bathroom", "Photo 4 of the cabin"),
-  photo("cabin-garden", "Photo 5 of the cabin"),
-  photo("cabin-evening", "Photo 6 of the cabin"),
+  photo("cabin-front", "Pale oval above a mauve field"),
+  photo("cabin-living", "Pale oval above a brown field"),
+  photo("cabin-bedroom", "Green and violet bands"),
+  photo("cabin-bathroom", "Pale oval above a violet field"),
+  photo("cabin-garden", "Tan and green bands"),
+  photo("cabin-evening", "Small pale oval above a brown field"),
 ]
 const MILL = [
-  photo("mill-front", "Photo 1 of the mill"),
-  photo("mill-wheel", "Photo 2 of the mill"),
-  photo("mill-room", "Photo 3 of the mill"),
-  photo("mill-meadow", "Photo 4 of the mill"),
+  photo("mill-front", "Pale oval above a teal field"),
+  photo("mill-wheel", "Pale oval above a blue field"),
+  photo("mill-room", "Pale oval above a violet band"),
+  photo("mill-meadow", "Blue, mauve and brown bands"),
 ]
 
 export default function GallerySample() {

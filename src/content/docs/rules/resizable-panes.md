@@ -1,6 +1,6 @@
 ---
 title: "Collapsible, resizable panes"
-description: "Every sidebar, section list and right-hand panel collapses with one toggle and resizes by dragging its edge; each user's width and collapsed state persist."
+description: "Collapse each sidebar, section list and right-hand panel with one toggle. Drag its edge to resize it. The browser remembers its width and collapsed state."
 sidebar:
   order: 5
 ---
@@ -18,7 +18,7 @@ Every pane beside the content collapses and resizes: the left sidebar, the secti
 - The edge is a focusable separator with an accessible name, such as "Resize sidebar". The left and right arrow keys resize it in small steps.
 - Each pane has a minimum and a maximum width, so content always fits.
 - A collapsed pane has no drag edge. Expanding it brings back the width the user chose.
-- The browser's local storage keeps each user's widths and collapsed states across pages and visits. They load before the first paint, so nothing jumps.
+- Store pane widths and collapsed states in the browser's local storage. Restore them before the first paint.
 - With the right-hand panel collapsed, the page behind it is free to use. Expanding it shows the item again.
 - Widths and collapsed states belong to the user, so they never go into the link.
 - Phones and portrait tablets have no side panes to resize (see [Phones and tablets](/rules/phones-and-tablets/)).

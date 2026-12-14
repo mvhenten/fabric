@@ -72,7 +72,7 @@ export const SESSIONS: Session[] = [
       "$ npm test -- webhooks\n✓ 24 passed",
       "Pushing feat/webhook-retries and opening the pull request.",
       "$ gh pr create --fill\nPull request opened.",
-      "Opened #412. Waiting for the review check.",
+      "Waiting for the review check.",
     ],
   },
   {
