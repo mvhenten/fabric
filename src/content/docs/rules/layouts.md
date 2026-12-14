@@ -39,7 +39,7 @@ Don't:
 A collapsible filter panel on the left and a large table on the right.
 
 **Use it** for large data sets that users search, filter, sort and compare.
-For fewer than 10 items, keep sorting and omit the filter panel. Use Board for work that moves through stages.
+For fewer than 10 items, keep sorting and omit the filter panel.
 
 Do:
 - Show active filters, with a way to clear them.

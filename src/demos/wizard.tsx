@@ -92,7 +92,6 @@ export default function WizardSample() {
                   <span className="block text-sm font-label">
                     {s.title} {s.optional && <span className="text-xs text-faint">Optional</span>}
                   </span>
-                  <span className="block text-xs text-muted-foreground">{s.description}</span>
                 </span>
               </button>
             </li>
@@ -113,7 +112,7 @@ export default function WizardSample() {
               <Field data-invalid={stepHasErrors(0) && !!errors.repository}>
                 <FieldLabel htmlFor="wizard-repo">Repository</FieldLabel>
                 <Input id="wizard-repo" placeholder="owner/name" value={draft.repository} onChange={set("repository")} />
-                <FieldDescription>Use `owner/repository`, for example `acme/website`.</FieldDescription>
+                <FieldDescription>Use <code>owner/repository</code>, for example <code>acme/website</code>.</FieldDescription>
                 {stepHasErrors(0) && <FieldError>{errors.repository}</FieldError>}
               </Field>
               <Field>

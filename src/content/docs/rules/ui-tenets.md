@@ -33,7 +33,7 @@ The server searches, filters and sorts, so tables use paginated lists with page 
 
 ### 3. Viewing and editing are separate
 
-A page only shows data. Each part that can change has an edit button. It opens an overlay over one third or two thirds of the page, as the task needs, and the page stays visible behind it. Clicking outside the editor closes it. Completed saves stay in place.
+A page only shows data. Each part that can change has an edit button. It opens an overlay over one third or two thirds of the page, as the task needs, and the page stays visible behind it. Clicking outside the editor closes it.
 
 Users edit in place only where moving items is the main way they work:
 
@@ -57,7 +57,7 @@ A flow with several steps or complex interactions, such as onboarding or setting
 
 ### 7. Responsive means native to each device
 
-We never shrink the desktop design onto a phone. Adapt the layout and controls to the screen size and input method:
+Adapt the layout and controls to the screen size and input method:
 
 - Phone: native navigation, built for one thumb.
 - Tablet: its own way of working, with multi-finger gestures.
