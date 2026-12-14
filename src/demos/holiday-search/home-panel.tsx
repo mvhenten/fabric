@@ -20,7 +20,7 @@ export function HomePanel({ id, brief, onClose }: { id: string; brief: Brief; on
     <RightPanel title={home.name} description={`${home.place}, ${home.region} · on ${home.site}`} onClose={onClose}>
       <Gallery images={gallery(home)} label={home.name} />
 
-      <Section title="Your vote" description="Vote on this home. You can mark one home as your favourite.">
+      <Section title="Your vote" description="You can mark one home as your favourite.">
         <VoteButtons home={home} />
       </Section>
 

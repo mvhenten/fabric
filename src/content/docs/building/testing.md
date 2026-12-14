@@ -62,7 +62,7 @@ export default defineConfig({
 })
 ```
 
-Find controls by role and accessible name so the test verifies the control can be found by the name users hear:
+Use role and accessible name to locate controls in browser tests:
 
 ```ts
 test("the search lives in the link, and an item opens in the right-hand panel", async ({ page }) => {
