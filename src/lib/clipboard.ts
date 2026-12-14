@@ -5,7 +5,7 @@
 // outside a browser.
 
 export type ClipboardLike = { writeText(text: string): Promise<void> }
-export type DocumentLike = Pick<Document, "createElement" | "body" | "execCommand">
+export type DocumentLike = Pick<Document, "createElement" | "body" | "execCommand" | "activeElement">
 
 export async function copyText(text: string, deps: { clipboard?: ClipboardLike; doc?: DocumentLike } = {}): Promise<boolean> {
   const clipboard = deps.clipboard ?? (typeof navigator === "undefined" ? undefined : navigator.clipboard)
@@ -21,6 +21,9 @@ export async function copyText(text: string, deps: { clipboard?: ClipboardLike; 
   const doc = deps.doc ?? (typeof document === "undefined" ? undefined : document)
   if (doc === undefined) return false
 
+  // Selecting the scratch textarea moves focus to it, so put focus back where
+  // it was, as the data grid does after its copy.
+  const focusTarget = doc.activeElement as HTMLElement | null
   const area = doc.createElement("textarea") as HTMLTextAreaElement
   area.value = text
   area.setAttribute("readonly", "")
@@ -36,5 +39,6 @@ export async function copyText(text: string, deps: { clipboard?: ClipboardLike; 
     copied = false
   }
   doc.body.removeChild(area)
+  focusTarget?.focus()
   return copied
 }

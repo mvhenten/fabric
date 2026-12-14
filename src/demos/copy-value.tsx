@@ -16,9 +16,6 @@ export default function CopyValueSample() {
           <code className="min-w-0 flex-1 break-all rounded bg-muted px-1.5 py-0.5 font-mono text-sm">{API_TOKEN}</code>
           <CopyButton value={API_TOKEN} label="API token" withLabel />
         </div>
-        <p className="text-dense text-muted-foreground">
-          The button confirms in place for a moment. No toast, no banner.
-        </p>
       </section>
       <section className="grid gap-3">
         <h3 className="text-xs tracking-label text-faint uppercase">Name and value pairs</h3>
