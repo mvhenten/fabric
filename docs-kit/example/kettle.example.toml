@@ -1,0 +1,9 @@
+[queue]
+path = "/var/lib/kettle"
+
+[workers]
+count = 4
+
+[retries]
+attempts = 3
+backoff = "10s"
