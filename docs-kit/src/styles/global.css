@@ -124,6 +124,7 @@ h1#_top {
   }
   /* See Full-height sidebar. */
   .page > .header {
+    position: absolute;
     inset-inline-start: var(--sl-sidebar-width);
     width: auto;
     inset-inline-end: 0;
