@@ -102,6 +102,12 @@ h1#_top {
 .page > .header {
   position: absolute;
 }
+@media (max-width: 49.99rem) {
+  .page:has(#starlight__sidebar:popover-open) > .header {
+    position: fixed;
+    background-color: var(--sl-color-black);
+  }
+}
 .page > .header,
 .content-panel + .content-panel,
 .mobile-preferences,

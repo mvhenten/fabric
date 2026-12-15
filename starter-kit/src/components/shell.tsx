@@ -136,7 +136,7 @@ export function Shell() {
       <div className="flex h-svh">
         <aside
           className={cn(
-            "sticky top-0 hidden h-svh shrink-0 flex-col gap-6 overflow-y-auto px-3 py-5 transition-[width] duration-200 md:flex",
+            "hidden shrink-0 flex-col gap-6 overflow-y-auto px-3 py-5 transition-[width] duration-200 md:flex",
             collapsed ? "w-[76px]" : "w-[248px]"
           )}
         >
