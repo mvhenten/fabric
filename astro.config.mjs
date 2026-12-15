@@ -1,8 +1,22 @@
 import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
+import { existsSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import { DEMO_APPS } from "./src/lib/demo-apps.mjs";
+
+// The dev server answers a directory URL with the index.html under public/, as Pages does,
+// so the built docs kit at /demos/docs-site/app/ opens in dev too.
+const publicDirectoryIndex = {
+  name: "public-directory-index",
+  configureServer(server) {
+    server.middlewares.use((request, _response, next) => {
+      const path = request.url?.split("?")[0] ?? "";
+      if (path.endsWith("/") && existsSync(`public${decodeURI(path)}index.html`)) request.url = `${path}index.html`;
+      next();
+    });
+  },
+};
 
 // Pages serves the site from https://fabric.technischepartij.nl/ (its custom domain).
 export default defineConfig({
@@ -49,5 +63,5 @@ for (const pane of ["sidebar", "sections"]) {
     }),
     react(),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss(), publicDirectoryIndex] },
 });

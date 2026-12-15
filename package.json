@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:docs-kit": "npm --prefix docs-kit run build -- --base /demos/docs-site/app/ --site https://fabric.technischepartij.nl --outDir ../public/demos/docs-site/app",
+    "predev": "npm run build:docs-kit",
     "dev": "astro dev",
+    "prebuild": "npm run build:docs-kit",
     "build": "astro build",
     "preview": "astro preview",
     "test": "node --test \"src/**/*.test.ts\"",

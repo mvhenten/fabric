@@ -3,3 +3,5 @@ dist/
 .astro/
 test-results/
 playwright-report/
+.tmp/
+public/demos/docs-site/app/

@@ -6,4 +6,5 @@ export const DEMO_APPS = [
   { label: "Email and calendar", link: "/demos/email-calendar/" },
   { label: "Holiday home search", link: "/demos/holiday-search/" },
   { label: "Task board", link: "/demos/task-board/" },
+  { label: "Docs site", link: "/demos/docs-site/" },
 ];
