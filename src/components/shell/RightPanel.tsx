@@ -54,7 +54,7 @@ export function RightPanel({
     return (
       <aside
         aria-label={title}
-        className="absolute inset-y-0 right-0 z-20 hidden w-12 flex-col items-center gap-2 py-4 @md:flex"
+        className="absolute top-14 right-0 bottom-0 z-20 hidden w-12 flex-col items-center gap-2 py-4 @md:flex"
       >
         <Button variant="ghost" size="icon" aria-label={`Expand ${title}`} aria-expanded={false} onClick={() => collapse(false)}>
           <PanelRightOpenIcon />

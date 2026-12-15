@@ -133,7 +133,7 @@ export function Shell() {
   }
   return (
     <TooltipProvider delay={300}>
-      <div className="flex min-h-svh">
+      <div className="flex h-svh">
         <aside
           className={cn(
             "sticky top-0 hidden h-svh shrink-0 flex-col gap-6 overflow-y-auto px-3 py-5 transition-[width] duration-200 md:flex",
@@ -177,7 +177,7 @@ export function Shell() {
             </Button>
             <AccountMenu />
           </header>
-          <main className="px-4 pt-5 pb-28 md:px-10 md:pt-9">
+          <main className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-28 md:px-10 md:pt-9">
             <Outlet />
           </main>
         </div>

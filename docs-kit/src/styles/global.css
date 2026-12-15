@@ -99,6 +99,9 @@ h1#_top {
 :root {
   --sl-mobile-toc-height: 0rem;
 }
+.page > .header {
+  position: absolute;
+}
 .page > .header,
 .content-panel + .content-panel,
 .mobile-preferences,
@@ -124,7 +127,6 @@ h1#_top {
   }
   /* See Full-height sidebar. */
   .page > .header {
-    position: absolute;
     inset-inline-start: var(--sl-sidebar-width);
     width: auto;
     inset-inline-end: 0;

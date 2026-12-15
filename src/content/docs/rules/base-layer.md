@@ -11,4 +11,4 @@ Everything on the base layer of the screen has no background of its own. That co
 
 Only surfaces that float above the base layer paint a background: panels, sheets, menus, the tab bar and cards.
 
-The [app shell sample](/samples/app-shell/) is the reference for this rule. Its sidebar and top bar paint nothing, and its top bar scrolls away with the page.
+The [app shell sample](/samples/app-shell/) is the reference for this rule. Its sidebar and top bar paint nothing.
