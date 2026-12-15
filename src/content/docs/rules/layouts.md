@@ -1,6 +1,6 @@
 ---
 title: "Layouts"
-description: "The page layouts (Dashboard, Three-column, Table, Board, Cards, Detail page, Settings, Wizard) and when to use each."
+description: "The page layouts (Dashboard, Three-column, Table, Board, Cards, Detail page, Settings, Wizard, Docs) and when to use each."
 sidebar:
   order: 3
 ---
@@ -117,3 +117,15 @@ Don't:
 ## Wizard
 
 A full-screen flow of numbered steps. See the [Wizard](/components/wizard/) component.
+
+## Docs
+
+The sidebar of sections, the page's section list on the left, then the article.
+
+**Use it** for product documentation.
+**Don't use it** for an app.
+
+Do:
+- Start the site from the [docs kit](/building/docs-kit/).
+
+See the [Docs site](/demos/docs-site/) demo.

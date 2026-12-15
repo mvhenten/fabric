@@ -5,7 +5,9 @@ sidebar:
   order: 1
 ---
 
-The [starter kit](/building/starter-kit/) configures React, Vite, TanStack Router, TanStack Query, shadcn/ui and Tailwind.
+Documentation sites start from the [docs kit](/building/docs-kit/) on Starlight. Apps start from the [starter kit](/building/starter-kit/).
+
+The starter kit configures React, Vite, TanStack Router, TanStack Query, shadcn/ui and Tailwind.
 
 | Library | What it does here |
 | --- | --- |
