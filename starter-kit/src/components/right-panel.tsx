@@ -27,7 +27,7 @@ export function RightPanel({
       <aside
         aria-label={title}
         className={cn(
-          "absolute inset-y-0 right-0 flex w-full flex-col gap-4 overflow-y-auto rounded-l-xl bg-card p-6 shadow-float",
+          "absolute inset-y-0 right-0 flex w-full flex-col gap-4 overflow-y-auto bg-card p-6 shadow-float",
           width === "third" ? "md:w-1/3 md:min-w-96" : "md:w-2/3"
         )}
       >
