@@ -15,6 +15,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
+/* Desktop is a posture, not a width: a portrait tablet with a touch screen gets the phone layout. */
+@custom-variant desktop {
+  @media (min-width: 1024px) and (not ((orientation: portrait) and (pointer: coarse))) {
+    @slot;
+  }
+}
+
 /* 1. The palette. */
 :root {
   color-scheme: light;
@@ -359,6 +366,12 @@
 @utility wash {
   background: var(--fabric-wash);
   background-attachment: fixed;
+}
+
+/* An app installed to a home screen keeps its content clear of the notch and the home bar. */
+@utility safe-area-frame {
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
 }
 
 /* Cuts motion to nothing when the system asks for reduced motion. */
