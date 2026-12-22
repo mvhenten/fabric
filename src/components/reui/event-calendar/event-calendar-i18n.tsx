@@ -52,9 +52,13 @@ interface EventCalendarI18nConfig {
     days: (count: number) => string
     agenda: string
     resource: string
+    year: string
   }
   /** date-fns format strings, applied with the calendar `locale`. */
   formats: {
+    yearTitle: string
+    /** Month heading inside the year view. */
+    yearMonthTitle: string
     monthTitle: string
     /** Undefined = smart cross-month range via functions.formatTitle. */
     weekTitle?: string
@@ -142,6 +146,7 @@ const DEFAULT_LABELS: EventCalendarI18nConfig["labels"] = {
     days: "5",
     agenda: "A",
     resource: "G",
+    year: "Y",
   },
   toggleDayEvents: (count) => (count === 1 ? "1 event" : `${count} events`),
   eventDetails: (title) => title,
@@ -156,9 +161,12 @@ const DEFAULT_VIEW_NAMES: EventCalendarI18nConfig["viewNames"] = {
   days: (count) => (count === 1 ? "1 day" : `${count} days`),
   agenda: "Agenda",
   resource: "Time Grid",
+  year: "Year",
 }
 
 const DEFAULT_FORMATS: EventCalendarI18nConfig["formats"] = {
+  yearTitle: "yyyy",
+  yearMonthTitle: "MMMM",
   monthTitle: "MMMM yyyy",
   weekTitle: undefined,
   dayTitle: "EEEE, MMMM d, yyyy",
@@ -190,6 +198,9 @@ function makeDefaultFunctions(
   return {
     formatTitle: (view, { date, activeRange, locale }) => {
       const opts = { locale }
+      if (view === "year") {
+        return format(date, cfg.formats.yearTitle, opts)
+      }
       if (view === "month") {
         return format(date, cfg.formats.monthTitle, opts)
       }

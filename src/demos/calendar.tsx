@@ -1,4 +1,4 @@
-import { addDays, setHours, startOfDay, startOfWeek } from "date-fns"
+import { addDays, addMonths, setHours, startOfDay, startOfWeek } from "date-fns"
 import { useMemo, useState } from "react"
 
 import { EventCalendar } from "@/components/reui/event-calendar/event-calendar"
@@ -16,6 +16,11 @@ const events = (anchor: Date): CalendarEvent[] => {
     { id: "2", title: "Planning", start: at(2, 9), end: at(2, 10), color: "var(--color-chart-3)" },
     { id: "3", title: "Release", start: addDays(week, 4), end: addDays(week, 5), allDay: true, color: "var(--color-chart-2)" },
     { id: "4", title: "Retro", start: at(5, 15), end: at(5, 16), color: "var(--color-chart-4)" },
+    // A monthly review across the year, so the year view has days to mark.
+    ...Array.from({ length: 12 }, (_, i) => {
+      const day = setHours(addMonths(week, i - 6), 14)
+      return { id: `review-${i}`, title: "Monthly review", start: day, end: setHours(day, 15), color: "var(--color-chart-5)" }
+    }),
   ]
 }
 
