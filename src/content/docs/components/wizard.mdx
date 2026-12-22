@@ -20,12 +20,13 @@ Jump to Review, then back to Project. The step list marks the errors, and Create
 - Highlight the active step in the step list. Use its title as the page header and put any step instructions above the fields.
 - Mark each step that has validation errors.
 - A step the user can skip is marked "Optional".
-- Users move forward and back, and jump to any step at any time.
+- Users move forward and back, and jump to any step at any time. A step that can't open yet, or that already ran and can't run again, stays on the list, disabled, and says why.
 - A step that needs earlier choices shows a skeleton of its content, or says which step to finish first.
 - A step holds at most three form fields that belong together, such as a project's name, repository and description.
 - The last step sums up every choice, with a Create button.
 - Create stays disabled, with the reason, until every required step is valid.
 - After Create, the user lands on the item's list and sees it appear: a skeleton card in Cards, a new row in a table, the item in place on a calendar.
+- The step's content scrolls. The header and the buttons stay in view.
 - Exit closes the wizard at once, without asking, and throws the draft away.
 - On a phone, the top shows "Step 2 of 4". Tapping it opens the full step list in a sheet.
 
@@ -36,6 +37,8 @@ Jump to Review, then back to Project. The step list marks the errors, and Create
 - `onStepChange` gets the step the user moves or jumps to.
 - A step with non-empty `errors` is marked on the step list.
 - `finish` is the last step's button, such as Create. While `finishBlockedReason` is set, the button stays disabled and shows that reason next to it.
-- `onExit` closes the wizard at once and drops the draft.
+- `blockedReason` on a step disables it on the step list and shows the reason in place of its description.
+- `actions` replaces Back, Next and the finish button on the active step. Use it when the button does more than move on, such as "Test connection".
+- `onExit` closes the wizard at once and drops the draft. Leave it out only where there is no page to go back to, such as the first page of onboarding.
 - On a phone, the header shows "Step 2 of 4", with a mark when a step has errors. Tapping it opens the step list, with each step's title, in a [sheet](/rules/phones-and-tablets/). Picking a step closes the sheet.
 - It fills its parent. The task board's new-task wizard places it over the board.
