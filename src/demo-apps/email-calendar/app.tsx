@@ -97,7 +97,7 @@ function App() {
     <div className="@container relative flex h-full overflow-hidden wash text-foreground">
       <aside
         className={cn(
-          "hidden h-full shrink-0 flex-col gap-5 px-3 py-4 transition-[width] duration-200 md:flex",
+          "hidden h-full shrink-0 flex-col gap-5 px-3 py-4 transition-[width] duration-200 desktop:flex",
           collapsed ? "w-[68px]" : "w-60"
         )}
       >
@@ -168,14 +168,14 @@ function App() {
           {/* The one search, for the current section: the open folder, or the calendar. */}
           {section === "mail" ? <MailSearch params={params} navigate={navigate} className="max-w-md flex-1" /> : <EventSearch goTo={goTo} />}
           <div className="ml-auto flex items-center gap-2">
-            {section === "mail" && <PrimaryActionButton action={newMessage} className="hidden md:inline-flex" />}
+            {section === "mail" && <PrimaryActionButton action={newMessage} className="hidden @md:inline-flex" />}
             <Button variant="ghost" size="icon" aria-label="Notifications" onClick={() => open({ kind: "notifications" })}>
               <BellIcon />
             </Button>
             <AccountMenu />
           </div>
         </header>
-        <main className="min-h-0 flex-1 pb-20 md:pb-0">
+        <main className="min-h-0 flex-1 pb-20 desktop:pb-0">
           {section === "mail" ? (
             <MailPage
               params={params}
@@ -203,7 +203,7 @@ function App() {
 
       {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
       <TabBar
-        className="md:hidden"
+        className="desktop:hidden"
         tabs={[
           { label: "Mail", icon: MailIcon, current: section === "mail", onClick: () => goTo({ section: null, message: null }) },
           { label: "Calendar", icon: CalendarDaysIcon, current: section === "calendar", onClick: () => goTo({ section: "calendar", message: null }) },
