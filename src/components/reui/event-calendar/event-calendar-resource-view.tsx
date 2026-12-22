@@ -11,9 +11,9 @@ import {
   useEventCalendarViewSettings,
 } from "@/components/reui/event-calendar/event-calendar"
 import {
+  endsDrag,
   useEventCalendarGestures,
   wasRecentChipPress,
-  wasRecentDrag,
 } from "@/components/reui/event-calendar/event-calendar-dnd"
 import {
   EVENT_CALENDAR_GHOST,
@@ -23,10 +23,11 @@ import {
 import {
   flattenResources,
   getDayKey,
-  getDayTotalMinutes,
   packTimedSegments,
+  rangeFromDayMinutes,
   resolveOffDay,
   snapMinutes,
+  toDayMinutes,
   toZoned,
   zonedStartOfDay,
 } from "@/components/reui/event-calendar/event-calendar-lib"
@@ -42,7 +43,7 @@ import type {
 } from "@/components/reui/event-calendar/event-calendar-types"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-import { addDays, addMinutes } from "date-fns"
+import { addDays } from "date-fns"
 
 import { cn } from "cn"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -413,7 +414,7 @@ function EventCalendarResourceAllDayCell({
       onClick={(e) => {
         if (
           e.target === e.currentTarget &&
-          !wasRecentDrag() &&
+          !endsDrag(e) &&
           !wasRecentChipPress()
         ) {
           settings.onSlotClick?.(
@@ -489,9 +490,8 @@ function EventCalendarResourceColumn({
 
   const timeZone = settings.timeZone
   const dayStart = zonedStartOfDay(day, timeZone)
-  const totalMinutes = getDayTotalMinutes(day, timeZone)
   const boundsStartMin = startHour * 60
-  const boundsEndMin = Math.min(endHour * 60, totalMinutes)
+  const boundsEndMin = endHour * 60
   const boundsMinutes = Math.max(60, boundsEndMin - boundsStartMin)
 
   // Filter this resource's timed segments and repack per column.
@@ -534,11 +534,11 @@ function EventCalendarResourceColumn({
         drag.proposedResourceId ?? drag.occurrence.event.resourceId
       if (targetResourceId !== resource.id) return null
       const from = Math.max(
-        (drag.proposedStart.getTime() - dayStart.getTime()) / 60000,
+        toDayMinutes(drag.proposedStart, dayStart, timeZone),
         boundsStartMin
       )
       const to = Math.min(
-        (drag.proposedEnd.getTime() - dayStart.getTime()) / 60000,
+        toDayMinutes(drag.proposedEnd, dayStart, timeZone),
         boundsEndMin
       )
       if (to <= from) return null
@@ -600,11 +600,11 @@ function EventCalendarResourceColumn({
         return null
       }
       const from = Math.max(
-        (draft.start.getTime() - dayStart.getTime()) / 60000,
+        toDayMinutes(draft.start, dayStart, timeZone),
         boundsStartMin
       )
       const to = Math.min(
-        (draft.end.getTime() - dayStart.getTime()) / 60000,
+        toDayMinutes(draft.end, dayStart, timeZone),
         boundsEndMin
       )
       return to > from ? [from, to] : null
@@ -648,7 +648,7 @@ function EventCalendarResourceColumn({
       onClick={(e) => {
         if (
           e.target !== e.currentTarget ||
-          wasRecentDrag() ||
+          endsDrag(e) ||
           wasRecentChipPress()
         )
           return
@@ -662,10 +662,16 @@ function EventCalendarResourceColumn({
           Math.max(minutes, boundsStartMin),
           boundsEndMin - settings.slotDuration
         )
+        const { start, end } = rangeFromDayMinutes(
+          clamped,
+          clamped + settings.slotDuration,
+          dayStart,
+          timeZone
+        )
         settings.onSlotClick?.(
           {
-            date: addMinutes(dayStart, clamped),
-            end: addMinutes(dayStart, clamped + settings.slotDuration),
+            date: start,
+            end,
             allDay: false,
             view: "resource",
             resourceId: resource.id,

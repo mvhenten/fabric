@@ -1,0 +1,120 @@
+import { expect, type Page, test } from "@playwright/test"
+
+test.skip(({ isMobile }) => isMobile, "pointer and keys")
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/components/calendar/")
+})
+
+test("the arrow keys show a slot, stretch it, and Escape lets it go", async ({ page }) => {
+  const slot = page.locator("[data-slot=event-calendar-slot-draft]")
+  await page.getByRole("application", { name: "Time grid" }).focus()
+  await page.keyboard.press("ArrowDown")
+  await expect(slot).toBeVisible()
+  const height = (await slot.boundingBox())!.height
+  await page.keyboard.press("Shift+ArrowUp")
+  await expect.poll(async () => (await slot.boundingBox())!.height).toBeLessThan(height)
+  await page.keyboard.press("Escape")
+  await expect(slot).toBeHidden()
+})
+
+test("a drag that a slow page answers late still opens nothing", async ({ page }) => {
+  const event = page.getByRole("button", { name: /^Planning,/ })
+  const box = (await event.boundingBox())!
+  // the browser delivers the click after the release has been handled
+  await page.evaluate(() =>
+    window.addEventListener("pointerup", () => {
+      const until = performance.now() + 500
+      while (performance.now() < until);
+    }),
+  )
+  const before = await event.getAttribute("aria-label")
+  await page.mouse.move(box.x + box.width / 2, box.y + 10)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width / 2, box.y + 74, { steps: 5 })
+  await page.mouse.up()
+  await expect(event).not.toHaveAttribute("aria-label", before!)
+  await expect(page.getByRole("heading", { name: "Planning" })).toBeHidden()
+  await event.click()
+  await expect(page.getByRole("heading", { name: "Planning" })).toBeVisible()
+})
+
+test.describe("on the days the clocks change", () => {
+  test.use({ timezoneId: "Europe/Amsterdam", locale: "en-GB" })
+
+  // Opens the week of a day, shows the slot of that day's hour and names it as it is read out.
+  const showSlot = async (page: Page, now: string) => {
+    await page.clock.setFixedTime(now)
+    await page.reload()
+    const grid = page.getByRole("application", { name: "Time grid" })
+    await grid.focus()
+    await page.keyboard.press("ArrowDown")
+    return {
+      draft: page.locator("[data-slot=event-calendar-slot-draft]"),
+      read: page.locator("[data-slot=event-calendar-announcer]"),
+    }
+  }
+
+  test("the arrows walk the hour October repeats once, and Enter picks it", async ({ page }) => {
+    const { draft, read } = await showSlot(page, "2026-10-25T01:10:00+02:00")
+    const lines = ["1:00", "1:15", "1:30", "1:45", "2:00", "2:15", "2:30", "2:45", "3:00", "3:15"]
+    const top = (await draft.boundingBox())!.y
+    for (const line of lines.slice(1)) {
+      await page.keyboard.press("ArrowDown")
+      await expect(read).toHaveText(new RegExp(`25.*, ${line}\\b`))
+      await expect(draft).toBeVisible()
+    }
+    for (const line of lines.slice(0, -1).reverse()) {
+      await page.keyboard.press("ArrowUp")
+      await expect(read).toHaveText(new RegExp(`25.*, ${line}\\b`))
+      await expect(draft).toBeVisible()
+    }
+    expect((await draft.boundingBox())!.y).toBe(top)
+    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowDown")
+    await page.keyboard.press("Enter")
+    await expect(page.getByText("25/10/2026, 02:00:00")).toBeVisible()
+    await expect(page.getByText("25/10/2026, 02:30:00")).toBeVisible()
+  })
+
+  test("the arrows pass over the hour March skips, both ways", async ({ page }) => {
+    const { draft, read } = await showSlot(page, "2026-03-29T03:10:00+02:00")
+    await page.keyboard.press("ArrowDown")
+    for (const line of ["3:00", "1:45", "1:30"]) {
+      await page.keyboard.press("ArrowUp")
+      await expect(read).toHaveText(new RegExp(`29.*, ${line}\\b`))
+      await expect(draft).toBeVisible()
+    }
+    for (const line of ["1:45", "3:00", "3:15"]) {
+      await page.keyboard.press("ArrowDown")
+      await expect(read).toHaveText(new RegExp(`29.*, ${line}\\b`))
+      await expect(draft).toBeVisible()
+    }
+  })
+
+  test("a slot moved sideways onto the hour March skips keeps its length", async ({ page }) => {
+    const { draft, read } = await showSlot(page, "2026-03-30T02:10:00+02:00")
+    await expect(read).toHaveText(/30.*, 2:00\b/)
+    await page.keyboard.press("ArrowLeft")
+    await expect(read).toHaveText(/29.*, 3:00.*3:30/)
+    await expect(draft).toBeVisible()
+  })
+})
+
+test("a press on a control drafts nothing, and the next click on a slot does", async ({ page }) => {
+  const newEvent = page.getByRole("heading", { name: "New event" })
+  const tick = page.getByRole("checkbox", { name: "Notes sent" })
+  await tick.scrollIntoViewIfNeeded()
+  const box = (await tick.boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x, y - 50, { steps: 5 })
+  await page.mouse.up()
+  // the panel would open in the same task as the release
+  expect(await newEvent.count()).toBe(0)
+  // no wait between the tick and the click: it is a gesture of its own
+  await page.mouse.click(x, y)
+  await page.mouse.click(x, y - 50)
+  await expect(tick).toBeChecked()
+  await expect(newEvent).toBeVisible()
+})
