@@ -62,13 +62,13 @@ export function Wizard({
               if (inSheet) setStepsOpen(false)
             }}
             aria-current={index === activeStep ? "step" : undefined}
-            aria-label={`Step ${index + 1}: ${s.title}${hasErrors ? ", has errors" : ""}`}
             className={cn(
               "flex w-full gap-3 rounded-md p-2 text-left hover:bg-muted",
               index === activeStep && "bg-card shadow-soft"
             )}
           >
             <span
+              aria-hidden
               className={cn(
                 "grid size-6 shrink-0 place-content-center rounded-md border text-xs",
                 index === activeStep && "border-primary bg-primary text-primary-foreground",
@@ -77,8 +77,13 @@ export function Wizard({
             >
               {hasErrors ? <AlertCircleIcon className="size-3.5" /> : index + 1}
             </span>
-            <span className="min-w-0 text-sm font-label">
-              {s.title} {s.optional && <span className="text-xs text-faint">Optional</span>}
+            <span className="flex min-w-0 flex-col">
+              <span className="text-sm font-label">
+                <span className="sr-only">Step {index + 1}: </span>
+                {s.title} {s.optional && <span className="text-xs text-faint">Optional</span>}
+                {hasErrors && <span className="sr-only">, has errors</span>}
+              </span>
+              <span className="text-xs text-muted-foreground">{s.description}</span>
             </span>
           </button>
         </li>

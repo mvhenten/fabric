@@ -46,22 +46,30 @@ test.describe("desktop", () => {
     await page.getByRole("region", { name: "Messages" }).getByRole("listitem").getByRole("button").first().click()
     const article = page.getByRole("article")
     const first = await article.getAttribute("aria-label")
+    const url = page.url()
     const box = (await article.boundingBox())!
     for (const dx of [-300, 300]) {
       await page.mouse.move(box.x + box.width / 2, box.y + 200)
       await page.mouse.down()
       await page.mouse.move(box.x + box.width / 2 + dx, box.y + 200, { steps: 10 })
       await page.mouse.up()
+      // Checked after each drag: the two opposite drags could otherwise step away and back.
+      expect(page.url()).toBe(url)
     }
-    await page.waitForTimeout(300)
     await expect(article).toHaveAttribute("aria-label", first!)
   })
 
   test("the Select button starts selection mode from the keyboard", async ({ page }) => {
     await page.goto(APP)
-    await page.getByRole("button", { name: "Select", exact: true }).click()
+    await page.getByRole("button", { name: "Select", exact: true }).focus()
+    await page.keyboard.press("Enter")
+    // The Select button is gone, so focus moves to the bar that replaced it, not the page.
+    await expect(page.getByRole("toolbar", { name: "Selected messages" })).toBeFocused()
     const row = page.getByRole("region", { name: "Messages" }).getByRole("listitem").getByRole("button").first()
-    await row.focus()
+    for (let i = 0; i < 10 && !(await row.evaluate((el) => el === document.activeElement)); i++) {
+      await page.keyboard.press("Tab")
+    }
+    await expect(row).toBeFocused()
     await page.keyboard.press("Enter")
     await expect(page.getByText("1 selected")).toBeVisible()
     await expect(row).toHaveAttribute("aria-pressed", "true")
