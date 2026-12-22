@@ -1,0 +1,30 @@
+---
+title: "Swipeable row"
+description: "A list row that a finger drags sideways for one action on each side, such as Archive and Trash."
+sidebar:
+  order: 24
+---
+import Sample from "../../../components/Sample.astro";
+import SwipeableRow from "../../../demos/swipeable-row";
+
+<Sample file="swipeable-row"><SwipeableRow client:only="react" /></Sample>
+
+Drag a message right to archive it or left to move it to Trash, then let go. Undo brings it back.
+
+**Use it** in lists on a phone where users handle many items, such as messages.
+
+## How it works
+
+- `leading` is the action of a swipe right, and `trailing` of a swipe left. A side without an action doesn't move.
+- By default a swipe uncovers the action, and a tap on it acts.
+- With `actOnRelease` the swipe is one movement. The row follows the finger, and the action acts when the finger lets go past 96px. From there its colour is full. Below that, the row slides back. Only the distance counts, never the speed.
+- When the phone takes the touch over halfway, such as for Android's Back, the row slides back and nothing happens.
+
+## Do
+
+- Offer Undo after every action with `actOnRelease`.
+- Give each action a button too, in the row or on the open item, for users who can't swipe.
+
+## Don't
+
+- Use `actOnRelease` for an action that can't be undone, such as deleting for good.
