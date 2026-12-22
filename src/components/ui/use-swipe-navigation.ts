@@ -32,8 +32,8 @@ export function useSwipeNavigation({
       else if (mx > 0) onPrevious?.()
       else onNext?.()
     },
-    // Without pointer capture, a tap still clicks the button under the finger.
-    { axis: "x", filterTaps: true, pointer: { capture: false } }
+    // Touch only: a mouse drag on an open item selects its text.
+    { axis: "x", filterTaps: true, pointer: { touch: true } }
   )
   return { ref, bind: () => ({ ...drag(), style: { touchAction: "pan-y" } }) }
 }
