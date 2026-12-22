@@ -2,7 +2,6 @@ import { PanelRightCloseIcon, PanelRightOpenIcon, XIcon } from "lucide-react"
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { cn } from "cn"
 
 import { resizable, storeCollapsed, storedCollapsed, storedWidth } from "./pane"
 
