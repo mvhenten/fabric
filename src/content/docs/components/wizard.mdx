@@ -28,3 +28,13 @@ Jump to Review, then back to Project. The step list marks the errors, and Create
 - After Create, the user lands on the item's list and sees it appear: a skeleton card in Cards, a new row in a table, the item in place on a calendar.
 - Exit closes the wizard at once, without asking, and throws the draft away.
 - On a phone, the top shows "Step 2 of 4". Tapping it opens the full step list in a sheet.
+
+## The component
+
+`Wizard` lays out the flow: the header with Exit, the step list, the active step's title and description, and the Back, Next and finish buttons. The caller holds the draft and the active step, and renders the active step's fields as its children.
+
+- `onStepChange` gets the step the user moves or jumps to.
+- A step with non-empty `errors` is marked on the step list.
+- `finish` is the last step's button, such as Create. While `finishBlockedReason` is set, the button stays disabled and shows that reason next to it.
+- `onExit` closes the wizard at once and drops the draft.
+- It fills its parent. The task board's new-task wizard places it over the board.

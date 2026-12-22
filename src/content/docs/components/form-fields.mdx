@@ -9,6 +9,10 @@ import FormFields from "../../../demos/form-fields";
 
 <Sample file="form-fields"><FormFields client:only="react" /></Sample>
 
-Type a letter into the number field, then press Continue with the fields empty.
+Type a letter into the number field, then press Continue with the fields empty. Type a password and press the eye button to see it.
 
 Form fields use shadcn's Field components as they come. [Rule 11](/rules/ui-tenets/#11-forms-state-what-they-expect) covers what a form states up front and how its errors read.
+
+## Password field
+
+`PasswordInput` is an input with a show and hide button inside it. The button only switches the input between hidden and plain text, so password managers fill and save it as they do any field. It takes every prop of `Input` except `type`.

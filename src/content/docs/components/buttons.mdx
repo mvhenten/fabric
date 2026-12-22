@@ -9,6 +9,12 @@ import Buttons from "../../../demos/buttons";
 
 <Sample file="buttons"><Buttons client:only="react" /></Sample>
 
+Choose Delete project and type the project name. The delete button arms only when the name matches. This demo's server then refuses, and the reason shows under the buttons.
+
 - Each area has at most one primary button.
 - Use secondary buttons for supporting actions. Use a ghost button for a low-emphasis action such as Share.
 - Red is only for one-way actions, such as delete.
+
+## Confirm in place
+
+`ConfirmAction` asks before a one-way action, in place of the button that starts it, with no overlay. It shows what will happen in one sentence. With `confirmText`, the user types that text, such as the item's name, to arm the confirm button (see [rule 13](/rules/ui-tenets/#13-delete-with-friction)). Cancel or Escape brings the button back. While the action runs, the confirm button shows a spinner. A refusal from the server shows under the buttons, and the confirm button stays there to try again.
