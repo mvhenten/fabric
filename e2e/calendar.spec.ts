@@ -90,6 +90,14 @@ test.describe("on the days the clocks change", () => {
       await expect(draft).toBeVisible()
     }
   })
+
+  test("a slot moved sideways onto the hour March skips keeps its length", async ({ page }) => {
+    const { draft, read } = await showSlot(page, "2026-03-30T02:10:00+02:00")
+    await expect(read).toHaveText(/30.*, 2:00\b/)
+    await page.keyboard.press("ArrowLeft")
+    await expect(read).toHaveText(/29.*, 3:00.*3:30/)
+    await expect(draft).toBeVisible()
+  })
 })
 
 test("a press on a control drafts nothing, and the next click on a slot does", async ({ page }) => {
