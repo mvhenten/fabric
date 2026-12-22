@@ -58,7 +58,14 @@ import { addDays, type Locale } from "date-fns"
 
 import { cn } from "cn"
 
-const BASE_VIEWS: CalendarView[] = ["month", "week", "day", "days", "agenda"]
+const BASE_VIEWS: CalendarView[] = [
+  "month",
+  "week",
+  "day",
+  "days",
+  "agenda",
+  "year",
+]
 const ALL_VIEWS: CalendarView[] = [...BASE_VIEWS, "resource"]
 
 const DEFAULT_INTERACTIONS: EventCalendarInteractions = {
@@ -1368,6 +1375,7 @@ interface EventCalendarClassNames {
   dayColumn?: string
   allDaySection?: string
   agendaView?: string
+  yearView?: string
   event?: string
   /** The styled hover tooltip popup (viewConfig.eventTooltip). */
   eventTooltip?: string

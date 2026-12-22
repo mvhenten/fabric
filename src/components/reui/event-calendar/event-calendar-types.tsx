@@ -1,6 +1,13 @@
 type EventCalendarEventId = string
 
-type CalendarView = "month" | "week" | "day" | "days" | "agenda" | "resource"
+type CalendarView =
+  | "month"
+  | "week"
+  | "day"
+  | "days"
+  | "agenda"
+  | "resource"
+  | "year"
 
 /** Bookable resource. The resource view flattens children and renders leaves
  *  only, as booking columns; a parent's own title never renders. */

@@ -64,7 +64,7 @@ export function CalendarPage({
           onEventUpdate={() => true}
           onEventClick={({ event }) => navigate({ event: event.id })}
           defaultView={window.innerWidth < 768 ? "day" : "week"}
-          views={["day", "week", "month", "agenda"]}
+          views={["day", "week", "month", "year", "agenda"]}
           defaultDate={date}
           onDateChange={(next) => navigate({ date: isoDay(next) }, { replace: true })}
           weekStartsOn={1}

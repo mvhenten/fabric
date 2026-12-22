@@ -13,12 +13,14 @@ import {
   addDays,
   addMonths,
   addWeeks,
+  addYears,
   differenceInCalendarDays,
   differenceInMinutes,
   format,
   startOfDay,
   startOfMonth,
   startOfWeek,
+  startOfYear,
 } from "date-fns"
 
 type WeekStartsOn = 0 | 1 | 2 | 3 | 4 | 5 | 6
@@ -92,6 +94,12 @@ function getViewDateRange(
     }
   }
 
+  if (view === "year") {
+    const start = startOfYear(zoned)
+    const range = { start, end: addYears(start, 1) }
+    return { activeRange: range, visibleRange: range }
+  }
+
   if (view === "week") {
     const start = startOfWeek(zoned, { weekStartsOn })
     const range = { start, end: addWeeks(start, 1) }
@@ -139,6 +147,7 @@ function stepDate(
     if (zoned.getDate() !== lastDayOfZonedMonth(zoned)) return stepped
     return addDays(stepped, lastDayOfZonedMonth(stepped) - stepped.getDate())
   }
+  if (view === "year") return addYears(zoned, direction)
   if (view === "week") return addWeeks(zoned, direction)
   if (view === "day" || view === "resource") return addDays(zoned, direction)
   if (view === "days")

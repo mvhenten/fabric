@@ -15,9 +15,15 @@ The details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 - Users swipe from the left edge to go back.
 - A page header, on the pages that have one (see [App shell](/components/app-shell/#page-header)), is one compact line, with no subtitle or large title block. The content starts right under it. The edge swipe and the back control take users back.
 - The app's primary action, such as "New message", sits in the tab bar, not in the top bar or a page header.
-- In a list, users swipe left or right to move to the next or previous item.
+- A swipe on a row in a list acts on that row. It reveals one action on each side, such as Archive.
+- A swipe left or right on an open item moves to the next or previous item.
+- Users pull a list down from its top to refresh it.
 - The right-hand panel opens as a full-screen page.
 - A long press starts selection mode in lists and card grids.
+
+## Layout and safe area
+
+Build the phone layout first. The `desktop:` variant adds the desktop parts from 1024px, except on a touch screen held upright (see [Design tokens](/foundations/tokens/#posture-and-safe-area)). An app installed to a home screen puts `safe-area-frame` on its outer frame, so the notch and the home bar never cover its content.
 
 ## Tablets
 

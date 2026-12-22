@@ -61,6 +61,14 @@ Spacing uses Tailwind's 4px scale. The shell uses these sizes:
 - The top bar is 56px tall.
 - Page content is padded 16px on phones and 40px from the md breakpoint, with 20px and 36px above it.
 
+## Posture and safe area
+
+The `desktop:` variant turns on the desktop layout. It matches a window at least 1024px wide, unless the screen is a touch screen held upright. So a portrait tablet gets the phone layout, whatever its width (see [Phones and tablets](/rules/phones-and-tablets/)). Write the phone layout first, then add the desktop parts with `desktop:`, such as `hidden desktop:flex` on a sidebar and `desktop:hidden` on a tab bar.
+
+The sample above uses it. Open it in a 1024px wide portrait window with touch emulation, and it shows the tab bar instead of the sidebar.
+
+The `safe-area-frame` utility pads an element by the screen's safe area. An app installed to a home screen puts it on its outer frame, so its content stays clear of the notch and the home bar. In a browser tab the safe area is zero, so the padding is too. The page also needs `viewport-fit=cover` in its viewport meta tag.
+
 ## Radius
 
 Corner radius grows with size on a 5/7/11/15 scale. Nothing is rounder than 15px.

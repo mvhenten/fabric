@@ -3,19 +3,18 @@ import { type MouseEvent, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Input } from "@/components/ui/input"
+import { ConfirmAction } from "@/components/ui/confirm-action"
 import { cn } from "cn"
 
 const ITEMS = ["Atlas", "Beacon", "Comet", "Delta", "Echo", "Falcon", "Gemini", "Helix"]
 
 // Cards with checkboxes. Shift-click selects a range, Command-click adds or removes one.
 // While items are selected, the bulk action bar replaces the search and filter bar.
+// Delete asks for "delete" and the count, in place.
 export default function SelectionSample() {
   const [items, setItems] = useState(ITEMS)
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [anchor, setAnchor] = useState<number | null>(null)
-  const [confirming, setConfirming] = useState(false)
-  const [typed, setTyped] = useState("")
   const click = (index: number, event: MouseEvent) => {
     const name = items[index]
     const next = new Set(selected)
@@ -29,7 +28,6 @@ export default function SelectionSample() {
     setAnchor(index)
     setSelected(next)
   }
-  const confirmWord = `delete ${selected.size}`
   return (
     <div className="grid gap-4 p-6">
       {selected.size === 0 ? (
@@ -47,34 +45,20 @@ export default function SelectionSample() {
           <Button variant="ghost" size="sm" onClick={() => setSelected(new Set())}>
             <XIcon /> Select none
           </Button>
-          {!confirming ? (
-            <Button variant="destructive" size="sm" className="ml-auto" onClick={() => setConfirming(true)}>
-              <Trash2Icon /> Delete
-            </Button>
-          ) : (
-            <span className="ml-auto flex items-center gap-2">
-              <Input
-                aria-label={`Type "${confirmWord}" to confirm`}
-                placeholder={confirmWord}
-                className="h-8 w-36"
-                value={typed}
-                onChange={(event) => setTyped(event.target.value)}
-              />
-              <Button
-                variant="destructive"
-                size="sm"
-                disabled={typed !== confirmWord}
-                onClick={() => {
-                  setItems(items.filter((i) => !selected.has(i)))
-                  setSelected(new Set())
-                  setConfirming(false)
-                  setTyped("")
-                }}
-              >
-                Delete {selected.size}
-              </Button>
-            </span>
-          )}
+          <div className="ml-auto max-w-full">
+            <ConfirmAction
+              label="Delete"
+              icon={<Trash2Icon />}
+              description={`This removes ${selected.size === 1 ? "the selected project" : `the ${selected.size} selected projects`} for good.`}
+              confirmText={`delete ${selected.size}`}
+              confirmLabel={`Delete ${selected.size}`}
+              destructive
+              onConfirm={() => {
+                setItems(items.filter((i) => !selected.has(i)))
+                setSelected(new Set())
+              }}
+            />
+          </div>
         </div>
       )}
       <div className="grid grid-cols-2 gap-3 @container sm:grid-cols-4">

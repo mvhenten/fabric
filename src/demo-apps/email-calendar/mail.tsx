@@ -4,31 +4,39 @@ import {
   ArchiveIcon,
   ArrowLeftIcon,
   CalendarDaysIcon,
+  CheckIcon,
   ChevronLeftIcon,
   FolderIcon,
   ChevronRightIcon,
   FlagIcon,
   InboxIcon,
+  MailIcon,
   MailOpenIcon,
   PencilIcon,
   ReplyIcon,
   SearchIcon,
   Trash2Icon,
+  XIcon,
 } from "lucide-react"
 import { useState } from "react"
 
 import type { CalendarEvent } from "@/components/reui/event-calendar/event-calendar-types"
+import { ThreeColumn } from "@/components/shell/ThreeColumn"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { PullToRefresh } from "@/components/ui/pull-to-refresh"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
+import { SwipeableRow } from "@/components/ui/swipeable-row"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
+import { useLongPress } from "@/components/ui/use-long-press"
+import { useSwipeNavigation } from "@/components/ui/use-swipe-navigation"
 import { cn } from "cn"
 
 import {
@@ -71,9 +79,19 @@ const shortDate = (date: Date) =>
     : date.toLocaleDateString(undefined, { day: "numeric", month: "short" })
 const longDate = (date: Date) => date.toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" })
 
+// The list the link asks for: the folder, search, filter, sort and page.
+const mailQuery = (params: URLSearchParams): MailQuery => ({
+  folder: (params.get("folder") ?? "inbox") as FolderId,
+  search: params.get("q") ?? "",
+  filter: (params.get("filter") ?? "all") as MailFilter,
+  sort: (params.get("sort") ?? "newest") as MailSort,
+  page: Number(params.get("page") ?? 0),
+})
+
 // The three-column mail view: the folders sit in the sidebar, then the message list,
 // then the reading pane. A phone shows the list alone and opens a message as its page;
-// its folders open in a sheet.
+// its folders open in a sheet. On an open message, a swipe moves to the next or
+// previous message in the list, and a swipe from the left edge goes back to it.
 export function MailPage({
   params,
   navigate,
@@ -86,30 +104,42 @@ export function MailPage({
   onFolders: () => void
 }) {
   const selected = params.get("message")
+  const query = mailQuery(params)
+  const list = useQuery({ queryKey: ["messages", query], queryFn: () => fetchMessages(query), placeholderData: keepPreviousData })
+  const ids = list.data?.items.map((m) => m.id) ?? []
+  const index = selected ? ids.indexOf(selected) : -1
+  const step = (by: number) => {
+    const next = index >= 0 ? ids[index + by] : undefined
+    if (next) navigate({ message: next })
+  }
   return (
-    <div className="flex h-full min-h-0">
-      <section
-        aria-label="Messages"
-        className={cn("flex min-h-0 w-full flex-col md:w-[22rem] md:shrink-0 lg:w-[26rem]", selected && "hidden md:flex")}
-      >
-        <MessageList params={params} navigate={navigate} onCompose={onCompose} onFolders={onFolders} />
-      </section>
-      <section
-        aria-label="Reading pane"
-        className={cn("min-h-0 min-w-0 flex-1 overflow-y-auto bg-card md:rounded-tl-xl", !selected && "hidden md:block")}
-      >
-        {selected ? (
-          <ReadingPane id={selected} navigate={navigate} events={events} onCompose={onCompose} />
-        ) : (
-          <Empty className="h-full">
-            <EmptyHeader>
-              <EmptyMedia variant="icon"><MailOpenIcon /></EmptyMedia>
-              <EmptyTitle>Select a message</EmptyTitle>
-            </EmptyHeader>
-          </Empty>
-        )}
-      </section>
-    </div>
+    <ThreeColumn
+      listTitle="Messages"
+      name="mail-list"
+      defaultListWidth={384}
+      minListWidth={280}
+      list={<MessageList key={query.folder} params={params} navigate={navigate} onCompose={onCompose} onFolders={onFolders} />}
+      item={
+        selected ? (
+          <ReadingPane
+            id={selected}
+            navigate={navigate}
+            events={events}
+            onCompose={onCompose}
+            onNext={() => step(1)}
+            onPrevious={() => step(-1)}
+          />
+        ) : null
+      }
+      empty={
+        <Empty className="h-full">
+          <EmptyHeader>
+            <EmptyMedia variant="icon"><MailOpenIcon /></EmptyMedia>
+            <EmptyTitle>Select a message</EmptyTitle>
+          </EmptyHeader>
+        </Empty>
+      }
+    />
   )
 }
 
@@ -119,15 +149,24 @@ function MessageList({
   onCompose,
   onFolders,
 }: UrlState & { onCompose: (draft: Draft) => void; onFolders: () => void }) {
-  const folder = (params.get("folder") ?? "inbox") as FolderId
-  const query: MailQuery = {
-    folder,
-    search: params.get("q") ?? "",
-    filter: (params.get("filter") ?? "all") as MailFilter,
-    sort: (params.get("sort") ?? "newest") as MailSort,
-    page: Number(params.get("page") ?? 0),
-  }
+  const query = mailQuery(params)
+  const folder = query.folder
   const selected = params.get("message")
+  const queryClient = useQueryClient()
+  // A long press on a row starts selection mode; it lasts while any row is selected.
+  const [picked, setPicked] = useState<Set<string>>(new Set())
+  const selecting = picked.size > 0
+  const toggle = (id: string) => {
+    const next = new Set(picked)
+    if (next.has(id)) next.delete(id)
+    else next.add(id)
+    setPicked(next)
+  }
+  const update = useMutation({
+    mutationFn: ({ ids, patch }: { ids: string[]; patch: Partial<Message> }) => Promise.all(ids.map((id) => updateMessage(id, patch))),
+    onSettled: () => queryClient.invalidateQueries(),
+  })
+  const away = folder === "archive" || folder === "trash"
   const label = FOLDERS.find((f) => f.id === folder)!.label
   const result = useQuery({ queryKey: ["messages", query], queryFn: () => fetchMessages(query), placeholderData: keepPreviousData })
   const data = result.data
@@ -139,83 +178,129 @@ function MessageList({
   return (
     <>
       <div className="grid gap-3 px-4 pt-2 pb-3 md:px-6">
-        <div className="flex flex-wrap items-center gap-2">
-          {/* On wider screens the sidebar lists the folders. On a phone this button names the open one. */}
-          <Button variant="secondary" size="sm" className="md:hidden" aria-label={`Folders, ${label} open`} onClick={onFolders}>
-            <FolderIcon /> {label}
-          </Button>
-          {!small && (
-            <Tabs value={query.filter} onValueChange={(value) => navigate({ filter: value === "all" ? null : value, page: null })}>
-              <TabsList>
-                {(["all", "unread", "flagged"] as const).map((f) => (
-                  <TabsTrigger key={f} value={f}>
-                    {{ all: "All", unread: "Unread", flagged: "Flagged" }[f]}
-                    {data && <span className="text-faint tabular-nums">{data.counts[f]}</span>}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
-          )}
-          <Select value={query.sort} onValueChange={(value) => navigate({ sort: value === "newest" ? null : value, page: null })} items={SORTS}>
-            <SelectTrigger size="sm" className="ml-auto" aria-label="Sort"><SelectValue /></SelectTrigger>
-            <SelectContent align="end">
-              {SORTS.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        </div>
+        {selecting ? (
+          // While rows are selected, the bulk action bar replaces the filter bar.
+          <div className="flex flex-wrap items-center gap-2 rounded-md bg-card p-1.5 shadow-soft">
+            <span className="px-2 text-sm">{picked.size} selected</span>
+            <Button variant="ghost" size="sm" onClick={() => setPicked(new Set(data?.items.map((m) => m.id)))}>Select all</Button>
+            <Button variant="ghost" size="sm" onClick={() => setPicked(new Set())}><XIcon /> Select none</Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              className="ml-auto"
+              onClick={() => {
+                update.mutate({ ids: [...picked], patch: { folder: away ? "inbox" : "archive" } })
+                setPicked(new Set())
+              }}
+            >
+              {away ? <><InboxIcon /> Move to Inbox</> : <><ArchiveIcon /> Archive</>}
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            {/* On wider screens the sidebar lists the folders. On a phone this button names the open one. */}
+            <Button variant="secondary" size="sm" className="desktop:hidden" aria-label={`Folders, ${label} open`} onClick={onFolders}>
+              <FolderIcon /> {label}
+            </Button>
+            {!small && (
+              <Tabs value={query.filter} onValueChange={(value) => navigate({ filter: value === "all" ? null : value, page: null })}>
+                <TabsList>
+                  {(["all", "unread", "flagged"] as const).map((f) => (
+                    <TabsTrigger key={f} value={f}>
+                      {{ all: "All", unread: "Unread", flagged: "Flagged" }[f]}
+                      {data && <span className="text-faint tabular-nums">{data.counts[f]}</span>}
+                    </TabsTrigger>
+                  ))}
+                </TabsList>
+              </Tabs>
+            )}
+            <Select value={query.sort} onValueChange={(value) => navigate({ sort: value === "newest" ? null : value, page: null })} items={SORTS}>
+              <SelectTrigger size="sm" className="ml-auto" aria-label="Sort"><SelectValue /></SelectTrigger>
+              <SelectContent align="end">
+                {SORTS.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 md:px-4" aria-busy={result.isFetching}>
-        {result.isError ? (
-          <Alert variant="destructive" className="mx-2 my-2 w-auto">
-            <AlertCircleIcon />
-            <AlertTitle>{result.error instanceof MailboxUnreachable ? `Can't open ${label}` : "Can't load messages"}</AlertTitle>
-            <AlertDescription>
-              <p>{result.error.message} The shared mailbox may be busy; trying again usually works.</p>
-              <div className="mt-2 flex gap-2">
-                <Button size="sm" variant="secondary" onClick={() => result.refetch()} disabled={result.isFetching}>
-                  {result.isFetching && <Spinner />} Try again
-                </Button>
-                <Button size="sm" variant="ghost" onClick={() => navigate({ folder: null, message: null })}>Go to Inbox</Button>
-              </div>
-            </AlertDescription>
-          </Alert>
-        ) : data === undefined ? (
-          <ul className="grid gap-1" aria-label="Loading messages">
-            {Array.from({ length: 8 }, (_, i) => (
-              <li key={i} className="grid gap-2 rounded-md px-3 py-3">
-                <Skeleton className="h-3.5 w-1/3" />
-                <Skeleton className="h-3.5 w-4/5" />
-                <Skeleton className="h-3 w-full" />
-              </li>
-            ))}
-          </ul>
-        ) : data.items.length === 0 ? (
-          <Empty className="py-16">
-            <EmptyHeader>
-              <EmptyMedia variant="icon"><InboxIcon /></EmptyMedia>
-              <EmptyTitle>{filtered ? "No messages match" : `${label} is empty`}</EmptyTitle>
-              {filtered && (
-                <EmptyDescription>Try other words, or show every message in this folder.</EmptyDescription>
-              )}
-            </EmptyHeader>
-            <EmptyContent>
-              {filtered ? (
-                <Button variant="secondary" onClick={() => navigate({ q: null, filter: null, page: null })}>Clear search and filters</Button>
-              ) : (
-                <Button variant="secondary" onClick={() => onCompose({ to: "", subject: "", body: "" })}>Write a message</Button>
-              )}
-            </EmptyContent>
-          </Empty>
-        ) : (
-          <ul className={cn("grid gap-0.5 pb-3 transition-opacity", result.isPlaceholderData && "opacity-60")}>
-            {data.items.map((m) => (
-              <li key={m.id}>
-                <MessageRow message={m} folder={folder} current={m.id === selected} onSelect={() => navigate({ message: m.id })} />
-              </li>
-            ))}
-          </ul>
-        )}
+      <div className="min-h-0 flex-1">
+        <PullToRefresh onRefresh={() => result.refetch()}>
+          <div className="h-full overflow-y-auto px-2 md:px-4" aria-busy={result.isFetching}>
+            {update.isError && (
+              <Alert variant="destructive" className="mx-2 my-2 w-auto">
+                <AlertCircleIcon />
+                <AlertTitle>Can't change those messages</AlertTitle>
+                <AlertDescription>
+                  <p>{update.error.message}</p>
+                  <div className="mt-2 flex gap-2">
+                    <Button size="sm" variant="secondary" onClick={() => update.mutate(update.variables!)}>Try again</Button>
+                    <Button size="sm" variant="ghost" onClick={() => update.reset()}>Dismiss</Button>
+                  </div>
+                </AlertDescription>
+              </Alert>
+            )}
+            {result.isError ? (
+              <Alert variant="destructive" className="mx-2 my-2 w-auto">
+                <AlertCircleIcon />
+                <AlertTitle>{result.error instanceof MailboxUnreachable ? `Can't open ${label}` : "Can't load messages"}</AlertTitle>
+                <AlertDescription>
+                  <p>{result.error.message} The shared mailbox may be busy; trying again usually works.</p>
+                  <div className="mt-2 flex gap-2">
+                    <Button size="sm" variant="secondary" onClick={() => result.refetch()} disabled={result.isFetching}>
+                      {result.isFetching && <Spinner />} Try again
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => navigate({ folder: null, message: null })}>Go to Inbox</Button>
+                  </div>
+                </AlertDescription>
+              </Alert>
+            ) : data === undefined ? (
+              <ul className="grid gap-1" aria-label="Loading messages">
+                {Array.from({ length: 8 }, (_, i) => (
+                  <li key={i} className="grid gap-2 rounded-md px-3 py-3">
+                    <Skeleton className="h-3.5 w-1/3" />
+                    <Skeleton className="h-3.5 w-4/5" />
+                    <Skeleton className="h-3 w-full" />
+                  </li>
+                ))}
+              </ul>
+            ) : data.items.length === 0 ? (
+              <Empty className="py-16">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon"><InboxIcon /></EmptyMedia>
+                  <EmptyTitle>{filtered ? "No messages match" : `${label} is empty`}</EmptyTitle>
+                  {filtered && (
+                    <EmptyDescription>Try other words, or show every message in this folder.</EmptyDescription>
+                  )}
+                </EmptyHeader>
+                <EmptyContent>
+                  {filtered ? (
+                    <Button variant="secondary" onClick={() => navigate({ q: null, filter: null, page: null })}>Clear search and filters</Button>
+                  ) : (
+                    <Button variant="secondary" onClick={() => onCompose({ to: "", subject: "", body: "" })}>Write a message</Button>
+                  )}
+                </EmptyContent>
+              </Empty>
+            ) : (
+              <ul className={cn("grid gap-0.5 pb-3 transition-opacity", result.isPlaceholderData && "opacity-60")}>
+                {data.items.map((m) => (
+                  <li key={m.id}>
+                    <MessageRow
+                      message={m}
+                      folder={folder}
+                      current={m.id === selected}
+                      selecting={selecting}
+                      checked={picked.has(m.id)}
+                      onSelect={() => (selecting ? toggle(m.id) : navigate({ message: m.id }))}
+                      onLongPress={() => toggle(m.id)}
+                      onUpdate={(patch) => update.mutate({ ids: [m.id], patch })}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </PullToRefresh>
       </div>
 
       {data && data.total > PAGE_SIZE && (
@@ -236,25 +321,74 @@ function MessageList({
   )
 }
 
-// A row holds only a few fields: who, when, the subject and a line of the body.
-function MessageRow({ message: m, folder, current, onSelect }: { message: Message; folder: FolderId; current: boolean; onSelect: () => void }) {
+// A row holds only a few fields: who, when, the subject and a line of the body. A swipe
+// right marks it read or unread, a swipe left archives it, and a long press selects it.
+function MessageRow({
+  message: m,
+  folder,
+  current,
+  selecting,
+  checked,
+  onSelect,
+  onLongPress,
+  onUpdate,
+}: {
+  message: Message
+  folder: FolderId
+  current: boolean
+  selecting: boolean
+  checked: boolean
+  onSelect: () => void
+  onLongPress: () => void
+  onUpdate: (patch: Partial<Message>) => void
+}) {
+  const { longPressProps } = useLongPress({ onLongPress, disabled: selecting })
   const who = folder === "sent" || folder === "drafts" ? `To ${m.to.map((p) => p.name).join(", ")}` : m.from.name
+  const away = folder === "archive" || folder === "trash"
   return (
-    <button
-      type="button"
-      aria-current={current ? "true" : undefined}
-      onClick={onSelect}
-      className="grid w-full gap-0.5 rounded-md px-3 py-2.5 text-left hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft"
+    <SwipeableRow
+      leading={
+        m.unread
+          ? { label: "Mark read", icon: MailOpenIcon, onAct: () => onUpdate({ unread: false }) }
+          : { label: "Mark unread", icon: MailIcon, onAct: () => onUpdate({ unread: true }) }
+      }
+      trailing={
+        away
+          ? { label: "Move to Inbox", icon: InboxIcon, onAct: () => onUpdate({ folder: "inbox" }) }
+          : { label: "Archive", icon: ArchiveIcon, onAct: () => onUpdate({ folder: "archive" }) }
+      }
     >
-      <span className="flex items-center gap-2">
-        {m.unread && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
-        <span className={cn("min-w-0 flex-1 truncate text-sm", m.unread && "font-semibold")}>{who}</span>
-        {m.flagged && <FlagIcon className="size-3.5 shrink-0 text-warning" aria-label="Flagged" />}
-        <span className="shrink-0 text-xs text-faint tabular-nums">{shortDate(m.received)}</span>
-      </span>
-      <span className={cn("truncate text-sm", m.unread ? "font-medium" : "text-foreground/90")}>{m.subject}</span>
-      <span className="truncate text-xs text-muted-foreground">{m.body.join(" ")}</span>
-    </button>
+      <button
+        type="button"
+        {...longPressProps}
+        aria-current={current ? "true" : undefined}
+        aria-pressed={selecting ? checked : undefined}
+        onClick={onSelect}
+        className="flex w-full items-start gap-3 rounded-md px-3 py-2.5 text-left select-none hover:bg-card/70 aria-[current=true]:bg-card aria-[current=true]:shadow-soft aria-pressed:bg-card"
+      >
+        {selecting && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input",
+              checked && "border-primary bg-primary text-primary-foreground"
+            )}
+          >
+            {checked && <CheckIcon className="size-3" />}
+          </span>
+        )}
+        <span className="grid min-w-0 flex-1 gap-0.5">
+          <span className="flex items-center gap-2">
+            {m.unread && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label="Unread" />}
+            <span className={cn("min-w-0 flex-1 truncate text-sm", m.unread && "font-semibold")}>{who}</span>
+            {m.flagged && <FlagIcon className="size-3.5 shrink-0 text-warning" aria-label="Flagged" />}
+            <span className="shrink-0 text-xs text-faint tabular-nums">{shortDate(m.received)}</span>
+          </span>
+          <span className={cn("truncate text-sm", m.unread ? "font-medium" : "text-foreground/90")}>{m.subject}</span>
+          <span className="truncate text-xs text-muted-foreground">{m.body.join(" ")}</span>
+        </span>
+      </button>
+    </SwipeableRow>
   )
 }
 
@@ -282,12 +416,17 @@ function ReadingPane({
   navigate,
   events,
   onCompose,
+  onNext,
+  onPrevious,
 }: {
   id: string
   navigate: UrlState["navigate"]
   events: CalendarEvent<EventData>[]
   onCompose: (draft: Draft) => void
+  onNext: () => void
+  onPrevious: () => void
 }) {
+  const swipe = useSwipeNavigation({ onNext, onPrevious, onBack: () => navigate({ message: null }) })
   const queryClient = useQueryClient()
   const message = useQuery({ queryKey: ["message", id], queryFn: () => fetchMessage(id) })
   const update = useMutation({
@@ -338,72 +477,74 @@ function ReadingPane({
     })
 
   return (
-    <article className="grid max-w-3xl gap-5 p-4 md:p-8">
-      <div className="flex flex-wrap items-center gap-1">
-        <Button variant="ghost" size="sm" className="md:hidden" onClick={() => navigate({ message: null })}>
-          <ArrowLeftIcon /> Messages
-        </Button>
-        {m.folder === "drafts" ? (
-          <Button onClick={() => onCompose({ to: m.to.map((p) => p.email).join(", "), subject: m.subject, body: m.body.join("\n\n") })}>
-            <PencilIcon /> Edit draft
+    <div ref={swipe.ref} {...swipe.bind()} className="min-h-full">
+      <article aria-label={m.subject} className="grid max-w-3xl gap-5 p-4 md:p-8">
+        <div className="flex flex-wrap items-center gap-1">
+          <Button variant="ghost" size="sm" className="desktop:hidden" onClick={() => navigate({ message: null })}>
+            <ArrowLeftIcon /> Messages
           </Button>
-        ) : (
-          <Button onClick={reply}><ReplyIcon /> Reply</Button>
-        )}
-        {m.folder === "trash" || m.folder === "archive" ? (
-          <Button variant="secondary" onClick={() => move("inbox")}><InboxIcon /> Move to Inbox</Button>
-        ) : (
-          <Button variant="secondary" onClick={() => move("archive")}><ArchiveIcon /> Archive</Button>
-        )}
-        <Button variant="secondary" aria-pressed={m.flagged} onClick={() => update.mutate({ flagged: !m.flagged })}>
-          <FlagIcon className={cn(m.flagged && "fill-current text-warning")} /> {m.flagged ? "Flagged" : "Flag"}
-        </Button>
-        <Button variant="ghost" onClick={() => { update.mutate({ unread: true }); navigate({ message: null }) }}>
-          <MailOpenIcon /> Mark unread
-        </Button>
-        {/* Moving to Trash can be undone with "Move to Inbox", so it needs no confirmation. */}
-        {m.folder !== "trash" && (
-          <Button variant="ghost" onClick={() => move("trash")}><Trash2Icon /> Move to Trash</Button>
-        )}
-      </div>
-
-      <header className="grid gap-4">
-        <h2 className="text-xl font-title">{m.subject}</h2>
-        <div className="flex items-center gap-3">
-          <Avatar><AvatarFallback>{initials(m.from.name)}</AvatarFallback></Avatar>
-          <div className="min-w-0 flex-1 text-sm">
-            <p className="font-medium">
-              {m.from.name} <span className="font-normal text-muted-foreground">&lt;{m.from.email}&gt;</span>
-            </p>
-            <p className="text-muted-foreground">To {m.to.map((p) => p.name).join(", ")}</p>
-          </div>
-          <time className="hidden shrink-0 text-xs text-faint sm:block" dateTime={m.received.toISOString()}>{longDate(m.received)}</time>
-        </div>
-      </header>
-
-      {invite && (
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border p-4" style={{ "--c": invite.color } as React.CSSProperties}>
-          <span className="flex size-9 items-center justify-center rounded-md tint"><CalendarDaysIcon className="size-4" /></span>
-          <div className="min-w-0 flex-1 text-sm">
-            <p className="font-medium">{invite.title}</p>
-            <p className="text-muted-foreground">
-              {invite.start.toLocaleString(undefined, { weekday: "long", hour: "2-digit", minute: "2-digit" })}
-              {invite.data?.location && ` · ${invite.data.location}`}
-            </p>
-          </div>
-          <Button
-            variant="secondary"
-            onClick={() => navigate({ section: "calendar", folder: null, message: null, q: null, filter: null, sort: null, page: null, event: invite.id })}
-          >
-            Open in calendar
+          {m.folder === "drafts" ? (
+            <Button onClick={() => onCompose({ to: m.to.map((p) => p.email).join(", "), subject: m.subject, body: m.body.join("\n\n") })}>
+              <PencilIcon /> Edit draft
+            </Button>
+          ) : (
+            <Button onClick={reply}><ReplyIcon /> Reply</Button>
+          )}
+          {m.folder === "trash" || m.folder === "archive" ? (
+            <Button variant="secondary" onClick={() => move("inbox")}><InboxIcon /> Move to Inbox</Button>
+          ) : (
+            <Button variant="secondary" onClick={() => move("archive")}><ArchiveIcon /> Archive</Button>
+          )}
+          <Button variant="secondary" aria-pressed={m.flagged} onClick={() => update.mutate({ flagged: !m.flagged })}>
+            <FlagIcon className={cn(m.flagged && "fill-current text-warning")} /> {m.flagged ? "Flagged" : "Flag"}
           </Button>
+          <Button variant="ghost" onClick={() => { update.mutate({ unread: true }); navigate({ message: null }) }}>
+            <MailOpenIcon /> Mark unread
+          </Button>
+          {/* Moving to Trash can be undone with "Move to Inbox", so it needs no confirmation. */}
+          {m.folder !== "trash" && (
+            <Button variant="ghost" onClick={() => move("trash")}><Trash2Icon /> Move to Trash</Button>
+          )}
         </div>
-      )}
 
-      <div className="grid gap-4 pt-4 text-[15px] leading-relaxed">
-        {m.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-      </div>
-    </article>
+        <header className="grid gap-4">
+          <h2 className="text-xl font-title">{m.subject}</h2>
+          <div className="flex items-center gap-3">
+            <Avatar><AvatarFallback>{initials(m.from.name)}</AvatarFallback></Avatar>
+            <div className="min-w-0 flex-1 text-sm">
+              <p className="font-medium">
+                {m.from.name} <span className="font-normal text-muted-foreground">&lt;{m.from.email}&gt;</span>
+              </p>
+              <p className="text-muted-foreground">To {m.to.map((p) => p.name).join(", ")}</p>
+            </div>
+            <time className="hidden shrink-0 text-xs text-faint sm:block" dateTime={m.received.toISOString()}>{longDate(m.received)}</time>
+          </div>
+        </header>
+
+        {invite && (
+          <div className="flex flex-wrap items-center gap-3 rounded-lg border p-4" style={{ "--c": invite.color } as React.CSSProperties}>
+            <span className="flex size-9 items-center justify-center rounded-md tint"><CalendarDaysIcon className="size-4" /></span>
+            <div className="min-w-0 flex-1 text-sm">
+              <p className="font-medium">{invite.title}</p>
+              <p className="text-muted-foreground">
+                {invite.start.toLocaleString(undefined, { weekday: "long", hour: "2-digit", minute: "2-digit" })}
+                {invite.data?.location && ` · ${invite.data.location}`}
+              </p>
+            </div>
+            <Button
+              variant="secondary"
+              onClick={() => navigate({ section: "calendar", folder: null, message: null, q: null, filter: null, sort: null, page: null, event: invite.id })}
+            >
+              Open in calendar
+            </Button>
+          </div>
+        )}
+
+        <div className="grid gap-4 pt-4 text-[15px] leading-relaxed">
+          {m.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+        </div>
+      </article>
+    </div>
   )
 }
 

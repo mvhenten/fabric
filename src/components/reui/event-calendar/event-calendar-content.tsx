@@ -11,6 +11,7 @@ import {
   EventCalendarDayView,
   EventCalendarWeekView,
 } from "@/components/reui/event-calendar/event-calendar-time-grid"
+import { EventCalendarYearView } from "@/components/reui/event-calendar/event-calendar-year-view"
 import type { CalendarView } from "@/components/reui/event-calendar/event-calendar-types"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
@@ -24,6 +25,7 @@ const DEFAULT_VIEW_COMPONENTS: Record<CalendarView, ComponentType> = {
   days: EventCalendarDaysView,
   agenda: EventCalendarAgendaView,
   resource: EventCalendarResourceView,
+  year: EventCalendarYearView,
 }
 
 interface EventCalendarContentProps extends Omit<
