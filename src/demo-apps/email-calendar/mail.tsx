@@ -1,4 +1,4 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { keepPreviousData, type UseQueryResult, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   AlertCircleIcon,
   ArchiveIcon,
@@ -10,6 +10,7 @@ import {
   ChevronRightIcon,
   FlagIcon,
   InboxIcon,
+  ListChecksIcon,
   MailIcon,
   MailOpenIcon,
   PencilIcon,
@@ -118,7 +119,7 @@ export function MailPage({
       name="mail-list"
       defaultListWidth={384}
       minListWidth={280}
-      list={<MessageList key={query.folder} params={params} navigate={navigate} onCompose={onCompose} onFolders={onFolders} />}
+      list={<MessageList key={query.folder} result={list} params={params} navigate={navigate} onCompose={onCompose} onFolders={onFolders} />}
       item={
         selected ? (
           <ReadingPane
@@ -143,19 +144,30 @@ export function MailPage({
   )
 }
 
+// The list renders MailPage's query, so a swipe on the open message steps through the
+// same messages the rows show.
 function MessageList({
+  result,
   params,
   navigate,
   onCompose,
   onFolders,
-}: UrlState & { onCompose: (draft: Draft) => void; onFolders: () => void }) {
+}: UrlState & {
+  result: UseQueryResult<Awaited<ReturnType<typeof fetchMessages>>>
+  onCompose: (draft: Draft) => void
+  onFolders: () => void
+}) {
   const query = mailQuery(params)
   const folder = query.folder
   const selected = params.get("message")
   const queryClient = useQueryClient()
-  // A long press on a row starts selection mode; it lasts while any row is selected.
+  // The Select button or a long press on a row starts selection mode; Done ends it.
+  const [selecting, setSelecting] = useState(false)
   const [picked, setPicked] = useState<Set<string>>(new Set())
-  const selecting = picked.size > 0
+  const stopSelecting = () => {
+    setPicked(new Set())
+    setSelecting(false)
+  }
   const toggle = (id: string) => {
     const next = new Set(picked)
     if (next.has(id)) next.delete(id)
@@ -168,7 +180,6 @@ function MessageList({
   })
   const away = folder === "archive" || folder === "trash"
   const label = FOLDERS.find((f) => f.id === folder)!.label
-  const result = useQuery({ queryKey: ["messages", query], queryFn: () => fetchMessages(query), placeholderData: keepPreviousData })
   const data = result.data
   const filtered = query.search !== "" || query.filter !== "all"
   // Rule 2: a folder with fewer than 10 messages skips the filters, and keeps sorting.
@@ -183,18 +194,19 @@ function MessageList({
           <div className="flex flex-wrap items-center gap-2 rounded-md bg-card p-1.5 shadow-soft">
             <span className="px-2 text-sm">{picked.size} selected</span>
             <Button variant="ghost" size="sm" onClick={() => setPicked(new Set(data?.items.map((m) => m.id)))}>Select all</Button>
-            <Button variant="ghost" size="sm" onClick={() => setPicked(new Set())}><XIcon /> Select none</Button>
+            <Button variant="ghost" size="sm" onClick={() => setPicked(new Set())}>Select none</Button>
             <Button
               variant="secondary"
               size="sm"
               className="ml-auto"
               onClick={() => {
                 update.mutate({ ids: [...picked], patch: { folder: away ? "inbox" : "archive" } })
-                setPicked(new Set())
+                stopSelecting()
               }}
             >
               {away ? <><InboxIcon /> Move to Inbox</> : <><ArchiveIcon /> Archive</>}
             </Button>
+            <Button variant="ghost" size="sm" onClick={stopSelecting}><XIcon /> Done</Button>
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-2">
@@ -214,8 +226,11 @@ function MessageList({
                 </TabsList>
               </Tabs>
             )}
+            <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setSelecting(true)}>
+              <ListChecksIcon /> Select
+            </Button>
             <Select value={query.sort} onValueChange={(value) => navigate({ sort: value === "newest" ? null : value, page: null })} items={SORTS}>
-              <SelectTrigger size="sm" className="ml-auto" aria-label="Sort"><SelectValue /></SelectTrigger>
+              <SelectTrigger size="sm" aria-label="Sort"><SelectValue /></SelectTrigger>
               <SelectContent align="end">
                 {SORTS.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}
               </SelectContent>
@@ -292,7 +307,10 @@ function MessageList({
                       selecting={selecting}
                       checked={picked.has(m.id)}
                       onSelect={() => (selecting ? toggle(m.id) : navigate({ message: m.id }))}
-                      onLongPress={() => toggle(m.id)}
+                      onLongPress={() => {
+                        setSelecting(true)
+                        toggle(m.id)
+                      }}
                       onUpdate={(patch) => update.mutate({ ids: [m.id], patch })}
                     />
                   </li>

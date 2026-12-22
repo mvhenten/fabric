@@ -8,7 +8,9 @@ import { resizable, storeCollapsed, storedCollapsed, storedWidth } from "./pane"
 
 // The three-column layout's list and open item; the app's sidebar is the first column.
 // The viewer drags the list's edge to resize it, and collapses it to a strip with one
-// toggle. Both persist per viewer under `name` (see pane.ts). On a phone or a portrait
+// toggle. Both persist per viewer under `name` (see pane.ts). The list never takes more
+// than half the width it has, so the open item always keeps the other half; a saved
+// width that is too wide for this screen comes back once there is room. On a phone or a portrait
 // tablet it shows the list alone, or the open item alone; the item brings its own back
 // control.
 export function ThreeColumn({
@@ -58,7 +60,7 @@ export function ThreeColumn({
         style={{ "--list-w": `${storedWidth(name) ?? defaultListWidth}px` } as CSSProperties}
         className={cn(
           "relative flex min-h-0 w-full flex-col desktop:shrink-0",
-          collapsed ? "desktop:w-12 desktop:items-center" : "desktop:w-(--list-w)",
+          collapsed ? "desktop:w-12 desktop:items-center" : "desktop:w-[min(var(--list-w),50%)]",
           item !== null && "hidden desktop:flex"
         )}
       >
