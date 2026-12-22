@@ -2,15 +2,23 @@ import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
 
 import { Button } from "@/components/ui/button"
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { ConfirmAction } from "@/components/ui/confirm-action"
 
 // One primary button per area; every other action is secondary. Red is only for
-// one-way actions.
+// one-way actions. Delete asks for the project name in place; this demo's server then
+// refuses, so the refusal shows under the buttons.
 export default function ButtonsSample() {
   const name = "Website relaunch"
-  const [confirming, setConfirming] = useState(false)
-  const [typed, setTyped] = useState("")
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState<string>()
+  const remove = () => {
+    setPending(true)
+    setError(undefined)
+    setTimeout(() => {
+      setPending(false)
+      setError(`${name} still has open tasks. Close them, then try again.`)
+    }, 800)
+  }
   return (
     <div className="grid gap-8 p-6">
       <section className="flex flex-wrap items-center gap-2">
@@ -26,27 +34,17 @@ export default function ButtonsSample() {
         <span className="text-sm text-muted-foreground">Finish all tasks before archiving this project.</span>
       </section>
       <section className="grid max-w-md gap-3">
-        {!confirming ? (
-          <Button variant="destructive" className="justify-self-start" onClick={() => setConfirming(true)}>
-            <Trash2Icon /> Delete project
-          </Button>
-        ) : (
-          <div className="grid gap-3 rounded-lg border border-destructive/40 p-4">
-            <Field>
-              <FieldLabel htmlFor="confirm-delete">Type the project name to delete it</FieldLabel>
-              <FieldDescription>This removes {name} and its tasks for good.</FieldDescription>
-              <Input id="confirm-delete" placeholder={name} value={typed} onChange={(event) => setTyped(event.target.value)} />
-            </Field>
-            <div className="flex gap-2">
-              <Button variant="destructive" disabled={typed !== name}>
-                Delete {name}
-              </Button>
-              <Button variant="secondary" onClick={() => setConfirming(false)}>
-                Cancel
-              </Button>
-            </div>
-          </div>
-        )}
+        <ConfirmAction
+          label="Delete project"
+          icon={<Trash2Icon />}
+          description={`This removes ${name} and its tasks for good.`}
+          confirmText={name}
+          confirmLabel={`Delete ${name}`}
+          destructive
+          pending={pending}
+          error={error}
+          onConfirm={remove}
+        />
       </section>
     </div>
   )
