@@ -5,3 +5,4 @@ test-results/
 playwright-report/
 .tmp/
 public/demos/docs-site/app/
+public/r/

@@ -19,8 +19,8 @@ const tabClass =
 // The floating tab bar that replaces the sidebar on phones and portrait tablets. It is
 // fixed just above the bottom edge whatever the content's height, so the content keeps
 // bottom padding to clear it. The caller hides it from the width where the sidebar
-// shows, through className. On a phone it also holds the app's primary action, the
-// last item in the bar.
+// shows, through className. It also holds the app's primary action, the last item in
+// the bar, so the action moves with the bar whatever rule hides it.
 export function TabBar({ tabs, action, className }: { tabs: Tab[]; action?: PrimaryAction; className: string }) {
   return (
     <nav
@@ -55,7 +55,7 @@ export function TabBar({ tabs, action, className }: { tabs: Tab[]; action?: Prim
         <button
           type="button"
           onClick={action.onClick}
-          className="flex flex-1 flex-col items-center gap-0.5 rounded-md bg-primary py-1.5 text-[11px] text-primary-foreground @md:hidden [&_svg]:size-5"
+          className="flex flex-1 flex-col items-center gap-0.5 rounded-md bg-primary py-1.5 text-[11px] text-primary-foreground [&_svg]:size-5"
         >
           <action.icon />
           {action.label}

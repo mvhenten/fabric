@@ -21,9 +21,10 @@ The starter kit configures React, Vite, TanStack Router, TanStack Query, shadcn/
 | [Lucide](https://lucide.dev) | Single-colour line icons, shadcn's default. |
 | [Recharts](https://recharts.org) | Charts, through shadcn's chart component. |
 
-Two more come in through the shadcn CLI when a screen needs them:
+Three more come in through the shadcn CLI when a screen needs them:
 
 - [ReUI](https://reui.io) for the [board](/components/board/), [Gantt chart](/components/gantt/), [calendar](/components/calendar/) and [table editor](/components/table-editor/). Add its registry to `components.json`: `"registries": { "@reui": "https://reui.io/r/{name}.json" }`, then `npx shadcn@latest add @reui/kanban`.
+- Fabric's own components, such as [ThreeColumn](/rules/layouts/), the [wizard](/components/wizard/), PasswordInput, ConfirmAction, the phone gestures and the calendar with its year view. The [starter kit](/building/starter-kit/)'s `components.json` names Fabric's registry, `"@fabric": "https://fabric.technischepartij.nl/r/{name}.json"`; add it next to ReUI's in any other app. These components need the [design tokens](/foundations/tokens/) first, which the starter kit already has. In any other app, copy [`tokens.css`](https://github.com/mvhenten/fabric/blob/main/starter-kit/src/styles/tokens.css) into `src/styles/` and import it from the main stylesheet after Tailwind. It defines the `desktop:` variant, the `--fabric-*` colours and the `safe-area-frame` utility. Without it, ThreeColumn's desktop layout and resize handle stay hidden at every width. Then run `npx shadcn@latest add @fabric/three-column @fabric/wizard @fabric/password-input @fabric/confirm-action @fabric/swipeable-row @fabric/pull-to-refresh @fabric/use-long-press @fabric/use-swipe-navigation @fabric/event-calendar`. Each brings the packages and the components it needs. `registry.json` lists them.
 - AI Elements, the chat components inside shadcn/ui: `npx shadcn@latest add message bubble message-scroller`.
 
 ## App-wide defaults
