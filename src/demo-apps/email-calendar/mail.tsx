@@ -207,7 +207,7 @@ function MessageList({
             role="toolbar"
             aria-label="Selected messages"
             tabIndex={-1}
-            className="flex flex-wrap items-center gap-2 rounded-md bg-card p-1.5 shadow-soft outline-none"
+            className="flex flex-wrap items-center gap-2 rounded-md bg-card p-1.5 shadow-soft outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <span className="px-2 text-sm">{picked.size} selected</span>
             <Button variant="ghost" size="sm" onClick={() => setPicked(new Set(data?.items.map((m) => m.id)))}>Select all</Button>

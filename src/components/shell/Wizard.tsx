@@ -67,15 +67,17 @@ export function Wizard({
               index === activeStep && "bg-card shadow-soft"
             )}
           >
-            <span
-              aria-hidden
-              className={cn(
-                "grid size-6 shrink-0 place-content-center rounded-md border text-xs",
-                index === activeStep && "border-primary bg-primary text-primary-foreground",
-                hasErrors && "border-destructive bg-destructive/10 text-destructive"
-              )}
-            >
-              {hasErrors ? <AlertCircleIcon className="size-3.5" /> : index + 1}
+            <span aria-hidden className="flex shrink-0 items-center gap-1">
+              <span
+                className={cn(
+                  "grid size-6 place-content-center rounded-md border text-xs",
+                  index === activeStep && "border-primary bg-primary text-primary-foreground",
+                  hasErrors && "border-destructive bg-destructive/10 text-destructive"
+                )}
+              >
+                {index + 1}
+              </span>
+              {hasErrors && <AlertCircleIcon className="size-3.5 text-destructive" />}
             </span>
             <span className="flex min-w-0 flex-col">
               <span className="text-sm font-label">
