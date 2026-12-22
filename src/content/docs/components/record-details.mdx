@@ -1,0 +1,38 @@
+---
+title: "Record details"
+description: "A record's details as label and value rows that stack on a phone, and the tail of its log."
+sidebar:
+  order: 23
+---
+import Sample from "../../../components/Sample.astro";
+import RecordDetails from "../../../demos/record-details";
+
+<Sample file="record-details"><RecordDetails client:only="react" /></Sample>
+
+A record page shows what a thing is as label and value rows, and what it did as the tail of its log.
+
+**Use it** for the facts of one record on its page or in a side panel, and for the last lines of a build or job log.
+**Don't use it** for many records side by side (use the [table view](/components/table-view/)) or for values the user copies (use [copy value](/components/copy-value/)).
+
+## How it works
+
+- `DescriptionList` puts the labels in a column on a wide screen. On a phone each label sits above its value.
+- A long value wraps inside its row. The page never scrolls sideways.
+- `LogTail` shows the last lines in a monospace face. Long lines wrap, and the tail scrolls up and down inside itself.
+- The tail takes keyboard focus so it scrolls with the arrow keys, and its label names it for screen readers.
+- "Full log" opens the whole log in a new tab.
+
+## Do
+
+- Keep labels short and in the same words as the form that sets them.
+- Show only the last lines that explain the outcome, and link the full log.
+
+## Don't
+
+- Truncate a value with an ellipsis. Let it wrap.
+- Make the log tail scroll sideways.
+
+## Built with
+
+- shadcn/ui's [Button](https://ui.shadcn.com/docs/components/base/button).
+- The HTML description list, `dl`, `dt` and `dd`.

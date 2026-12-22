@@ -26,3 +26,13 @@ The table view is read-only and the default for every table. We build it on TanS
 ## Do
 
 - Sort by what users scan for.
+
+## On a phone
+
+Below 640px a table can turn into a stack of cards with `CardTable`. Each row becomes a card. Its primary cell leads, its summary cell sits beside it, and every other cell shows its column's name beside its value. The header stays for screen readers only.
+
+import CardTable from "../../../demos/card-table";
+
+<Sample file="card-table"><CardTable client:only="react" /></Sample>
+
+Give each cell `data-label` with its column's name, and mark the two leading cells with `data-phone="primary"` and `data-phone="summary"`. Use cards for short lists of records a user opens one at a time. Keep the scrolling table for wide data a user compares across rows.
