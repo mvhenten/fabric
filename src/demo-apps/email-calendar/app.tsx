@@ -93,6 +93,18 @@ function App() {
     onClick: () => open({ kind: "compose", draft: { to: "", subject: "", body: "" } }),
   }
 
+  const tabBar = (
+    <TabBar
+      className="desktop:hidden"
+      tabs={[
+        { label: "Mail", icon: MailIcon, current: section === "mail", onClick: () => goTo({ section: null, message: null }) },
+        { label: "Calendar", icon: CalendarDaysIcon, current: section === "calendar", onClick: () => goTo({ section: "calendar", message: null }) },
+        { label: "Settings", icon: SettingsIcon, href: "/settings/" },
+      ]}
+      action={section === "mail" ? newMessage : undefined}
+    />
+  )
+
   return (
     <div className="@container relative flex h-full overflow-hidden wash text-foreground">
       <aside
@@ -201,16 +213,18 @@ function App() {
         </main>
       </div>
 
-      {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. */}
-      <TabBar
-        className="desktop:hidden"
-        tabs={[
-          { label: "Mail", icon: MailIcon, current: section === "mail", onClick: () => goTo({ section: null, message: null }) },
-          { label: "Calendar", icon: CalendarDaysIcon, current: section === "calendar", onClick: () => goTo({ section: "calendar", message: null }) },
-          { label: "Settings", icon: SettingsIcon, href: "/settings/" },
-        ]}
-        action={section === "mail" ? newMessage : undefined}
-      />
+      {/* Phones and portrait tablets: a floating tab bar replaces the sidebar. In Mail, a
+          swipe up on it brings the folders up. */}
+      <Sheet
+        title="Folders"
+        open={panel?.kind === "folders"}
+        onOpen={() => open({ kind: "folders" })}
+        onClose={() => setPanel(null)}
+        pull={section === "mail" ? tabBar : undefined}
+      >
+        <FolderLinks collapsed={false} folder={params.get("folder")} goTo={goTo} className="[&_button]:h-11 [&_button]:text-base" />
+      </Sheet>
+      {section === "calendar" && tabBar}
 
       {panel?.kind === "compose" && (
         <RightPanel title={panel.draft.subject || "New message"} width="two-thirds" onClose={() => setPanel(null)}>
@@ -220,11 +234,6 @@ function App() {
             onSent={() => setPanel(null)}
           />
         </RightPanel>
-      )}
-      {panel?.kind === "folders" && (
-        <Sheet title="Folders" onClose={() => setPanel(null)}>
-          <FolderLinks collapsed={false} folder={params.get("folder")} goTo={goTo} className="[&_button]:h-11 [&_button]:text-base" />
-        </Sheet>
       )}
       {panel?.kind === "notifications" && (
         <RightPanel title="Notifications" onClose={() => setPanel(null)}>

@@ -255,22 +255,20 @@ function Choice({ id, label, value, options, onChange }: { id: string; label: st
       <PhoneTrigger id={id} onClick={() => setOpen(true)}>
         {options.find((option) => option.value === value)!.label}
       </PhoneTrigger>
-      {open && (
-        <Sheet title={label} onClose={() => setOpen(false)}>
-          {options.map((option) => (
-            <SheetOption
-              key={option.value}
-              selected={option.value === value}
-              onClick={() => {
-                onChange(option.value)
-                setOpen(false)
-              }}
-            >
-              {option.label}
-            </SheetOption>
-          ))}
-        </Sheet>
-      )}
+      <Sheet title={label} open={open} onClose={() => setOpen(false)}>
+        {options.map((option) => (
+          <SheetOption
+            key={option.value}
+            selected={option.value === value}
+            onClick={() => {
+              onChange(option.value)
+              setOpen(false)
+            }}
+          >
+            {option.label}
+          </SheetOption>
+        ))}
+      </Sheet>
     </>
   )
 }
@@ -304,32 +302,30 @@ function ZonePicker({ id, value, onChange }: { id: string; value: string; onChan
       <PhoneTrigger id={id} onClick={() => setOpen(true)}>
         {zoneName(value)}
       </PhoneTrigger>
-      {open && (
-        <Sheet title="Time zone" onClose={() => setOpen(false)}>
-          <Input
-            type="search"
-            aria-label="Search time zones"
-            placeholder="Search a city or region"
-            className="mb-2 h-11 text-base"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-          {found.length === 0 && <p className="px-3 py-2 text-muted-foreground">No time zone matches. Try a city, such as Lisbon.</p>}
-          {found.map((zone) => (
-            <SheetOption
-              key={zone}
-              selected={zone === value}
-              onClick={() => {
-                onChange(zone)
-                setOpen(false)
-              }}
-            >
-              {zoneName(zone)}
-              <span className="ml-auto pr-2 text-sm text-muted-foreground">{offsets.get(zone)}</span>
-            </SheetOption>
-          ))}
-        </Sheet>
-      )}
+      <Sheet title="Time zone" open={open} onClose={() => setOpen(false)}>
+        <Input
+          type="search"
+          aria-label="Search time zones"
+          placeholder="Search a city or region"
+          className="mb-2 h-11 text-base"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        {found.length === 0 && <p className="px-3 py-2 text-muted-foreground">No time zone matches. Try a city, such as Lisbon.</p>}
+        {found.map((zone) => (
+          <SheetOption
+            key={zone}
+            selected={zone === value}
+            onClick={() => {
+              onChange(zone)
+              setOpen(false)
+            }}
+          >
+            {zoneName(zone)}
+            <span className="ml-auto pr-2 text-sm text-muted-foreground">{offsets.get(zone)}</span>
+          </SheetOption>
+        ))}
+      </Sheet>
     </>
   )
 }
@@ -368,11 +364,9 @@ function DatePicker({ id, zone, value, onChange }: { id: string; zone: string; v
       <PhoneTrigger id={id} onClick={() => setSheet(true)}>
         {label}
       </PhoneTrigger>
-      {sheet && (
-        <Sheet title="Date" onClose={() => setSheet(false)}>
-          <div className="flex justify-center">{calendar(() => setSheet(false))}</div>
-        </Sheet>
-      )}
+      <Sheet title="Date" open={sheet} onClose={() => setSheet(false)}>
+        <div className="flex justify-center">{calendar(() => setSheet(false))}</div>
+      </Sheet>
     </>
   )
 }

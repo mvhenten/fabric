@@ -13,7 +13,7 @@ The details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 
 - Use full-screen pages for navigation and sheets for temporary controls. Open image sets in the [full-screen gallery](/components/gallery/).
 - A floating tab bar sits just above the bottom edge and holds the top-level sections, with a "More" tab for the rest.
-- Sheets slide up from the bottom: one swipe opens them to half height, a second to full height. Focus stays inside an open sheet, and goes back to the control that opened it.
+- Sheets come up from the bottom and follow the finger (see [Sheets](#sheets)).
 - Users swipe from the left edge to go back.
 - A page header, on the pages that have one (see [App shell](/components/app-shell/#page-header)), is one compact line, with no subtitle or large title block. The content starts right under it. The edge swipe and the back control take users back.
 - The app's primary action, such as "New message", sits in the tab bar, not in the top bar or a page header.
@@ -23,7 +23,19 @@ The details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 - The right-hand panel opens as a full-screen page.
 - A long press starts selection mode in lists and card grids. A Select button starts it too, so it works without touch.
 
-Try the gestures in the [email and calendar demo](/demos/email-calendar/) on a phone: swipe a message row, long-press it, open a message and swipe to the next one, swipe from the left edge to go back, and pull the list down to refresh it.
+Try the gestures in the [email and calendar demo](/demos/email-calendar/) on a phone: swipe up on the tab bar for the folders, swipe a message row, long-press it, open a message and swipe to the next one, swipe from the left edge to go back, and pull the list down to refresh it.
+
+## Sheets
+
+- A sheet opens from a tap on a control, or from a swipe up on the tab bar. The swipe never starts at the screen's bottom edge, because phones keep that edge for going home.
+- A sheet is as tall as its content. One that swipes up from the tab bar takes at most 65% of the screen, so its first rows stay within reach of the thumb. Any other sheet leaves a small strip of the page in view.
+- A sheet opens at the top of its content. Longer content scrolls, and the title row stays in place.
+- A swipe down, a tap on the page behind, the Close button, Escape or Android's Back closes the sheet. A swipe down on a scrolled list scrolls it back to its top first.
+- The title row, its buttons and the rows in the sheet are at least 44px high.
+- Focus starts on the sheet, so no on-screen keyboard comes up by itself. It stays inside an open sheet, and goes back to the control that opened it.
+- When a field in the sheet has the focus, the sheet sits above the on-screen keyboard. Its last row always clears the home bar.
+
+`Sheet` does all of this. Give it `open` and `onClose`. To swipe it up from the tab bar, pass the bar as `pull` and set `open` in `onOpen`. Buttons beside Close go in `actions`.
 
 ## Layout and safe area
 
