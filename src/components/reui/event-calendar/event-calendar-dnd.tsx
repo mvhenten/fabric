@@ -74,7 +74,7 @@ interface Surface {
   scrollTop: number
 }
 
-/** The click the browser sent for a drag that had ended. */
+/** The click the browser sent for a drag, or a press on a control, that had ended. */
 let dragClick: Event | null = null
 
 /**
@@ -1090,6 +1090,7 @@ export {
   cancelActiveEventCalendarGestures,
   endsDrag,
   markChipPress,
+  markDragEnd,
   useEventCalendarGestures,
   wasRecentChipPress,
 }
