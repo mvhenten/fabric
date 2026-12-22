@@ -71,10 +71,14 @@
     {
       "name": "sheet",
       "type": "registry:component",
-      "description": "A phone sheet that slides up from the bottom.",
+      "description": "A phone sheet that follows the finger up from the bottom.",
       "dependencies": [
         "@base-ui/react",
+        "lucide-react",
         "cn"
+      ],
+      "registryDependencies": [
+        "button"
       ],
       "files": [
         {
