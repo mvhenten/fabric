@@ -7,7 +7,10 @@ import {
   type EventCalendarInstance,
 } from "@/components/reui/event-calendar/event-calendar"
 import {
+  fromDayMinutes,
+  rangeFromDayMinutes,
   snapMinutes,
+  toDayMinutes,
   toZoned,
   zonedStartOfDay,
 } from "@/components/reui/event-calendar/event-calendar-lib"
@@ -15,7 +18,7 @@ import type {
   EventCalendarProposedUpdate,
   EventCalendarSegment,
 } from "@/components/reui/event-calendar/event-calendar-types"
-import { addDays, addMinutes, differenceInCalendarDays } from "date-fns"
+import { addDays, differenceInCalendarDays } from "date-fns"
 
 /**
  * Activation policy (dnd-kit parity where proven):
@@ -71,10 +74,37 @@ interface Surface {
   scrollTop: number
 }
 
-/** Module flag so chip onClick can ignore the click that ends a drag. */
-let lastGestureEndedAt = 0
-function wasRecentDrag(): boolean {
-  return performance.now() - lastGestureEndedAt < 250
+/** The click the browser sent for a drag that had ended. */
+let dragClick: Event | null = null
+
+/**
+ * The browser follows a drag with a click, however late, always before that
+ * pointer presses again. It is told by the pointer that dragged, so another
+ * pointer's click or press changes nothing.
+ */
+function markDragEnd(press: PointerEvent): void {
+  const forget = () => {
+    window.removeEventListener("click", onClick, true)
+    window.removeEventListener("pointerdown", onPress, true)
+  }
+  const onClick = (e: MouseEvent) => {
+    // an older browser's click names no pointer; a key's click has no detail
+    const isOurs =
+      "pointerId" in e ? e.pointerId === press.pointerId : e.detail > 0
+    if (!isOurs) return
+    dragClick = e
+    forget()
+  }
+  // a finger gets a new id each time, so the next first finger ends the wait
+  const onPress = (e: PointerEvent) => {
+    if (e.isPrimary && e.pointerType === press.pointerType) forget()
+  }
+  window.addEventListener("click", onClick, true)
+  window.addEventListener("pointerdown", onPress, true)
+}
+/** Whether this click is the one that ends a drag. */
+function endsDrag(click: React.MouseEvent): boolean {
+  return click.nativeEvent === dragClick
 }
 
 /**
@@ -308,7 +338,7 @@ function beginBlockedGesture<TData>(
       document.body.classList.remove("ec-drag-blocked")
       // the pointer travelled: suppress the trailing click so the event's own
       // dialog does not open on top of the rejection message
-      lastGestureEndedAt = performance.now()
+      markDragEnd(startEvent)
     }
   }
   // only the pointer that started the press may end it: a second finger
@@ -460,7 +490,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
             ) - segStartMs
           grabOffsetMin =
             pointerMinutes(surface, col, startY) -
-            (segStartMs - colDayStart.getTime()) / 60000
+            toDayMinutes(new Date(segStartMs), colDayStart, timeZone)
         }
       }
     }
@@ -506,8 +536,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
       )
       const dayStart = zonedStartOfDay(col.day, timeZone)
       return {
-        start: addMinutes(dayStart, lo),
-        end: addMinutes(dayStart, hi),
+        ...rangeFromDayMinutes(lo, hi, dayStart, timeZone),
         allDay: false,
         resourceId: col.resourceId,
       }
@@ -552,7 +581,11 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
         const start = addDays(toZoned(occurrence.start, timeZone), delta)
         return {
           start,
-          end: new Date(start.getTime() + durationMs),
+          // whole days are counted on the calendar: a day the clocks change on
+          // is not 24 hours long
+          end: occurrence.allDay
+            ? addDays(toZoned(occurrence.end, timeZone), delta)
+            : new Date(start.getTime() + durationMs),
           allDay: occurrence.allDay,
           dayGranular: true,
         }
@@ -603,7 +636,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
         col.boundsEndMin - chipDurationMin
       )
       const start = new Date(
-        addMinutes(dayStart, clamped).getTime() - grabLeadMs
+        fromDayMinutes(clamped, dayStart, timeZone).getTime() - grabLeadMs
       )
       return {
         start,
@@ -619,18 +652,14 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
     // a 23:30 pointer in the start day's column would apply 1410 minutes to
     // the end's next-day anchor and jump the end a full day late (and a
     // midnight-ending event computes occEndMin 0 against its own day).
-    const occStartMinInCol = Math.round(
-      (occurrence.start.getTime() - dayStart.getTime()) / 60000
-    )
-    const occEndMinInCol = Math.round(
-      (occurrence.end.getTime() - dayStart.getTime()) / 60000
-    )
+    const occStartMinInCol = toDayMinutes(occurrence.start, dayStart, timeZone)
+    const occEndMinInCol = toDayMinutes(occurrence.end, dayStart, timeZone)
     if (kind === "resize-start") {
       const clamped = Math.min(
         Math.max(min, col.boundsStartMin),
         Math.min(occEndMinInCol - snap, col.boundsEndMin)
       )
-      const start = addMinutes(dayStart, clamped)
+      const start = fromDayMinutes(clamped, dayStart, timeZone)
       if (start >= occurrence.end) return null
       return { start, end: occurrence.end, allDay: false }
     }
@@ -638,7 +667,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
       Math.min(min, col.boundsEndMin),
       Math.max(occStartMinInCol + snap, col.boundsStartMin)
     )
-    const end = addMinutes(dayStart, clamped)
+    const end = fromDayMinutes(clamped, dayStart, timeZone)
     if (end <= occurrence.start) return null
     return { start: occurrence.start, end, allDay: false }
   }
@@ -830,7 +859,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
   const cancel = () => {
     cleanup()
     if (active) {
-      lastGestureEndedAt = performance.now()
+      markDragEnd(startEvent)
       internals.setDrag(null)
       internals.setSlotDraft(null)
     }
@@ -873,7 +902,7 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
     if (e.pointerId !== pointerId) return
     cleanup()
     if (!active) return
-    lastGestureEndedAt = performance.now()
+    markDragEnd(startEvent)
 
     const state = instance.getState()
     if (kind === "create") {
@@ -889,7 +918,8 @@ function beginGesture<TData>(config: BeginGestureConfig<TData>) {
     }
     const drag = state.drag
     internals.setDrag(null)
-    if (!drag || !occurrence) return
+    // canDropEvent's veto holds on release too, not only in the preview
+    if (!drag?.valid || !occurrence) return
     const unchanged =
       drag.proposedStart.getTime() === occurrence.start.getTime() &&
       drag.proposedEnd.getTime() === occurrence.end.getTime() &&
@@ -1058,8 +1088,8 @@ function useEventCalendarGestures<TData = unknown>() {
 export {
   EVENT_CALENDAR_ACTIVATION,
   cancelActiveEventCalendarGestures,
+  endsDrag,
   markChipPress,
   useEventCalendarGestures,
   wasRecentChipPress,
-  wasRecentDrag,
 }

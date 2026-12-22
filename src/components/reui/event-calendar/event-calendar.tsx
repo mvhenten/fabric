@@ -135,6 +135,8 @@ interface EventCalendarCallbacks<TData = unknown> {
   ) => void
   onSlotClick?: (slot: EventCalendarSlotInfo, e: React.MouseEvent) => void
   onSelectSlot?: (slot: EventCalendarSlotDraft) => void
+  /** A day picked in the year view. Given, it replaces the move to the day view. */
+  onDayClick?: (day: Date) => void
   canSelectSlot?: (slot: EventCalendarSlotDraft) => boolean
   onRangeChange?: (info: EventCalendarRangeInfo) => void
   onViewChange?: (view: CalendarView) => void
@@ -1510,6 +1512,13 @@ interface EventCalendarViewConfig<TData = unknown> {
   renderEvent?: (props: EventCalendarRenderEventProps<TData>) => ReactNode
   renderAgendaEvent?: (props: EventCalendarRenderEventProps<TData>) => ReactNode
   /**
+   * A control of the event's own, such as a checkbox. The chip is a button and
+   * can hold none, so this is laid over it, positioned by its own classes.
+   */
+  renderEventControl?: (
+    props: EventCalendarRenderEventProps<TData>
+  ) => ReactNode
+  /**
    * Content for the styled hover tooltip (viewConfig.eventTooltip). Return a
    * falsy value (null / undefined, or the `false` a `cond && <node>` yields)
    * to fall back to the default label (title + time); `label` itself is
@@ -1700,6 +1709,7 @@ const VIEW_CONFIG_KEYS: Array<keyof EventCalendarViewConfig> = [
   "components",
   "renderEvent",
   "renderAgendaEvent",
+  "renderEventControl",
   "renderEventTooltip",
   "renderDragPreview",
   "renderMonthCell",
@@ -1788,6 +1798,7 @@ const OPTION_KEYS: Array<keyof UseEventCalendarStateOptions> = [
   "onDragBlocked",
   "onSlotClick",
   "onSelectSlot",
+  "onDayClick",
   "canSelectSlot",
   "onRangeChange",
   "onViewChange",
