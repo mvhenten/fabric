@@ -17,6 +17,6 @@ Every pick a pointer makes in the day and week views works from the keyboard too
 
 The hours in the grid are what the clock reads, so an event at 10:00 sits on the 10:00 line on the days the clocks change too.
 
-The agenda lists the days with events. Its day bars show the weekday and the date, written with `i18n.formats.agendaDayHeader`. `renderAgendaDayHeader` replaces what a bar says, for example to add the hours booked that day. Return a row from `renderAgendaEmptyDays` to name the days without events too; it gets each run of them once.
+The agenda lists the days with events. Its day bars show the weekday and the date, written with `i18n.formats.agendaDayHeader`: a date-fns pattern, or a function that writes the day itself. `renderAgendaDayHeader` replaces what a bar says, for example to add the hours booked that day. Return a row from `renderAgendaEmptyDays` to name the days without events too; it gets each run of them once, and an agenda without any events is one run.
 
 An event is a button, so a checkbox or another control cannot sit inside it. Return it from `renderEventControl` instead: it lies over the event and takes its own clicks and keys. Pass `onDayClick` to answer a day picked in the year view yourself; the calendar then leaves its date and view alone.
