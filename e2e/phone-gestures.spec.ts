@@ -53,8 +53,10 @@ test("an open message shows alone, a swipe moves to the next one, and an edge sw
   const box = (await article.boundingBox())!
   await swipe(page, { x: box.x + box.width * 0.7, y: box.y + 200 }, -200)
   await expect(article).not.toHaveAttribute("aria-label", first!)
+  const next = await article.getAttribute("aria-label")
 
   await swipe(page, { x: 4, y: box.y + 200 }, 200)
   await expect(list).toBeVisible()
-  await expect(rows(page).nth(1).getByRole("button")).toHaveAttribute("aria-current", "true")
+  await expect(rows(page).first()).toContainText(first!)
+  await expect(rows(page).nth(1)).toContainText(next!)
 })
