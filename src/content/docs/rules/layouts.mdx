@@ -4,6 +4,8 @@ description: "The page layouts (Dashboard, Three-column, Table, Board, Cards, De
 sidebar:
   order: 3
 ---
+import Sample from "../../../components/Sample.astro";
+import ThreeColumnSample from "../../../demos/three-column";
 
 ## Dashboard
 
@@ -33,6 +35,10 @@ Do:
 
 Don't:
 - Put more than a few fields in a list row.
+
+The `ThreeColumn` component in `src/components/shell/ThreeColumn.tsx` lays out the list and the item. The list resizes and collapses like every other pane (see [Collapsible, resizable panes](/rules/resizable-panes/)). On a phone or a portrait tablet it shows the list alone, or the open item alone. The open item brings its own back control there.
+
+<Sample file="three-column"><ThreeColumnSample client:only="react" /></Sample>
 
 ## Table
 
