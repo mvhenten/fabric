@@ -6,11 +6,12 @@ type Point = { x: number; y: number }
 
 // Real touch input through the Chrome DevTools Protocol, so the browser makes the same
 // touch and pointer events a finger does.
-async function touch(page: Page, points: Point[], holdMs = 0) {
+async function touch(page: Page, points: Point[], holdMs = 0, holdEndMs = 0) {
   const cdp = await page.context().newCDPSession(page)
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [points[0]] })
   if (holdMs) await page.waitForTimeout(holdMs)
   for (const point of points.slice(1)) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [point] })
+  if (holdEndMs) await page.waitForTimeout(holdEndMs)
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
   await cdp.detach()
 }
@@ -40,6 +41,28 @@ test("a long press on a row starts selection", async ({ page }) => {
   await touch(page, [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }], 800)
   await expect(page.getByText("1 selected")).toBeVisible()
   await expect(row.getByRole("button", { pressed: true })).toBeVisible()
+})
+
+test("a long press lets the finger drift", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  await touch(page, [at, { x: at.x + 6, y: at.y + 2 }, { x: at.x + 13, y: at.y + 4 }], 0, 800)
+  await expect(page.getByText("1 selected")).toBeVisible()
+})
+
+test("a pinch on an open message zooms and stays on it", async ({ page }) => {
+  await rows(page).first().getByRole("button").click()
+  const article = page.getByRole("article")
+  const first = await article.getAttribute("aria-label")
+  const cdp = await page.context().newCDPSession(page)
+  const fingers = (apart: number) => [{ x: 195 - apart, y: 420, id: 0 }, { x: 195 + apart, y: 420, id: 1 }]
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(30).slice(0, 1) })
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(30) })
+  for (let apart = 40; apart <= 140; apart += 10) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(apart) })
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+  await expect.poll(() => page.evaluate(() => window.visualViewport!.scale)).toBeGreaterThan(1.5)
+  await swipe(page, { x: 280, y: 420 }, -200)
+  await expect(article).toHaveAttribute("aria-label", first!)
 })
 
 test("an open message shows alone, a swipe moves to the next one, and an edge swipe goes back", async ({ page }) => {
