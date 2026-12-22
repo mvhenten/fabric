@@ -118,3 +118,11 @@ test("a press on a control drafts nothing, and the next click on a slot does", a
   await expect(tick).toBeChecked()
   await expect(newEvent).toBeVisible()
 })
+
+test("the day bars of the agenda reach both edges", async ({ page }) => {
+  await page.getByRole("button", { name: "Select view" }).click()
+  await page.getByRole("menuitem", { name: /^Agenda/ }).click()
+  const agenda = (await page.locator("[data-slot=event-calendar-agenda-view]").boundingBox())!
+  const bar = (await page.locator("[data-slot=event-calendar-agenda-day-header]").first().boundingBox())!
+  expect([bar.x, bar.width]).toEqual([agenda.x, agenda.width])
+})
