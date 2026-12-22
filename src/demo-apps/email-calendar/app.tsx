@@ -168,7 +168,7 @@ function App() {
           {/* The one search, for the current section: the open folder, or the calendar. */}
           {section === "mail" ? <MailSearch params={params} navigate={navigate} className="max-w-md flex-1" /> : <EventSearch goTo={goTo} />}
           <div className="ml-auto flex items-center gap-2">
-            {section === "mail" && <PrimaryActionButton action={newMessage} className="hidden @md:inline-flex" />}
+            {section === "mail" && <PrimaryActionButton action={newMessage} className="hidden desktop:inline-flex" />}
             <Button variant="ghost" size="icon" aria-label="Notifications" onClick={() => open({ kind: "notifications" })}>
               <BellIcon />
             </Button>

@@ -1,0 +1,297 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "fabric",
+  "homepage": "https://fabric.technischepartij.nl",
+  "items": [
+    {
+      "name": "pane",
+      "type": "registry:component",
+      "description": "Resizes a pane by its edge and keeps its width and collapsed state per viewer.",
+      "files": [
+        {
+          "path": "src/components/shell/pane.ts",
+          "type": "registry:component",
+          "target": "components/shell/pane.ts"
+        }
+      ],
+      "css": {
+        ".pane-handle": {
+          "position": "absolute",
+          "inset-block": "0",
+          "z-index": "5",
+          "width": "8px",
+          "cursor": "col-resize",
+          "touch-action": "none"
+        },
+        ".pane-handle::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset-block": "0",
+          "inset-inline-start": "3px",
+          "width": "2px",
+          "transition": "background-color 150ms"
+        },
+        ".pane-handle:is(:hover, :focus-visible, :active)::after": {
+          "background": "var(--fabric-accent)"
+        },
+        ".pane-handle:focus-visible": {
+          "outline": "none"
+        },
+        ":root[data-resizing]": {
+          "cursor": "col-resize",
+          "user-select": "none"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".pane-handle::after": {
+            "transition": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "three-column",
+      "type": "registry:component",
+      "description": "The three-column layout's resizable list and open item; the list or the item alone on a phone.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "https://fabric.technischepartij.nl/r/pane.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/shell/ThreeColumn.tsx",
+          "type": "registry:component",
+          "target": "components/shell/ThreeColumn.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:component",
+      "description": "A phone sheet that slides up from the bottom.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/shell/Sheet.tsx",
+          "type": "registry:component",
+          "target": "components/shell/Sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wizard",
+      "type": "registry:component",
+      "description": "A full-screen flow of numbered steps, with the step list in a sheet on a phone.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "spinner",
+        "https://fabric.technischepartij.nl/r/sheet.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/shell/Wizard.tsx",
+          "type": "registry:component",
+          "target": "components/shell/Wizard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirm-action",
+      "type": "registry:ui",
+      "description": "A delete confirmation in place of its button, without an overlay.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/confirm-action.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "description": "A password field with a show and hide button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pull-to-refresh",
+      "type": "registry:ui",
+      "description": "Pull a list down from its top to refresh it.",
+      "dependencies": [
+        "react-simple-pull-to-refresh",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/pull-to-refresh.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swipeable-row",
+      "type": "registry:ui",
+      "description": "A list row that reveals one action on each side when swiped.",
+      "dependencies": [
+        "@use-gesture/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/swipeable-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-long-press",
+      "type": "registry:ui",
+      "description": "A long press that starts selection mode.",
+      "files": [
+        {
+          "path": "src/components/ui/use-long-press.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-swipe-navigation",
+      "type": "registry:ui",
+      "description": "Touch swipes on an open item: next, previous, and back from the left edge.",
+      "dependencies": [
+        "@use-gesture/react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/use-swipe-navigation.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:component",
+      "description": "The ReUI event calendar with the year view.",
+      "dependencies": [
+        "@base-ui/react",
+        "@date-fns/tz",
+        "date-fns",
+        "lucide-react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "dropdown-menu",
+        "popover",
+        "scroll-area",
+        "tooltip",
+        "https://reui.io/r/icon-stack.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-agenda-view.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-agenda-view.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-content.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-content.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-dnd.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-dnd.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-event.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-event.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-i18n.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-i18n.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-lib.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-lib.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-month-view.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-month-view.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-nav.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-nav.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-recurrence.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-recurrence.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-resource-view.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-resource-view.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-time-grid.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-time-grid.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-types.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-types.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar-year-view.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar-year-view.tsx"
+        },
+        {
+          "path": "src/components/reui/event-calendar/event-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/reui/event-calendar/event-calendar.tsx"
+        }
+      ]
+    }
+  ]
+}

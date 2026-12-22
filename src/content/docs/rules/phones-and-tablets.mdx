@@ -4,6 +4,8 @@ description: "How phones and tablets get their own native layouts instead of a s
 sidebar:
   order: 2
 ---
+import Sample from "../../../components/Sample.astro";
+import Posture from "../../../demos/posture";
 
 The details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 
@@ -19,11 +21,17 @@ The details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 - A swipe left or right on an open item moves to the next or previous item.
 - Users pull a list down from its top to refresh it.
 - The right-hand panel opens as a full-screen page.
-- A long press starts selection mode in lists and card grids.
+- A long press starts selection mode in lists and card grids. A Select button starts it too, so it works without touch.
+
+Try the gestures in the [email and calendar demo](/demos/email-calendar/) on a phone: swipe a message row, long-press it, open a message and swipe to the next one, swipe from the left edge to go back, and pull the list down to refresh it.
 
 ## Layout and safe area
 
 Build the phone layout first. The `desktop:` variant adds the desktop parts from 1024px, except on a touch screen held upright (see [Design tokens](/foundations/tokens/#posture-and-safe-area)). An app installed to a home screen puts `safe-area-frame` on its outer frame, so the notch and the home bar never cover its content.
+
+<Sample file="posture"><Posture client:only="react" /></Sample>
+
+Open the sample on a phone, or narrow the window below 1024px, to see the tab bar take the sidebar's place.
 
 ## Tablets
 

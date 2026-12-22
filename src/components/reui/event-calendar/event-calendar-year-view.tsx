@@ -12,6 +12,7 @@ import {
   getDayKey,
   toZoned,
 } from "@/components/reui/event-calendar/event-calendar-lib"
+import type { CalendarView } from "@/components/reui/event-calendar/event-calendar-types"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import {
@@ -26,6 +27,9 @@ import {
 import { cn } from "cn"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
+// A click on a day opens the first of these the calendar's `views` holds.
+const DAY_VIEWS: CalendarView[] = ["day", "week", "month"]
+
 // Arrow keys move one day sideways and one week up or down.
 const KEY_STEPS: Record<string, number> = {
   ArrowLeft: -1,
@@ -38,7 +42,8 @@ interface EventCalendarYearViewProps extends useRender.ComponentProps<"div"> {}
 
 /**
  * The twelve months of the anchor date's year. A dot marks each day with
- * events; a click opens that day in the day view. The days form one roving
+ * events; a click opens that day in the day view, or the week or month view
+ * when `views` has no day view. The days form one roving
  * tab stop, so Tab leaves the year in one press and the arrow keys walk it.
  */
 function EventCalendarYearView({
@@ -94,9 +99,10 @@ function EventCalendarYearView({
     )
   )
 
+  const dayView = DAY_VIEWS.find((v) => settings.views.includes(v))
   const openDay = (day: Date) => {
     instance.api.goTo(day)
-    instance.api.setView("day")
+    if (dayView) instance.api.setView(dayView)
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
