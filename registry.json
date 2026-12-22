@@ -73,6 +73,7 @@
       "type": "registry:component",
       "description": "A phone sheet that slides up from the bottom.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "files": [
