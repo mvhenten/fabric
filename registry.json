@@ -164,7 +164,7 @@
     {
       "name": "swipeable-row",
       "type": "registry:ui",
-      "description": "A list row that reveals one action on each side when swiped.",
+      "description": "A list row that reveals one action on each side when swiped, or acts when the finger lets go.",
       "dependencies": [
         "@use-gesture/react",
         "cn"
