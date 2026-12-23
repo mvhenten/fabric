@@ -153,10 +153,10 @@ test("a swipe that starts slowly selects nothing", async ({ page }) => {
   const send = await touchscreen(page)
   const from = { x: box.x + box.width * 0.8, y: box.y + box.height / 2 }
   await send("touchStart", from)
-  // About 1.2 seconds, and still under 36px after half a second.
+  // About 1.2 seconds: past 10px well within half a second, and then still under 36px.
   for (let i = 1; i <= 20; i++) {
     await page.waitForTimeout(60)
-    await send("touchMove", { x: from.x - 160 * (i / 20) ** 2, y: from.y })
+    await send("touchMove", { x: from.x - 160 * (i / 20) ** 1.7, y: from.y })
   }
   await send("touchEnd")
   await expect(archive(page)).toBeVisible()

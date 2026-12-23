@@ -105,22 +105,32 @@ for (const [from, to] of [[235, 200], [240, 205]] as const) {
   })
 }
 
-for (const [what, dx, dy] of [["further down than sideways", -110, 115], ["back near its place", -40, 0]] as const) {
-  test(`a mouse let go ${what}, without a last move, moves no message`, async ({ page }) => {
-    const start = await left(page)
-    const { x, y } = await middle(row(page))
-    const cdp = await page.context().newCDPSession(page)
-    const mouse = (type: "mousePressed" | "mouseMoved" | "mouseReleased", dx = 0, dy = 0) =>
-      cdp.send("Input.dispatchMouseEvent", { type, x: x + dx, y: y + dy, button: "left", buttons: 1, clickCount: 1 })
-    await mouse("mousePressed")
-    await mouse("mouseMoved", -50, 40)
-    await mouse("mouseMoved", -110, 105)
-    await expect.poll(() => left(page)).toBeLessThan(start - 96)
-    await mouse("mouseReleased", dx, dy)
-    await expect.poll(() => left(page)).toBe(start)
-    await expect(page.getByRole("status")).toBeEmpty()
-  })
-}
+test("a scroll that starts a little sideways scrolls the page", async ({ page }) => {
+  await page.addStyleTag({ content: "body { min-height: 200vh }" })
+  const { x, y } = await middle(row(page).getByText("Trip photos"))
+  const cdp = await page.context().newCDPSession(page)
+  const send = (type: "touchStart" | "touchMove" | "touchEnd", ...touchPoints: { x: number; y: number }[]) =>
+    cdp.send("Input.dispatchTouchEvent", { type, touchPoints })
+  // The list is near the top, so bring the row down to where a finger has room above it.
+  await page.addStyleTag({ content: "ul { margin-top: 400px }" })
+  await send("touchStart", { x, y: y + 400 })
+  for (const dx of [2, 4, 6]) await send("touchMove", { x: x + dx, y: y + 400 })
+  for (let up = 10; up <= 200; up += 10) await send("touchMove", { x: x + 6, y: y + 400 - up })
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100)
+  await send("touchEnd")
+  await expect(page.getByRole("status")).toBeEmpty()
+})
+
+test("a mouse drags no row", async ({ page }) => {
+  const start = await left(page)
+  const { x, y } = await middle(row(page))
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x - 150, y, { steps: 5 })
+  expect(await left(page)).toBe(start)
+  await page.mouse.up()
+  await expect(page.getByRole("status")).toBeEmpty()
+})
 
 test("a swipe that drifts down still acts", async ({ page }) => {
   const finger = await drag(page, -150, 90)
@@ -174,11 +184,24 @@ for (const [when, swiped, first, second] of [
 
     // Touch points on a zoomed page count from the edge of the part in view.
     const panned = () => page.evaluate(() => window.visualViewport!.offsetLeft)
+    // A tap while the page still glides only stops it, as on any page.
+    const still = async () => {
+      let last: number
+      await expect
+        .poll(async () => {
+          const moved = (await panned()) !== last
+          last = await panned()
+          return moved
+        })
+        .toBe(false)
+    }
+    await still()
     const before = await panned()
     await send("touchStart", 150)
     for (let to = 148; to >= 10; to -= 2) await send("touchMove", to)
     await send("touchEnd")
     await expect.poll(panned).toBeGreaterThan(before + 20)
+    await still()
     await expect(page.getByRole("status")).toBeEmpty()
 
     const archive = await row(page).getByRole("button", { name: /^Archive/ }).evaluate((button) => {
