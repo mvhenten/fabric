@@ -105,6 +105,23 @@ for (const [from, to] of [[235, 200], [240, 205]] as const) {
   })
 }
 
+for (const [what, dx, dy] of [["further down than sideways", -110, 115], ["back near its place", -40, 0]] as const) {
+  test(`a mouse let go ${what}, without a last move, moves no message`, async ({ page }) => {
+    const start = await left(page)
+    const { x, y } = await middle(row(page))
+    const cdp = await page.context().newCDPSession(page)
+    const mouse = (type: "mousePressed" | "mouseMoved" | "mouseReleased", dx = 0, dy = 0) =>
+      cdp.send("Input.dispatchMouseEvent", { type, x: x + dx, y: y + dy, button: "left", buttons: 1, clickCount: 1 })
+    await mouse("mousePressed")
+    await mouse("mouseMoved", -50, 40)
+    await mouse("mouseMoved", -110, 105)
+    await expect.poll(() => left(page)).toBeLessThan(start - 96)
+    await mouse("mouseReleased", dx, dy)
+    await expect.poll(() => left(page)).toBe(start)
+    await expect(page.getByRole("status")).toBeEmpty()
+  })
+}
+
 test("a swipe that drifts down still acts", async ({ page }) => {
   const finger = await drag(page, -150, 90)
   await finger.end("touchEnd")
