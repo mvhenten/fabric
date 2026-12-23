@@ -380,12 +380,16 @@ function MessageRow({
   return (
     <SwipeableRow
       leading={
-        m.unread
+        selecting
+          ? undefined
+          : m.unread
           ? { label: "Mark read", icon: MailOpenIcon, onAct: () => onUpdate({ unread: false }) }
           : { label: "Mark unread", icon: MailIcon, onAct: () => onUpdate({ unread: true }) }
       }
       trailing={
-        away
+        selecting
+          ? undefined
+          : away
           ? { label: "Move to Inbox", icon: InboxIcon, onAct: () => onUpdate({ folder: "inbox" }) }
           : { label: "Archive", icon: ArchiveIcon, onAct: () => onUpdate({ folder: "archive" }) }
       }

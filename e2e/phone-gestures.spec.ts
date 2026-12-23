@@ -2,18 +2,23 @@ import { expect, test, type Page } from "@playwright/test"
 
 const APP = "/demos/email-calendar/app/"
 
-type Point = { x: number; y: number }
+type Point = { x: number; y: number; id?: number }
 
 // Real touch input through the Chrome DevTools Protocol, so the browser makes the same
 // touch and pointer events a finger does.
-async function touch(page: Page, points: Point[], holdMs = 0, holdEndMs = 0) {
+async function touchscreen(page: Page) {
   const cdp = await page.context().newCDPSession(page)
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [points[0]] })
+  return (type: "touchStart" | "touchMove" | "touchEnd" | "touchCancel", ...touchPoints: Point[]) =>
+    cdp.send("Input.dispatchTouchEvent", { type, touchPoints })
+}
+
+async function touch(page: Page, points: Point[], holdMs = 0, holdEndMs = 0) {
+  const send = await touchscreen(page)
+  await send("touchStart", points[0])
   if (holdMs) await page.waitForTimeout(holdMs)
-  for (const point of points.slice(1)) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [point] })
+  for (const point of points.slice(1)) await send("touchMove", point)
   if (holdEndMs) await page.waitForTimeout(holdEndMs)
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
-  await cdp.detach()
+  await send("touchEnd")
 }
 
 const swipe = (page: Page, from: Point, dx: number) =>
@@ -28,11 +33,51 @@ test.beforeEach(async ({ page }) => {
 const rows = (page: Page) =>
   page.getByRole("region", { name: "Messages" }).getByRole("listitem").filter({ has: page.getByRole("button") })
 
-test("a swipe left on a row reveals its Archive action", async ({ page }) => {
-  const row = rows(page).first()
-  const box = (await row.boundingBox())!
+// What a swipe uncovers. The toolbar has an Archive button too while messages are selected.
+const archive = (page: Page) =>
+  page.getByRole("region", { name: "Messages" }).getByRole("listitem").getByRole("button", { name: "Archive", exact: true })
+
+test("a swipe left on a row reveals its Archive action, until a selection starts", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const next = (await rows(page).nth(1).boundingBox())!
   await swipe(page, { x: box.x + box.width * 0.8, y: box.y + box.height / 2 }, -160)
-  await expect(page.getByRole("region", { name: "Messages" }).getByRole("button", { name: "Archive" })).toBeVisible()
+  await expect(archive(page)).toBeVisible()
+
+  await touch(page, [{ x: next.x + next.width / 2, y: next.y + next.height / 2 }], 800)
+  await expect(page.getByText("1 selected")).toBeVisible()
+  await expect(archive(page)).toBeHidden()
+  await page.getByRole("button", { name: "Done" }).tap()
+  await expect(page.getByText("1 selected")).toBeHidden()
+  await expect(archive(page)).toBeHidden()
+})
+
+test("a drag on a row that gets interrupted leaves the row closed", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const at = (dx: number) => ({ x: box.x + box.width * 0.8 + dx, y: box.y + box.height / 2 })
+  const send = await touchscreen(page)
+  const drag = async () => {
+    await send("touchStart", at(0))
+    for (let dx = -10; dx >= -70; dx -= 10) await send("touchMove", at(dx))
+    await expect(archive(page)).toBeVisible()
+  }
+
+  await drag()
+  await send("touchCancel")
+  await expect(archive(page)).toBeHidden()
+
+  // The action goes away and comes back under the finger.
+  await drag()
+  await page.getByRole("button", { name: "Select" }).press("Enter")
+  await expect(archive(page)).toBeHidden()
+  await page.getByRole("button", { name: "Done" }).press("Enter")
+  await expect(page.getByRole("button", { name: "Select" })).toBeVisible()
+  await send("touchMove", at(-80))
+  await send("touchEnd")
+  await expect(archive(page)).toBeHidden()
+
+  await drag()
+  await send("touchEnd")
+  await expect(archive(page)).toBeVisible()
 })
 
 test("a long press on a row starts selection", async ({ page }) => {
@@ -66,12 +111,12 @@ test("a pinch on an open message zooms and stays on it", async ({ page }) => {
   await rows(page).first().getByRole("button").click()
   const article = page.getByRole("article")
   const first = await article.getAttribute("aria-label")
-  const cdp = await page.context().newCDPSession(page)
+  const send = await touchscreen(page)
   const fingers = (apart: number) => [{ x: 195 - apart, y: 420, id: 0 }, { x: 195 + apart, y: 420, id: 1 }]
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(30).slice(0, 1) })
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(30) })
-  for (let apart = 40; apart <= 140; apart += 10) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(apart) })
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+  await send("touchStart", fingers(30)[0])
+  await send("touchStart", ...fingers(30))
+  for (let apart = 40; apart <= 140; apart += 10) await send("touchMove", ...fingers(apart))
+  await send("touchEnd")
   await expect.poll(() => page.evaluate(() => window.visualViewport!.scale)).toBeGreaterThan(1.5)
   await swipe(page, { x: 280, y: 420 }, -200)
   await expect(article).toHaveAttribute("aria-label", first!)
