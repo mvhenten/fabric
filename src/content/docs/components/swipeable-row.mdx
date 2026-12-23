@@ -9,7 +9,7 @@ import SwipeableRow from "../../../demos/swipeable-row";
 
 <Sample file="swipeable-row"><SwipeableRow client:only="react" /></Sample>
 
-Drag a message right to archive it or left to move it to Trash, then let go. Undo brings it back.
+Drag a message right to archive it or left to move it to Trash, then let go. The message leaves the list, and the Archive or Trash tab shows it.
 
 **Use it** in lists on a phone where users handle many items, such as messages.
 
@@ -24,9 +24,10 @@ Drag a message right to archive it or left to move it to Trash, then let go. Und
 
 ## Do
 
-- Offer Undo after every action with `actOnRelease`. One Undo, for the last action, is enough when earlier items can still be found where they went, such as in Archive or Trash.
+- Use `actOnRelease` for an action whose item the user can still find where it went, such as Archive or Trash.
 - Give each action a button too, in the row or on the open item, for users who can't swipe.
 
 ## Don't
 
-- Use `actOnRelease` for an action that can't be undone, such as deleting for good.
+- Use `actOnRelease` to delete for good. That takes [delete with friction](/rules/ui-tenets/#13-delete-with-friction).
+- Show a message or an Undo after a swipe. The row that leaves the list is the result (see [rule 23](/rules/ui-tenets/#23-no-success-messages)).

@@ -1,6 +1,6 @@
 ---
 title: "UI tenets and rules"
-description: "The guiding principle (if you don't need it, don't add it), the five foundational tenets and the 22 UI rules every interface follows."
+description: "The guiding principle (if you don't need it, don't add it), the five foundational tenets and the 23 UI rules every interface follows."
 sidebar:
   order: 1
 ---
@@ -11,12 +11,12 @@ These tenets, rules, layouts and components apply to every UI we build on shadcn
 
 ## Guiding principle
 
-**If you don't need it, don't add it.**
+**If you don't need it, don't add it.** Nothing goes on the screen that isn't directly relevant to what the user is doing.
 
 ## Foundational tenets
 
 1. **Never leave the user stuck.** Every state has a way forward. Rules 1, 12, 14 and 15.
-2. **Editing is safe and calm.** Users change data without fear of losing work or making a mistake. Rules 3, 4, 5 and 13.
+2. **Editing is safe and calm.** Users change data without fear of losing work or making a mistake. Rules 3, 4, 5, 13 and 23.
 3. **Fit the flow to the task.** Simple tasks stay light, and complex tasks get guidance. Rules 6, 11, 16, 20 and 21.
 4. **Build for every person and device.** The UI works for everyone, on every screen and input. Rules 7, 9, 10 and 18.
 5. **Keep things clear and easy to find.** Users find, share and understand what they see. Rules 2, 8, 17 and 19.
@@ -146,3 +146,16 @@ An item selected from a list, board, table or card grid opens in the [right-hand
 ### 22. Use proven components, never build our own
 
 We never build our own calendar, Gantt chart, board, data grid or chat UI. We adopt an accessible, maintained component and use it as it comes (see Components). See [Preferred stack](/building/stack/) for the component libraries Fabric uses.
+
+### 23. No success messages
+
+When a user's action works, the screen shows the result and nothing else: no toast, no banner and no "deleted" message.
+
+A success notification is only for work that ran in the background and took long, and that the app told the user about.
+
+- It never moves or covers content.
+- It has no Undo and no other buttons. [Delete with friction](#13-delete-with-friction) prevents the mistake instead.
+
+Notifications never stack on a phone. Clearing an inbox there must never fill the screen with Undo buttons.
+
+Errors keep their action (rule 1). The [notifications panel](/components/notifications/) behind the bell is a list the user opens, and its cards keep their actions.

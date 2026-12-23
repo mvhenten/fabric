@@ -839,7 +839,7 @@ export interface DataGridProps<
   onCellSelectionChange?: (snapshot: DataGridCellSelectionSnapshot) => void
   /**
    * Fires after the grid writes the clipboard (Cmd/Ctrl+C or X, or the
-   * native copy and cut events), e.g. to confirm with a toast.
+   * native copy and cut events).
    */
   onCellsCopy?: (details: DataGridCopyDetails) => void
   /**
