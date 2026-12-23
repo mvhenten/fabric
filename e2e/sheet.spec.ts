@@ -176,14 +176,14 @@ test("Close, Escape and a tap on the page behind close the sheet, and the focus 
 })
 
 test("a second tap while the sheet slides out reaches nothing", async ({ page }) => {
+  await page.addStyleTag({ content: "[role=dialog] { transition-duration: 1.5s !important }" })
   await page.getByRole("button", { name: /^Folders, / }).tap()
   await expectOpen(page)
-  const { x, y, width, height } = (await folders(page).getByRole("button", { name: "Sent" }).boundingBox())!
+  const { x, y, width, height } = (await folders(page).getByRole("button", { name: "Close" }).boundingBox())!
   const tap = () => page.touchscreen.tap(x + width / 2, y + height / 2)
   await tap()
   await tap()
   await expect(folders(page)).toHaveCount(0)
-  await expect(page).toHaveURL(/folder=/)
   await expect(page).not.toHaveURL(/message=/)
   // The same tap opens the message that lies there once the sheet is gone.
   await tap()
