@@ -68,13 +68,17 @@ for (const [what, dx, end] of [["let go too early", 80, "touchEnd"], ["taken ove
   })
 }
 
-test("a row slides back once a second finger joins, and letting go does nothing", async ({ page }) => {
+test("a row slides back once a second finger joins, and no other input brings the drag back", async ({ page }) => {
   const start = await left(page)
   const fingers = await drag(page, 150)
   await expect.poll(() => left(page)).toBeGreaterThan(start + 60)
   await fingers.join()
   await expect.poll(() => left(page)).toBe(start)
+  // A mouse press on the row, while the fingers are still down.
+  await row(page).getByText("Trip photos").hover()
+  await page.mouse.down()
   await fingers.end("touchEnd")
+  await page.mouse.up()
   await expect(page.getByRole("status")).toBeEmpty()
   await expect(row(page)).toBeVisible()
 })

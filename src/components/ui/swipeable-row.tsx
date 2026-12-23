@@ -46,26 +46,27 @@ export function SwipeableRow({
   const offset = within(drag ?? rest)
   // An action that goes away, such as in selection mode, closes the row over it for good.
   if (rest !== within(rest)) setRest(within(rest))
-  // Whether this touch can still move the row, and whether it did. A drag ends in a click on
+  // The pointer that can still move the row, and whether it did. A drag ends in a click on
   // the row; that click must not open it.
-  const live = useRef(false)
+  const mover = useRef<number | null>(null)
   const dragged = useRef(false)
   const zoomed = useSyncExternalStore(subscribeToZoom, isZoomed, () => false)
 
   const row = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const element = row.current!
-    // A second finger, wherever it lands, ends the drag. The next one starts with a new touch.
+    // Any other pointer, wherever it lands, ends the drag. A new touch has a new id, so the
+    // finger of an ended drag can't move the row again.
     const down = (event: PointerEvent) => {
-      live.current = event.isPrimary
+      mover.current = event.isPrimary ? event.pointerId : null
       dragged.current = false
-      if (!event.isPrimary) setDrag(null)
+      setDrag(null)
     }
     // Chromium takes a row let go at speed for a fling, and the next tap within a second then
     // only stops that fling. So a drag cancels the browser's own handling of the touch.
     // React's touch listeners are passive and can't.
     const move = (event: TouchEvent) => {
-      if (live.current && dragged.current && event.cancelable) event.preventDefault()
+      if (mover.current !== null && dragged.current && event.cancelable) event.preventDefault()
     }
     window.addEventListener("pointerdown", down, true)
     element.addEventListener("touchmove", move, { passive: false })
@@ -79,13 +80,13 @@ export function SwipeableRow({
   const canLead = leading !== undefined
   const canTrail = trailing !== undefined
   useEffect(() => {
-    live.current = false
+    mover.current = null
     setDrag(null)
   }, [canLead, canTrail])
 
   const bind = useDrag(
     ({ active, tap, event, movement: [mx] }) => {
-      if (tap || !live.current) return
+      if (tap || (event as PointerEvent).pointerId !== mover.current) return
       dragged.current = true
       const x = within(rest + mx)
       setDrag(active ? x : null)
