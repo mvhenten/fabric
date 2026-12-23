@@ -107,6 +107,20 @@ test("a long press lets the finger drift", async ({ page }) => {
   await expect(page.getByText("1 selected")).toBeVisible()
 })
 
+for (const where of ["on an open message", "below a short one"] as const) {
+  test(`the first tap right after a quick swipe ${where} counts`, async ({ page }) => {
+    await rows(page).first().getByRole("button").click()
+    const message = (await page.getByRole("article").boundingBox())!
+    const y = where === "below a short one" ? message.y + message.height + 40 : message.y + 200
+    const calendar = (await page.getByRole("navigation", { name: "Sections" }).getByText("Calendar").boundingBox())!
+    expect(y).toBeLessThan(calendar.y - 20)
+
+    await swipe(page, { x: 350, y }, -200)
+    await touch(page, [{ x: calendar.x + 10, y: calendar.y + 5 }])
+    await expect(page).toHaveURL(/section=calendar/)
+  })
+}
+
 test("a pinch on an open message zooms and stays on it", async ({ page }) => {
   await rows(page).first().getByRole("button").click()
   const article = page.getByRole("article")

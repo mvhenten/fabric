@@ -3,7 +3,9 @@
 import { useDrag } from "@use-gesture/react"
 import {
   type HTMLAttributes,
+  type RefCallback,
   type RefObject,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -60,7 +62,7 @@ export function useSwipeNavigation({
   arrive: () => void
   /** The old item is on its way out, until `item` changes. */
   isLeaving: () => boolean
-  bind: () => HTMLAttributes<HTMLElement>
+  bind: () => HTMLAttributes<HTMLElement> & { ref: RefCallback<HTMLElement> }
 } {
   const moves = useRef<HTMLDivElement>(null)
   const [side, setSide] = useState<SwipeSide>()
@@ -73,24 +75,27 @@ export function useSwipeNavigation({
     style.transform = x ? `translateX(${x}px)` : ""
   }
 
-  const settle = (x: number, done: () => void) => {
+  const settle = (x: number, done: () => void, leave?: () => void) => {
     const ms = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : SETTLE_MS
     place(x, ms)
-    return setTimeout(done, ms)
+    settling.current = { timer: setTimeout(done, ms), leave }
   }
+  // From the let-go of a swipe that opens another item, until that item is here.
+  const leaving = useRef(false)
   const arrive = () => {
-    if (!settling.current?.leave) return
-    const { timer, leave } = settling.current
-    clearTimeout(timer)
-    settling.current = { timer, leave: () => undefined }
+    const leave = settling.current?.leave
+    if (!leave) return
+    clearTimeout(settling.current?.timer)
+    settling.current = undefined
     leave()
   }
-  const isLeaving = () => settling.current?.leave !== undefined
+  const isLeaving = () => leaving.current
 
   // A new item starts in place.
   useLayoutEffect(() => {
     clearTimeout(settling.current?.timer)
     settling.current = undefined
+    leaving.current = false
     place(0)
     setSide(undefined)
   }, [item])
@@ -101,13 +106,13 @@ export function useSwipeNavigation({
     overscrollBehaviorX: "none",
   } as const
   // A finger that lets go at speed counts as a fling to Chromium, even though nothing
-  // scrolls sideways, and the next tap then only stops that fling. So a sideways drag
-  // cancels the browser's own handling. React's touch listeners are passive and can't.
+  // scrolls sideways, and the next tap then only stops that fling. So a sideways drag of
+  // one finger cancels the browser's own handling. React's touch listeners are passive and
+  // can't.
   const sideways = useRef(false)
-  useEffect(() => {
-    const element = moves.current
+  const ref = useCallback((element: HTMLElement | null) => {
     const cancel = (event: TouchEvent) => {
-      if (sideways.current && event.cancelable) event.preventDefault()
+      if (sideways.current && event.touches.length === 1 && event.cancelable) event.preventDefault()
     }
     element?.addEventListener("touchmove", cancel, { passive: false })
     return () => element?.removeEventListener("touchmove", cancel)
@@ -117,7 +122,7 @@ export function useSwipeNavigation({
     ({ event, last, tap, touches, cancel, movement: [mx], velocity: [speed], direction: [dx] }) => {
       sideways.current = false
       // Only a finger swipes: a mouse drag on an open item selects its text.
-      if (tap || (event as PointerEvent).pointerType !== "touch" || isLeaving()) return
+      if (tap || (event as PointerEvent).pointerType !== "touch" || settling.current?.leave) return
       // Two fingers pinch, and a finger on selected text moves the selection.
       if (!last && (touches > 1 || document.getSelection()?.isCollapsed === false)) return cancel()
       // A move the browser takes over, such as a scroll or a pinch, ends in pointercancel.
@@ -127,6 +132,7 @@ export function useSwipeNavigation({
       const open = towards === "next" ? onNext : onPrevious
       if (!last) {
         sideways.current = true
+        leaving.current = false
         clearTimeout(settling.current?.timer)
         settling.current = undefined
         setSide(towards)
@@ -138,10 +144,11 @@ export function useSwipeNavigation({
       const flicked = speed > SWIPE.speed
       const flickedBack = flicked && dx * mx < 0
       if (released && open && !flickedBack && (flicked || Math.abs(mx) > SWIPE.distance * width)) {
-        settling.current = { timer: settle(Math.sign(mx) * (width + SWIPE.gap), arrive), leave: open }
+        leaving.current = true
+        settle(Math.sign(mx) * (width + SWIPE.gap), arrive, open)
         return
       }
-      settling.current = { timer: settle(0, () => setSide(undefined)) }
+      settle(0, () => setSide(undefined))
     },
     // Without pointer capture, a tap still clicks the link under the finger. A finger
     // drifts, so its first ten pixels decide whether it swipes or scrolls.
@@ -153,5 +160,5 @@ export function useSwipeNavigation({
       pointer: { capture: false, keys: false },
     }
   )
-  return { moves, side, arrive, isLeaving, bind: () => ({ ...drag(), style }) }
+  return { moves, side, arrive, isLeaving, bind: () => ({ ...drag(), style, ref }) }
 }
