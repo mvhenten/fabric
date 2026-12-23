@@ -118,3 +118,61 @@ test("a press on a control drafts nothing, and the next click on a slot does", a
   await expect(tick).toBeChecked()
   await expect(newEvent).toBeVisible()
 })
+
+test("the day bars of the agenda reach both edges", async ({ page }) => {
+  await page.getByRole("button", { name: "Select view" }).click()
+  await page.getByRole("menuitem", { name: /^Agenda/ }).click()
+  const agenda = (await page.locator("[data-slot=event-calendar-agenda-view]").boundingBox())!
+  const bar = (await page.locator("[data-slot=event-calendar-agenda-day-header]").first().boundingBox())!
+  expect([bar.x, bar.width]).toEqual([agenda.x, agenda.width])
+})
+
+test.describe("in the last slot of the day", () => {
+  test.use({ timezoneId: "Europe/Amsterdam", locale: "en-GB" })
+
+  const LAST = ["28/10/2026, 23:45:00", "29/10/2026, 00:00:00"]
+
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime("2026-10-28T23:10:00+01:00")
+    await page.reload()
+  })
+
+  // Wednesday's column at a minute of the day, scrolled into view
+  const pointAt = async (page: Page, minute: number) => {
+    const column = page.locator("[data-slot=event-calendar-day-column][data-today]")
+    await column.evaluate((node) => node.scrollIntoView({ block: "end" }))
+    const box = (await column.boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + (box.height * minute) / 1440 }
+  }
+
+  const expectLast = async (page: Page) => {
+    for (const time of LAST) await expect(page.getByText(time)).toBeVisible()
+  }
+
+  test("a click keeps its start and ends at midnight", async ({ page }) => {
+    const { x, y } = await pointAt(page, 1427)
+    await page.mouse.click(x, y)
+    await expectLast(page)
+  })
+
+  test("a drag there gives the same", async ({ page }) => {
+    const { x, y } = await pointAt(page, 1435)
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x, y + 8, { steps: 4 })
+    await page.mouse.up()
+    await expectLast(page)
+  })
+
+  test("the arrows give the same, and past midnight the slot is whole again", async ({ page }) => {
+    const read = page.locator("[data-slot=event-calendar-announcer]")
+    await page.getByRole("application", { name: "Time grid" }).focus()
+    await page.keyboard.press("ArrowDown")
+    await expect(read).toHaveText(/28.*, 11:00 PM - 11:30 PM/)
+    for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowDown")
+    await expect(read).toHaveText(/29.*, 12:00 AM - 12:30 AM/)
+    await page.keyboard.press("ArrowUp")
+    await page.keyboard.press("Enter")
+    await expectLast(page)
+  })
+})
