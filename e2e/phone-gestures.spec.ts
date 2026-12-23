@@ -51,6 +51,22 @@ test("a swipe left on a row reveals its Archive action, until a selection starts
   await expect(archive(page)).toBeHidden()
 })
 
+test("a tap on a row that a swipe opened closes it, and opens no message", async ({ page }) => {
+  const row = rows(page).first()
+  const box = (await row.boundingBox())!
+  const y = box.y + box.height / 2
+  await swipe(page, { x: box.x + box.width * 0.8, y }, -160)
+  await expect(archive(page)).toBeVisible()
+  await touch(page, [{ x: box.x + box.width * 0.3, y }])
+  await expect(archive(page)).toBeHidden()
+  // The click comes after the touch, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByRole("article")).toBeHidden()
+
+  await touch(page, [{ x: box.x + box.width * 0.3, y }])
+  await expect(page.getByRole("article")).toBeVisible()
+})
+
 test("a drag on a row that gets interrupted leaves the row closed", async ({ page }) => {
   const box = (await rows(page).first().boundingBox())!
   const at = (dx: number) => ({ x: box.x + box.width * 0.8 + dx, y: box.y + box.height / 2 })
@@ -132,6 +148,92 @@ test("a finger put down while the mouse still holds its long press keeps the row
   await page.waitForTimeout(300)
   await expect(page.getByText("1 selected")).toBeVisible()
   await send("touchEnd")
+})
+
+const middle = async (page: Page, row: number) => {
+  const { x, y, width, height } = (await rows(page).nth(row).boundingBox())!
+  return { x: x + width / 2, y: y + height / 2 }
+}
+
+test("a mouse click counts while a finger holds its long press, and lifting the finger does nothing", async ({ page }) => {
+  const send = await touchscreen(page)
+  await send("touchStart", await middle(page, 0))
+  await expect(page.getByText("1 selected")).toBeVisible()
+  await rows(page).nth(1).getByRole("button").first().click()
+  await expect(page.getByText("2 selected")).toBeVisible()
+  await send("touchEnd")
+  // The click that ends the press comes after it, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByText("2 selected")).toBeVisible()
+})
+
+test("a finger's tap counts while the mouse holds its long press, and after", async ({ page }) => {
+  const from = await middle(page, 0)
+  await page.mouse.move(from.x, from.y)
+  await page.mouse.down()
+  await expect(page.getByText("1 selected")).toBeVisible()
+  await touch(page, [await middle(page, 1)])
+  await expect(page.getByText("2 selected")).toBeVisible()
+  // The browser gives the mouse no click after that tap. The next finger is down by then.
+  const send = await touchscreen(page)
+  await send("touchStart", await middle(page, 2))
+  await page.mouse.up()
+  await send("touchEnd")
+  await expect(page.getByText("3 selected")).toBeVisible()
+})
+
+test("a key press counts after a long press with a second finger down", async ({ page }) => {
+  const [first, second] = [{ ...(await middle(page, 0)), id: 0 }, { ...(await middle(page, 3)), id: 1 }]
+  const send = await touchscreen(page)
+  await send("touchStart", first)
+  await expect(page.getByText("1 selected")).toBeVisible()
+  // The browser gives neither finger a click.
+  await send("touchStart", first, second)
+  await send("touchEnd")
+  await rows(page).nth(1).getByRole("button").first().press("Enter")
+  await expect(page.getByText("2 selected")).toBeVisible()
+})
+
+test("the click that ends a long press is swallowed when it has the mouse's pointer id", async ({ page }) => {
+  // Safari on an iPhone can give a finger's click that id. Chromium never does.
+  await page.evaluate(() =>
+    window.addEventListener("click", (event) => Object.defineProperty(event, "pointerId", { value: 1 }), true)
+  )
+  await touch(page, [await middle(page, 0)], 800)
+  // The click that ends the press comes after it, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByText("1 selected")).toBeVisible()
+})
+
+test("a second finger starts no long press", async ({ page }) => {
+  const send = await touchscreen(page)
+  const outside = { x: 5, y: 5, id: 0 }
+  await send("touchStart", outside)
+  await send("touchStart", outside, { ...(await middle(page, 0)), id: 1 })
+  await page.waitForTimeout(800)
+  await expect(page.getByText("1 selected")).toBeHidden()
+  await send("touchEnd")
+})
+
+test("the left mouse button ends its press while the right one is still down", async ({ page }) => {
+  // The message opens next to the list, so the row stays.
+  await page.setViewportSize({ width: 1280, height: 800 })
+  const at = await middle(page, 0)
+  await page.mouse.move(at.x, at.y)
+  const press = async (holdMs: number) => {
+    await page.mouse.down()
+    await page.waitForTimeout(holdMs)
+    await page.mouse.down({ button: "right" })
+    await page.mouse.up()
+    await page.waitForTimeout(800)
+    await page.mouse.up({ button: "right" })
+  }
+  await press(100)
+  // A short press opens the message.
+  await expect(page.getByRole("article")).toBeVisible()
+  await expect(page.getByText("1 selected")).toBeHidden()
+  await press(800)
+  await expect(page.getByText("1 selected")).toBeVisible()
 })
 
 test("the mouse that moves over a row leaves a finger's long press alone", async ({ page }) => {
