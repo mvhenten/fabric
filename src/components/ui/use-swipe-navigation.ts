@@ -154,7 +154,7 @@ export function useSwipeNavigation({
         settle(Math.sign(mx) * (width + SWIPE.gap), arrive, open)
         return
       }
-      settle(0, () => setSide(undefined))
+      settle(0, stand)
     },
     // Without pointer capture, a tap still clicks the link under the finger. A finger
     // drifts, so its first ten pixels decide whether it swipes or scrolls.
