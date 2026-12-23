@@ -1,12 +1,16 @@
 "use client"
 
-import { type HTMLAttributes, useEffect, useRef } from "react"
+import { type HTMLAttributes, type PointerEvent, useEffect, useRef } from "react"
 
 // How long a press lasts before it counts as a long press, and how far the finger may
 // drift meanwhile, so a swipe never starts one. A finger that holds still still drifts
 // more than 10px. A scroll needs no limit: the browser takes the pointer.
 const PRESS_MS = 500
 const SLOP_PX = 36
+
+// A swipe can start slower than that. So the press starts over each time the finger gets
+// this much further, and only a finger that came to rest completes it.
+const REST_PX = 10
 
 // Selection mode moves the rows, so the click that ends the press can land on whatever
 // is under the finger by then. It is swallowed wherever it lands, up to the next press.
@@ -32,11 +36,24 @@ export function useLongPress({ onLongPress, disabled = false }: { onLongPress: (
 } {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const start = useRef({ x: 0, y: 0 })
+  const rest = useRef({ x: 0, y: 0 })
   const touch = useRef(false)
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  const cancel = () => clearTimeout(timer.current)
+  const cancel = () => {
+    clearTimeout(timer.current)
+    timer.current = undefined
+  }
+  const wait = (event: PointerEvent) => {
+    cancel()
+    rest.current = { x: event.clientX, y: event.clientY }
+    timer.current = setTimeout(() => {
+      timer.current = undefined
+      swallowReleaseClick()
+      onLongPress()
+    }, PRESS_MS)
+  }
 
   return {
     longPressProps: {
@@ -44,13 +61,13 @@ export function useLongPress({ onLongPress, disabled = false }: { onLongPress: (
         touch.current = event.pointerType === "touch"
         if (disabled || event.button !== 0) return
         start.current = { x: event.clientX, y: event.clientY }
-        timer.current = setTimeout(() => {
-          swallowReleaseClick()
-          onLongPress()
-        }, PRESS_MS)
+        wait(event)
       },
       onPointerMove: (event) => {
-        if (Math.hypot(event.clientX - start.current.x, event.clientY - start.current.y) > SLOP_PX) cancel()
+        if (timer.current === undefined) return
+        const from = ({ x, y }: { x: number; y: number }) => Math.hypot(event.clientX - x, event.clientY - y)
+        if (from(start.current) > SLOP_PX) cancel()
+        else if (from(rest.current) > REST_PX) wait(event)
       },
       onPointerUp: cancel,
       onPointerLeave: cancel,

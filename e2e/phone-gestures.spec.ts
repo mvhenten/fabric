@@ -107,6 +107,21 @@ test("a long press lets the finger drift", async ({ page }) => {
   await expect(page.getByText("1 selected")).toBeVisible()
 })
 
+test("a swipe that starts slowly selects nothing", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const send = await touchscreen(page)
+  const from = { x: box.x + box.width * 0.8, y: box.y + box.height / 2 }
+  await send("touchStart", from)
+  // About 1.2 seconds, and still under 36px after half a second.
+  for (let i = 1; i <= 20; i++) {
+    await page.waitForTimeout(60)
+    await send("touchMove", { x: from.x - 160 * (i / 20) ** 2, y: from.y })
+  }
+  await send("touchEnd")
+  await expect(archive(page)).toBeVisible()
+  await expect(page.getByText("1 selected")).toBeHidden()
+})
+
 test("a pinch on an open message zooms and stays on it", async ({ page }) => {
   await rows(page).first().getByRole("button").click()
   const article = page.getByRole("article")
