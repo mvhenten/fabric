@@ -13,6 +13,17 @@ const CONFIRM_MS = 2000
 
 type CopyState = "idle" | "copied" | "failed"
 
+// The label of a button that confirms in place. Both texts share one grid cell and the
+// hidden one keeps its space, so the button is always as wide as the longer text.
+export function CopyLabel({ copied, label = "Copy" }: { copied: boolean; label?: string }) {
+  return (
+    <span className="inline-grid justify-items-center *:[grid-area:1/1]">
+      <span className={cn(copied && "invisible")}>{label}</span>
+      <span className={cn(!copied && "invisible")}>Copied</span>
+    </span>
+  )
+}
+
 export function CopyButton({
   value,
   label,
@@ -58,7 +69,7 @@ export function CopyButton({
               }
             >
               {state === "copied" ? <CheckIcon className="text-success" /> : <CopyIcon />}
-              {withLabel && <span>{state === "copied" ? "Copied" : "Copy"}</span>}
+              {withLabel && <CopyLabel copied={state === "copied"} />}
             </TooltipTrigger>
             <TooltipContent>{state === "copied" ? "Copied" : `Copy ${label}`}</TooltipContent>
           </Tooltip>

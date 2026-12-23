@@ -1,10 +1,10 @@
-import type { ComponentType } from "react"
+import type { ComponentType, ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 
 // The app's big primary action, such as "New message". It sits in the top bar; on a
 // phone it moves to the tab bar, so the caller hides this button there through className.
-export type PrimaryAction = { label: string; icon: ComponentType; onClick: () => void }
+export type PrimaryAction = { label: ReactNode; icon: ComponentType; onClick: () => void }
 
 export function PrimaryActionButton({ action, className }: { action: PrimaryAction; className: string }) {
   return (
