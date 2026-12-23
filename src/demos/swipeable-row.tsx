@@ -19,7 +19,7 @@ export default function SwipeableRowSample() {
   const elsewhere = messages.find((m) => m.folder !== folder)?.folder
   return (
     <Tabs value={folder} onValueChange={setFolder} className="gap-3 p-4">
-      <TabsList className="group-data-horizontal/tabs:h-11">
+      <TabsList aria-label="Folders" className="group-data-horizontal/tabs:h-11">
         {FOLDERS.map((name) => (
           <TabsTrigger key={name} value={name} className="px-3">
             {name}
@@ -27,7 +27,7 @@ export default function SwipeableRowSample() {
         ))}
       </TabsList>
       <TabsContent value={folder}>
-        {shown.length === 0 && elsewhere && (
+        {shown.length === 0 && elsewhere ? (
           <Empty>
             <EmptyHeader>
               <EmptyTitle>{folder} is empty</EmptyTitle>
@@ -38,33 +38,34 @@ export default function SwipeableRowSample() {
               </Button>
             </EmptyContent>
           </Empty>
+        ) : (
+          <ul aria-label="Messages" className="grid gap-1">
+            {shown.map(({ title }) => {
+              const inbox = { label: "Move to Inbox", icon: InboxIcon, onAct: () => move(title, "Inbox") }
+              const archive = { label: "Archive", icon: ArchiveIcon, onAct: () => move(title, "Archive") }
+              const trash = { label: "Trash", icon: Trash2Icon, destructive: true, onAct: () => move(title, "Trash") }
+              const leading = folder === "Inbox" ? archive : inbox
+              const trailing = folder === "Trash" ? undefined : trash
+              return (
+                <li key={title}>
+                  <SwipeableRow actOnRelease leading={leading} trailing={trailing}>
+                    <div className="flex items-center gap-1 rounded-md bg-card py-1 pr-1 pl-3 select-none">
+                      <span className="min-w-0 flex-1 truncate">{title}</span>
+                      {[leading, trailing].map(
+                        (action) =>
+                          action && (
+                            <Button key={action.label} variant="ghost" className="size-11" aria-label={`${action.label}: ${title}`} onClick={action.onAct}>
+                              <action.icon />
+                            </Button>
+                          )
+                      )}
+                    </div>
+                  </SwipeableRow>
+                </li>
+              )
+            })}
+          </ul>
         )}
-        <ul aria-label="Messages" className="grid gap-1">
-          {shown.map(({ title }) => {
-            const inbox = { label: "Move to Inbox", icon: InboxIcon, onAct: () => move(title, "Inbox") }
-            const archive = { label: "Archive", icon: ArchiveIcon, onAct: () => move(title, "Archive") }
-            const trash = { label: "Trash", icon: Trash2Icon, destructive: true, onAct: () => move(title, "Trash") }
-            const leading = folder === "Inbox" ? archive : inbox
-            const trailing = folder === "Trash" ? undefined : trash
-            return (
-              <li key={title}>
-                <SwipeableRow actOnRelease leading={leading} trailing={trailing}>
-                  <div className="flex items-center gap-1 rounded-md bg-card py-1 pr-1 pl-3 select-none">
-                    <span className="min-w-0 flex-1 truncate">{title}</span>
-                    {[leading, trailing].map(
-                      (action) =>
-                        action && (
-                          <Button key={action.label} variant="ghost" className="size-11" aria-label={`${action.label}: ${title}`} onClick={action.onAct}>
-                            <action.icon />
-                          </Button>
-                        )
-                    )}
-                  </div>
-                </SwipeableRow>
-              </li>
-            )
-          })}
-        </ul>
       </TabsContent>
     </Tabs>
   )
