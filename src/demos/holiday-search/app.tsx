@@ -84,7 +84,7 @@ function Shell() {
   // Share copies a link to the page exactly as you see it: the section, view, search,
   // filters, sort, page and the open home.
   const share: PrimaryAction = {
-    label: <CopyLabel copied={copied} label="Share" copiedLabel="Link copied" />,
+    label: <CopyLabel copied={copied} label="Share" />,
     icon: copied ? CheckIcon : Share2Icon,
     onClick: async () => {
       await navigator.clipboard.writeText(window.location.href)

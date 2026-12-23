@@ -15,19 +15,11 @@ type CopyState = "idle" | "copied" | "failed"
 
 // The label of a button that confirms in place. Both texts share one grid cell and the
 // hidden one keeps its space, so the button is always as wide as the longer text.
-export function CopyLabel({
-  copied,
-  label = "Copy",
-  copiedLabel = "Copied",
-}: {
-  copied: boolean
-  label?: string
-  copiedLabel?: string
-}) {
+export function CopyLabel({ copied, label = "Copy" }: { copied: boolean; label?: string }) {
   return (
     <span className="inline-grid justify-items-center *:[grid-area:1/1]">
       <span className={cn(copied && "invisible")}>{label}</span>
-      <span className={cn(!copied && "invisible")}>{copiedLabel}</span>
+      <span className={cn(!copied && "invisible")}>Copied</span>
     </span>
   )
 }

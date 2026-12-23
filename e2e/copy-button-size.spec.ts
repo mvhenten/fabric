@@ -6,7 +6,7 @@ import { expect, type Page, test } from "@playwright/test"
 const CASES = [
   { name: "the copy value sample", url: "/samples/copy-value/", button: "Copy API token", idle: "Copy", done: "Copied" },
   { name: "the link field's Copy", url: "/demos/holiday-search/app/?section=group", button: "Copy", idle: "Copy", done: "Copied" },
-  { name: "the app's Share", url: "/demos/holiday-search/app/", button: "Share", idle: "Share", done: "Link copied" },
+  { name: "the app's Share", url: "/demos/holiday-search/app/", button: "Share", idle: "Share", done: "Copied" },
 ]
 
 const boxes = (page: Page) =>
