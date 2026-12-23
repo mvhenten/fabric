@@ -29,13 +29,13 @@ export default function ErrorsAndSavingSample() {
   return (
     <div className="grid gap-6 p-6">
       {banner && (
-        <Alert variant="destructive">
+        <Alert variant="destructive" className="min-h-13 items-center has-data-[slot=alert-action]:pr-40 desktop:min-h-0">
           <AlertTitle>We can't reach the server.</AlertTitle>
-          <AlertAction className="flex gap-1">
-            <Button size="sm" variant="secondary">
+          <AlertAction className="top-1 right-1 flex gap-1 desktop:top-2 desktop:right-2">
+            <Button size="sm" variant="secondary" className="h-11 desktop:h-7">
               <RotateCwIcon /> Try again
             </Button>
-            <Button size="icon-sm" variant="ghost" aria-label="Dismiss" onClick={() => setBanner(false)}>
+            <Button size="icon-sm" variant="ghost" className="size-11 desktop:size-7" aria-label="Dismiss" onClick={() => setBanner(false)}>
               <XIcon />
             </Button>
           </AlertAction>
@@ -53,7 +53,7 @@ export default function ErrorsAndSavingSample() {
         {state === "failed" && (
           <FieldError className="flex items-center gap-2">
             We couldn't save the name.
-            <Button size="xs" variant="secondary" onClick={() => save(value)}>
+            <Button size="xs" variant="secondary" className="h-11 desktop:h-6" onClick={() => save(value)}>
               Try again
             </Button>
           </FieldError>
