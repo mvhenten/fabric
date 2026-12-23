@@ -42,6 +42,13 @@ const expectOpen = (page: Page) =>
     })
     .toBeLessThan(1)
 
+// The sheet may still be catching up with the last move.
+const settled = async (page: Page) => {
+  let at = 0
+  await expect.poll(async () => at - (at = await top(page))).toBe(0)
+  return at
+}
+
 const tabBarPoint = async (page: Page) => {
   const box = (await page.getByRole("navigation", { name: "Sections" }).boundingBox())!
   return { x: box.x + 60, y: box.y + box.height / 2 }
@@ -56,12 +63,44 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole("region", { name: "Messages" }).getByRole("listitem").first()).toBeVisible()
 })
 
+test("a sheet whose finger rests as it appears waits for the finger", async ({ page }) => {
+  const { y } = await tabBarPoint(page)
+  const touch = await tabBar(page)
+  await touch.move(-30, { steps: 1 })
+  await expect(folders(page)).toBeAttached()
+  // Longer than the sheet's own slide in, 300 ms.
+  await page.waitForTimeout(400)
+  expect(await top(page)).toBeGreaterThan(y - 30)
+  await touch.move(-90)
+  const caughtUp = await settled(page)
+  await touch.move(-90)
+  await expect.poll(async () => Math.abs(caughtUp - 90 - (await top(page)))).toBeLessThan(2)
+  await touch.lift()
+  await expectOpen(page)
+})
+
+test("a sheet still shows when what the finger pulled leaves the page", async ({ page }) => {
+  await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
+  const sections = page.getByRole("navigation", { name: "Sections" })
+  await sections.getByRole("button", { name: "Calendar" }).tap()
+  await expect(page).toHaveURL(/section=calendar/)
+  await sections.getByRole("button", { name: "Mail" }).tap()
+  await expect(page).not.toHaveURL(/section=calendar/)
+  const touch = await tabBar(page)
+  await touch.move(-30, { steps: 1 })
+  await expect(folders(page)).toBeAttached()
+  await page.evaluate(() => history.back())
+  await expect(page).toHaveURL(/section=calendar/)
+  await touch.lift()
+  await expectOpen(page)
+})
+
 test("a swipe up on the tab bar brings the sheet up under the finger", async ({ page }) => {
   const touch = await tabBar(page)
   await touch.move(-120)
-  const before = await top(page)
+  const before = await settled(page)
   await touch.move(-60)
-  expect(Math.abs(before - 60 - (await top(page)))).toBeLessThan(2)
+  await expect.poll(async () => Math.abs(before - 60 - (await top(page)))).toBeLessThan(2)
   // Past half the sheet's height it stays open, however slow the finger is.
   await touch.move(-60)
   touch.rest()
@@ -107,9 +146,7 @@ for (const [where, point] of [
     // The points of a touchEnd are the fingers that lift.
     await send("touchEnd", second)
     for (const dy of [100, 110, 120]) await send("touchMove", first(dy))
-    // The sheet may still be catching up with the last move.
-    let before = 0
-    await expect.poll(async () => before - (before = await top(page))).toBe(0)
+    const before = await settled(page)
     await send("touchMove", first(200))
     await expect.poll(async () => Math.abs(before - 80 - (await top(page)))).toBeLessThan(2)
     await send("touchEnd", first(200))
