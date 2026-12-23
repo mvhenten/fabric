@@ -107,6 +107,69 @@ test("a long press lets the finger drift", async ({ page }) => {
   await expect(page.getByText("1 selected")).toBeVisible()
 })
 
+for (const where of ["on an open message", "below a short one"] as const) {
+  test(`the first tap right after a quick swipe ${where} counts`, async ({ page }) => {
+    await rows(page).first().getByRole("button").click()
+    const message = (await page.getByRole("article").boundingBox())!
+    const y = where === "below a short one" ? message.y + message.height + 40 : message.y + 200
+    const calendar = (await page.getByRole("navigation", { name: "Sections" }).getByText("Calendar").boundingBox())!
+    expect(y).toBeLessThan(calendar.y - 20)
+
+    await swipe(page, { x: 350, y }, -200)
+    await touch(page, [{ x: calendar.x + 10, y: calendar.y + 5 }])
+    await expect(page).toHaveURL(/section=calendar/)
+  })
+}
+
+// The next swipe opens nothing: a browser throws here once a page changes its address too often.
+const refuseOnce = (page: Page) =>
+  page.evaluate(() => {
+    history.replaceState = () => {
+      Reflect.deleteProperty(history, "replaceState")
+      throw new DOMException("Too many calls", "SecurityError")
+    }
+  })
+
+test("a message whose swipe opens nothing comes back, and swipes again", async ({ page }) => {
+  await rows(page).first().getByRole("button").click()
+  const article = page.getByRole("article")
+  const { x, y } = (await article.boundingBox())!
+  const left = async () => (await article.boundingBox())?.x
+  const next = () => swipe(page, { x: 350, y: y + 200 }, -200)
+  const opened = page.url()
+
+  await refuseOnce(page)
+  await next()
+  await expect.poll(left).toBeLessThan(x - 300)
+  await expect.poll(left).toBe(x)
+  expect(page.url()).toBe(opened)
+
+  await next()
+  await expect(page).not.toHaveURL(opened)
+})
+
+test("a swipe let go just before the last message comes back still opens the next one", async ({ page }) => {
+  await rows(page).first().getByRole("button").click()
+  const y = (await page.getByRole("article").boundingBox())!.y + 200
+  const send = await touchscreen(page)
+  const drag = async () => {
+    await send("touchStart", { x: 380, y })
+    for (let x = 320; x >= 80; x -= 60) await send("touchMove", { x, y })
+  }
+  const opened = page.url()
+
+  await refuseOnce(page)
+  await drag()
+  await send("touchEnd")
+  const letGo = Date.now()
+  // This one starts while the message still slides out, 200 ms, and ends in the last
+  // 200 ms before it would come back, a second later.
+  await drag()
+  await page.waitForTimeout(letGo + 1100 - Date.now())
+  await send("touchEnd")
+  await expect(page).not.toHaveURL(opened)
+})
+
 test("a pinch on an open message zooms and stays on it", async ({ page }) => {
   await rows(page).first().getByRole("button").click()
   const article = page.getByRole("article")
