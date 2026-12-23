@@ -7,6 +7,8 @@ import { cn } from "cn"
 import type { PrimaryAction } from "./PrimaryAction"
 
 export type Tab = {
+  /** Names a tab whose label changes, so it stays the same button under a finger. */
+  id?: string
   label: string
   icon: ComponentType<{ className?: string }>
   current?: boolean
@@ -62,12 +64,12 @@ export function TabBar({
         )
         const TabButton = tab.opens && !tab.disabled ? Drawer.Trigger : "button"
         return tab.href && !tab.disabled ? (
-          <a key={tab.label} href={tab.href} className={tabClass}>
+          <a key={tab.id ?? tab.label} href={tab.href} className={tabClass}>
             {body}
           </a>
         ) : (
           <TabButton
-            key={tab.label}
+            key={tab.id ?? tab.label}
             type="button"
             aria-current={tab.current ? "page" : undefined}
             aria-disabled={tab.disabled || undefined}
