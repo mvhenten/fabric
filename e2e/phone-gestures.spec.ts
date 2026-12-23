@@ -51,6 +51,22 @@ test("a swipe left on a row reveals its Archive action, until a selection starts
   await expect(archive(page)).toBeHidden()
 })
 
+test("a tap on a row that a swipe opened closes it, and opens no message", async ({ page }) => {
+  const row = rows(page).first()
+  const box = (await row.boundingBox())!
+  const y = box.y + box.height / 2
+  await swipe(page, { x: box.x + box.width * 0.8, y }, -160)
+  await expect(archive(page)).toBeVisible()
+  await touch(page, [{ x: box.x + box.width * 0.3, y }])
+  await expect(archive(page)).toBeHidden()
+  // The click comes after the touch, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByRole("article")).toBeHidden()
+
+  await touch(page, [{ x: box.x + box.width * 0.3, y }])
+  await expect(page.getByRole("article")).toBeVisible()
+})
+
 test("a drag on a row that gets interrupted leaves the row closed", async ({ page }) => {
   const box = (await rows(page).first().boundingBox())!
   const at = (dx: number) => ({ x: box.x + box.width * 0.8 + dx, y: box.y + box.height / 2 })
