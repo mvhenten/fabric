@@ -37,7 +37,7 @@ import { SwipeableRow } from "@/components/ui/swipeable-row"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { useLongPress } from "@/components/ui/use-long-press"
-import { useSwipeNavigation } from "@/components/ui/use-swipe-navigation"
+import { SWIPE, useSwipeNavigation } from "@/components/ui/use-swipe-navigation"
 import { cn } from "cn"
 
 import {
@@ -92,7 +92,7 @@ const mailQuery = (params: URLSearchParams): MailQuery => ({
 // The three-column mail view: the folders sit in the sidebar, then the message list,
 // then the reading pane. A phone shows the list alone and opens a message as its page;
 // its folders open in a sheet. On an open message, a swipe moves to the next or
-// previous message in the list, and a swipe from the left edge goes back to it.
+// previous message in the list.
 export function MailPage({
   params,
   navigate,
@@ -114,12 +114,9 @@ export function MailPage({
     placeholderData: (previous, previousQuery) =>
       previousQuery?.queryKey[1].folder === query.folder ? previous : undefined,
   })
-  const ids = list.data?.items.map((m) => m.id) ?? []
-  const index = selected ? ids.indexOf(selected) : -1
-  const step = (by: number) => {
-    const next = index >= 0 ? ids[index + by] : undefined
-    if (next) navigate({ message: next })
-  }
+  const items = list.data?.items ?? []
+  const index = items.findIndex((m) => m.id === selected)
+  const neighbour = (by: number) => (index >= 0 ? items[index + by] : undefined)
   return (
     <ThreeColumn
       listTitle="Messages"
@@ -134,8 +131,8 @@ export function MailPage({
             navigate={navigate}
             events={events}
             onCompose={onCompose}
-            onNext={() => step(1)}
-            onPrevious={() => step(-1)}
+            next={neighbour(1)}
+            previous={neighbour(-1)}
           />
         ) : null
       }
@@ -450,22 +447,40 @@ export function MailSearch({ params, navigate, className }: UrlState & { classNa
   )
 }
 
-function ReadingPane({
-  id,
-  navigate,
-  events,
-  onCompose,
-  onNext,
-  onPrevious,
-}: {
+// On a phone the open message follows a sideways finger, with the next or previous one
+// beside it. A swipe replaces the message in the history, so Back leaves for the list.
+function ReadingPane({ next, previous, ...open }: OpenMessageProps & { next?: Message; previous?: Message }) {
+  const show = (message?: Message) => message && (() => open.navigate({ message: message.id }, { replace: true }))
+  const swipe = useSwipeNavigation({ item: open.id, onNext: show(next), onPrevious: show(previous) })
+  const comingIn = swipe.side === "next" ? next : previous
+  const fromRight = (swipe.side === "next") === (SWIPE.next === "left")
+  return (
+    <div {...swipe.bind()} className="min-h-full overflow-x-clip">
+      <div ref={swipe.moves} className="relative">
+        {swipe.side && (
+          <div
+            aria-hidden="true"
+            className={cn("absolute top-0 grid w-full gap-2 p-4", fromRight ? "left-full" : "right-full")}
+            style={{ [fromRight ? "marginLeft" : "marginRight"]: SWIPE.gap }}
+          >
+            <p className="text-xl font-title">{comingIn?.subject ?? "No more messages"}</p>
+            <p className="text-sm text-muted-foreground">{comingIn?.from.name}</p>
+          </div>
+        )}
+        <OpenMessage {...open} />
+      </div>
+    </div>
+  )
+}
+
+type OpenMessageProps = {
   id: string
   navigate: UrlState["navigate"]
   events: CalendarEvent<EventData>[]
   onCompose: (draft: Draft) => void
-  onNext: () => void
-  onPrevious: () => void
-}) {
-  const swipe = useSwipeNavigation({ onNext, onPrevious, onBack: () => navigate({ message: null }) })
+}
+
+function OpenMessage({ id, navigate, events, onCompose }: OpenMessageProps) {
   const queryClient = useQueryClient()
   const message = useQuery({ queryKey: ["message", id], queryFn: () => fetchMessage(id) })
   const update = useMutation({
@@ -516,74 +531,72 @@ function ReadingPane({
     })
 
   return (
-    <div ref={swipe.ref} {...swipe.bind()} className="min-h-full">
-      <article aria-label={m.subject} className="grid max-w-3xl gap-5 p-4 md:p-8">
-        <div className="flex flex-wrap items-center gap-1">
-          <Button variant="ghost" size="sm" className="desktop:hidden" onClick={() => navigate({ message: null })}>
-            <ArrowLeftIcon /> Messages
+    <article aria-label={m.subject} className="grid max-w-3xl gap-5 p-4 md:p-8">
+      <div className="flex flex-wrap items-center gap-1">
+        <Button variant="ghost" size="sm" className="desktop:hidden" onClick={() => navigate({ message: null })}>
+          <ArrowLeftIcon /> Messages
+        </Button>
+        {m.folder === "drafts" ? (
+          <Button onClick={() => onCompose({ to: m.to.map((p) => p.email).join(", "), subject: m.subject, body: m.body.join("\n\n") })}>
+            <PencilIcon /> Edit draft
           </Button>
-          {m.folder === "drafts" ? (
-            <Button onClick={() => onCompose({ to: m.to.map((p) => p.email).join(", "), subject: m.subject, body: m.body.join("\n\n") })}>
-              <PencilIcon /> Edit draft
-            </Button>
-          ) : (
-            <Button onClick={reply}><ReplyIcon /> Reply</Button>
-          )}
-          {m.folder === "trash" || m.folder === "archive" ? (
-            <Button variant="secondary" onClick={() => move("inbox")}><InboxIcon /> Move to Inbox</Button>
-          ) : (
-            <Button variant="secondary" onClick={() => move("archive")}><ArchiveIcon /> Archive</Button>
-          )}
-          <Button variant="secondary" aria-pressed={m.flagged} onClick={() => update.mutate({ flagged: !m.flagged })}>
-            <FlagIcon className={cn(m.flagged && "fill-current text-warning")} /> {m.flagged ? "Flagged" : "Flag"}
-          </Button>
-          <Button variant="ghost" onClick={() => { update.mutate({ unread: true }); navigate({ message: null }) }}>
-            <MailOpenIcon /> Mark unread
-          </Button>
-          {/* Moving to Trash can be undone with "Move to Inbox", so it needs no confirmation. */}
-          {m.folder !== "trash" && (
-            <Button variant="ghost" onClick={() => move("trash")}><Trash2Icon /> Move to Trash</Button>
-          )}
-        </div>
-
-        <header className="grid gap-4">
-          <h2 className="text-xl font-title">{m.subject}</h2>
-          <div className="flex items-center gap-3">
-            <Avatar><AvatarFallback>{initials(m.from.name)}</AvatarFallback></Avatar>
-            <div className="min-w-0 flex-1 text-sm">
-              <p className="font-medium">
-                {m.from.name} <span className="font-normal text-muted-foreground">&lt;{m.from.email}&gt;</span>
-              </p>
-              <p className="text-muted-foreground">To {m.to.map((p) => p.name).join(", ")}</p>
-            </div>
-            <time className="hidden shrink-0 text-xs text-faint sm:block" dateTime={m.received.toISOString()}>{longDate(m.received)}</time>
-          </div>
-        </header>
-
-        {invite && (
-          <div className="flex flex-wrap items-center gap-3 rounded-lg border p-4" style={{ "--c": invite.color } as React.CSSProperties}>
-            <span className="flex size-9 items-center justify-center rounded-md tint"><CalendarDaysIcon className="size-4" /></span>
-            <div className="min-w-0 flex-1 text-sm">
-              <p className="font-medium">{invite.title}</p>
-              <p className="text-muted-foreground">
-                {invite.start.toLocaleString(undefined, { weekday: "long", hour: "2-digit", minute: "2-digit" })}
-                {invite.data?.location && ` · ${invite.data.location}`}
-              </p>
-            </div>
-            <Button
-              variant="secondary"
-              onClick={() => navigate({ section: "calendar", folder: null, message: null, q: null, filter: null, sort: null, page: null, event: invite.id })}
-            >
-              Open in calendar
-            </Button>
-          </div>
+        ) : (
+          <Button onClick={reply}><ReplyIcon /> Reply</Button>
         )}
+        {m.folder === "trash" || m.folder === "archive" ? (
+          <Button variant="secondary" onClick={() => move("inbox")}><InboxIcon /> Move to Inbox</Button>
+        ) : (
+          <Button variant="secondary" onClick={() => move("archive")}><ArchiveIcon /> Archive</Button>
+        )}
+        <Button variant="secondary" aria-pressed={m.flagged} onClick={() => update.mutate({ flagged: !m.flagged })}>
+          <FlagIcon className={cn(m.flagged && "fill-current text-warning")} /> {m.flagged ? "Flagged" : "Flag"}
+        </Button>
+        <Button variant="ghost" onClick={() => { update.mutate({ unread: true }); navigate({ message: null }) }}>
+          <MailOpenIcon /> Mark unread
+        </Button>
+        {/* Moving to Trash can be undone with "Move to Inbox", so it needs no confirmation. */}
+        {m.folder !== "trash" && (
+          <Button variant="ghost" onClick={() => move("trash")}><Trash2Icon /> Move to Trash</Button>
+        )}
+      </div>
 
-        <div className="grid gap-4 pt-4 text-[15px] leading-relaxed">
-          {m.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+      <header className="grid gap-4">
+        <h2 className="text-xl font-title">{m.subject}</h2>
+        <div className="flex items-center gap-3">
+          <Avatar><AvatarFallback>{initials(m.from.name)}</AvatarFallback></Avatar>
+          <div className="min-w-0 flex-1 text-sm">
+            <p className="font-medium">
+              {m.from.name} <span className="font-normal text-muted-foreground">&lt;{m.from.email}&gt;</span>
+            </p>
+            <p className="text-muted-foreground">To {m.to.map((p) => p.name).join(", ")}</p>
+          </div>
+          <time className="hidden shrink-0 text-xs text-faint sm:block" dateTime={m.received.toISOString()}>{longDate(m.received)}</time>
         </div>
-      </article>
-    </div>
+      </header>
+
+      {invite && (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border p-4" style={{ "--c": invite.color } as React.CSSProperties}>
+          <span className="flex size-9 items-center justify-center rounded-md tint"><CalendarDaysIcon className="size-4" /></span>
+          <div className="min-w-0 flex-1 text-sm">
+            <p className="font-medium">{invite.title}</p>
+            <p className="text-muted-foreground">
+              {invite.start.toLocaleString(undefined, { weekday: "long", hour: "2-digit", minute: "2-digit" })}
+              {invite.data?.location && ` · ${invite.data.location}`}
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            onClick={() => navigate({ section: "calendar", folder: null, message: null, q: null, filter: null, sort: null, page: null, event: invite.id })}
+          >
+            Open in calendar
+          </Button>
+        </div>
+      )}
+
+      <div className="grid gap-4 pt-4 text-[15px] leading-relaxed">
+        {m.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+      </div>
+    </article>
   )
 }
 

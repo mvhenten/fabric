@@ -79,7 +79,7 @@ test("a pinch on an open message zooms and stays on it", async ({ page }) => {
   await expect(article).toHaveAttribute("aria-label", first!)
 })
 
-test("an open message shows alone, a swipe moves to the next one, and an edge swipe goes back", async ({ page }) => {
+test("an open message shows alone and follows a slow finger to the next one, and Back leaves for the list", async ({ page }) => {
   await rows(page).first().getByRole("button").click()
   const list = page.getByRole("region", { name: "Messages" })
   await expect(list).toBeHidden()
@@ -88,11 +88,18 @@ test("an open message shows alone, a swipe moves to the next one, and an edge sw
   const first = await article.getAttribute("aria-label")
 
   const box = (await article.boundingBox())!
-  await swipe(page, { x: box.x + box.width * 0.7, y: box.y + 200 }, -200)
+  const from = { x: box.x + box.width * 0.9, y: box.y + 200 }
+  const slowly = (dx: number) =>
+    touch(page, Array.from({ length: 11 }, (_, i) => ({ x: from.x + (dx * i) / 10, y: from.y })), 0, 200)
+  // Let go too early, and it goes back.
+  await slowly(-100)
+  await expect.poll(async () => (await article.boundingBox())!.x).toBe(box.x)
+  await expect(article).toHaveAttribute("aria-label", first!)
+  await slowly(-250)
   await expect(article).not.toHaveAttribute("aria-label", first!)
   const next = await article.getAttribute("aria-label")
 
-  await swipe(page, { x: 4, y: box.y + 200 }, 200)
+  await page.goBack()
   await expect(list).toBeVisible()
   await expect(rows(page).first()).toContainText(first!)
   await expect(rows(page).nth(1)).toContainText(next!)

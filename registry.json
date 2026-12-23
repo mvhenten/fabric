@@ -197,7 +197,7 @@
     {
       "name": "use-swipe-navigation",
       "type": "registry:ui",
-      "description": "Touch swipes on an open item: next, previous, and back from the left edge.",
+      "description": "Touch swipes on an open item: it follows the finger to the next or previous one.",
       "dependencies": [
         "@use-gesture/react"
       ],
