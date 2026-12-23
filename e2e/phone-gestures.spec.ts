@@ -121,6 +121,29 @@ for (const where of ["on an open message", "below a short one"] as const) {
   })
 }
 
+test("a message whose swipe opens nothing comes back, and swipes again", async ({ page }) => {
+  await rows(page).first().getByRole("button").click()
+  const article = page.getByRole("article")
+  const { x, y } = (await article.boundingBox())!
+  const left = async () => (await article.boundingBox())?.x
+  const next = () => swipe(page, { x: 350, y: y + 200 }, -200)
+  const opened = page.url()
+
+  // A browser throws here once a page changes its address too often.
+  await page.evaluate(() => {
+    history.replaceState = () => {
+      throw new DOMException("Too many calls", "SecurityError")
+    }
+  })
+  await next()
+  await expect.poll(left).toBeLessThan(x - 300)
+  await expect.poll(left).toBe(x)
+
+  await page.evaluate(() => Reflect.deleteProperty(history, "replaceState"))
+  await next()
+  await expect(page).not.toHaveURL(opened)
+})
+
 test("a pinch on an open message zooms and stays on it", async ({ page }) => {
   await rows(page).first().getByRole("button").click()
   const article = page.getByRole("article")

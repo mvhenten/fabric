@@ -30,6 +30,8 @@ export const SWIPE = {
 }
 
 const SETTLE_MS = 200
+// How long the next item may take to open before the old one comes back.
+const OPEN_MS = 500
 
 export type SwipeSide = "next" | "previous"
 
@@ -42,9 +44,10 @@ export const subscribeToZoom = (notify: () => void) => {
 
 // Swipes on an open item, to the next one and to the previous one. Put `bind()` on the
 // element that scrolls and `moves` on the one that follows the finger, inside a parent
-// that clips it. While `side` is set, show what comes in on that side of it. `item`
-// names the open item: once it changes, the new one stands in place. Vertical moves and
-// pinches stay with the browser.
+// that clips it. `bind()` brings a ref, so that element can't take another. While `side`
+// is set, show what comes in on that side of it. `item` names the open item: once it
+// changes, the new one stands in place. If it doesn't, the old one comes back. Vertical
+// moves and pinches stay with the browser.
 export function useSwipeNavigation({
   item,
   onNext,
@@ -60,7 +63,7 @@ export function useSwipeNavigation({
   side: SwipeSide | undefined
   /** Opens an item that is still sliding in at once, before something else acts on it. */
   arrive: () => void
-  /** The old item is on its way out, until `item` changes. */
+  /** The old item is on its way out, until `item` changes or the old one comes back. */
   isLeaving: () => boolean
   bind: () => HTMLAttributes<HTMLElement> & { ref: RefCallback<HTMLElement> }
 } {
@@ -80,25 +83,27 @@ export function useSwipeNavigation({
     place(x, ms)
     settling.current = { timer: setTimeout(done, ms), leave }
   }
-  // From the let-go of a swipe that opens another item, until that item is here.
+  // From the let-go of a swipe that opens another item, until one of them stands in place.
   const leaving = useRef(false)
   const arrive = () => {
     const leave = settling.current?.leave
     if (!leave) return
     clearTimeout(settling.current?.timer)
-    settling.current = undefined
+    settling.current = { timer: setTimeout(stand, OPEN_MS) }
     leave()
   }
   const isLeaving = () => leaving.current
 
-  // A new item starts in place.
-  useLayoutEffect(() => {
+  const stand = () => {
     clearTimeout(settling.current?.timer)
     settling.current = undefined
     leaving.current = false
     place(0)
     setSide(undefined)
-  }, [item])
+  }
+
+  // A new item starts in place.
+  useLayoutEffect(stand, [item])
   useEffect(() => () => clearTimeout(settling.current?.timer), [])
 
   const style = {
