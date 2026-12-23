@@ -19,6 +19,7 @@ import { ColorThemeMenuGroup } from "@/components/shell/ColorThemeMenuGroup"
 import { type PrimaryAction, PrimaryActionButton } from "@/components/shell/PrimaryAction"
 import { TabBar } from "@/components/shell/TabBar"
 import { Button } from "@/components/ui/button"
+import { CopyLabel } from "@/components/ui/copy-value"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -83,7 +84,7 @@ function Shell() {
   // Share copies a link to the page exactly as you see it: the section, view, search,
   // filters, sort, page and the open home.
   const share: PrimaryAction = {
-    label: copied ? "Link copied" : "Share",
+    label: <CopyLabel copied={copied} label="Share" copiedLabel="Link copied" />,
     icon: copied ? CheckIcon : Share2Icon,
     onClick: async () => {
       await navigator.clipboard.writeText(window.location.href)

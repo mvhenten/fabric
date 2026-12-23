@@ -3,6 +3,7 @@ import { useState } from "react"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { CopyLabel } from "@/components/ui/copy-value"
 import { Input } from "@/components/ui/input"
 import { cn } from "cn"
 
@@ -118,7 +119,7 @@ function Share() {
             setTimeout(() => setCopied(false), 2000)
           }}
         >
-          {copied ? <CheckIcon /> : <CopyIcon />} {copied ? "Copied" : "Copy"}
+          {copied ? <CheckIcon /> : <CopyIcon />} <CopyLabel copied={copied} />
         </Button>
       </div>
     </Section>
