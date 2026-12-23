@@ -8,20 +8,24 @@ test.skip(({ isMobile }) => !isMobile, "phone only")
 async function finger(page: Page, x: number, y: number) {
   const cdp = await page.context().newCDPSession(page)
   let at = y
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] })
+  // The events carry their own clock, so a slow machine doesn't turn a flick into a slow drag.
+  let timestamp = Date.now() / 1000
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }], timestamp })
   return {
-    async move(dy: number, stepMs = 16) {
+    async move(dy: number, { steps = 6, stepMs = 16 } = {}) {
       const from = at
-      for (let i = 1; i <= 6; i++) {
-        at = from + (dy * i) / 6
-        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: at }] })
-        await page.waitForTimeout(stepMs)
+      for (let i = 1; i <= steps; i++) {
+        at = from + (dy * i) / steps
+        timestamp += stepMs / 1000
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: at }], timestamp })
       }
     },
     // A finger that rests before it lifts has no speed, so only the distance counts.
-    rest: () => page.waitForTimeout(150),
+    rest: () => {
+      timestamp += 0.15
+    },
     async lift() {
-      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [], timestamp })
       await cdp.detach()
     },
   }
@@ -38,9 +42,13 @@ const expectOpen = (page: Page) =>
     })
     .toBeLessThan(1)
 
-const tabBar = async (page: Page) => {
+const tabBarPoint = async (page: Page) => {
   const box = (await page.getByRole("navigation", { name: "Sections" }).boundingBox())!
-  return finger(page, box.x + 60, box.y + box.height / 2)
+  return { x: box.x + 60, y: box.y + box.height / 2 }
+}
+const tabBar = async (page: Page) => {
+  const { x, y } = await tabBarPoint(page)
+  return finger(page, x, y)
 }
 
 test.beforeEach(async ({ page }) => {
@@ -56,26 +64,110 @@ test("a swipe up on the tab bar brings the sheet up under the finger", async ({ 
   expect(Math.abs(before - 60 - (await top(page)))).toBeLessThan(2)
   // Past half the sheet's height it stays open, however slow the finger is.
   await touch.move(-60)
-  await touch.rest()
+  touch.rest()
   await touch.lift()
   await expectOpen(page)
 })
 
-test("a short flick on the tab bar opens the sheet", async ({ page }) => {
-  const touch = await tabBar(page)
-  await touch.move(-90, 4)
-  await touch.lift()
+// A quick thumb sends few touch moves, far apart.
+test("a flick in two moves on any button in the tab bar opens the sheet", async ({ page }) => {
+  await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
+  const items = page.getByRole("navigation", { name: "Sections" }).locator("a, button")
+  await expect(items).toHaveCount(4)
+  for (const item of await items.all()) {
+    const box = (await item.boundingBox())!
+    const touch = await finger(page, box.x + box.width / 2, box.y + box.height / 2)
+    await touch.move(-120, { steps: 2, stepMs: 8 })
+    await touch.lift()
+    await expectOpen(page)
+    await page.keyboard.press("Escape")
+    await expect(folders(page)).toHaveCount(0)
+  }
+})
+
+for (const [where, point] of [
+  ["the list", async () => ({ x: 200, y: 200, id: 3 })],
+  // A lower identifier than the first finger's: the numbers say nothing about the order.
+  ["the bar", async (page: Page) => {
+    const box = (await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Calendar" }).boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2, id: 1 }
+  }],
+] as const)
+  test(`a second finger on ${where} leaves the pull to the first`, async ({ page }) => {
+    await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
+    const { x, y } = await tabBarPoint(page)
+    const second = await point(page)
+    const first = (dy: number) => ({ x, y: y - dy, id: 2 })
+    const cdp = await page.context().newCDPSession(page)
+    const send = (type: "touchStart" | "touchMove" | "touchEnd", ...touchPoints: { x: number; y: number; id: number }[]) =>
+      cdp.send("Input.dispatchTouchEvent", { type, touchPoints })
+    await send("touchStart", first(0))
+    await send("touchStart", first(0), second)
+    for (const dy of [30, 60, 90]) await send("touchMove", first(dy), second)
+    // The points of a touchEnd are the fingers that lift.
+    await send("touchEnd", second)
+    for (const dy of [100, 110, 120]) await send("touchMove", first(dy))
+    // The sheet may still be catching up with the last move.
+    let before = 0
+    await expect.poll(async () => before - (before = await top(page))).toBe(0)
+    await send("touchMove", first(200))
+    await expect.poll(async () => Math.abs(before - 80 - (await top(page)))).toBeLessThan(2)
+    await send("touchEnd", first(200))
+    await expectOpen(page)
+  })
+
+test("a second finger that moves on the bar after a flick doesn't undo it", async ({ page }) => {
+  await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
+  const { x, y } = await tabBarPoint(page)
+  const box = (await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Calendar" }).boundingBox())!
+  const cdp = await page.context().newCDPSession(page)
+  // The first finger keeps the lower identifier: Chromium sorts the touches by it.
+  let timestamp = Date.now() / 1000
+  const send = (type: "touchStart" | "touchMove" | "touchEnd", ...touchPoints: { x: number; y: number; id: number }[]) =>
+    cdp.send("Input.dispatchTouchEvent", { type, touchPoints, timestamp: (timestamp += 0.008) })
+  const first = (dy: number) => ({ x, y: y - dy, id: 1 })
+  const second = (dx: number) => ({ x: box.x + box.width / 2 + dx, y: box.y + box.height / 2, id: 2 })
+  await send("touchStart", first(0))
+  await send("touchStart", first(0), second(0))
+  for (const dy of [60, 120]) await send("touchMove", first(dy), second(0))
+  for (const dx of [5, 10, 15]) await send("touchMove", first(120), second(dx))
+  await send("touchEnd", first(120))
   await expectOpen(page)
 })
 
-test("a short pull that stops falls back, and a button in the bar still takes a tap", async ({ page }) => {
+test("a tab opens the sheet with the keyboard, and a mouse click focuses it", async ({ page }) => {
+  await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
+  const opener = page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Folders" })
+  await expect(opener).toHaveAttribute("aria-haspopup", "dialog")
+  await opener.press("Enter")
+  await expectOpen(page)
+  await page.keyboard.press("Escape")
+  await expect(folders(page)).toHaveCount(0)
+  await expect(opener).toBeFocused()
+
+  await page.evaluate(() => (document.activeElement as HTMLElement).blur())
+  await opener.hover()
+  await page.mouse.down()
+  await expect(opener).toBeFocused()
+  await page.mouse.up()
+  await expectOpen(page)
+})
+
+test("a short pull that stops falls back, and every button in the bar still takes a tap", async ({ page }) => {
   const touch = await tabBar(page)
   await touch.move(-90)
   await expect(folders(page)).toBeVisible()
-  await touch.rest()
+  touch.rest()
   await touch.lift()
   await expect(folders(page)).toHaveCount(0)
-  await page.getByRole("button", { name: "New message" }).tap()
+  // Astro's own toolbar lies over the bar in dev.
+  await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
+  const bar = page.getByRole("navigation", { name: "Sections" })
+  await bar.getByRole("button", { name: "Calendar" }).tap()
+  await expect(page).toHaveURL(/section=calendar/)
+  await bar.getByRole("button", { name: "Mail" }).tap()
+  await expect(page).not.toHaveURL(/section=calendar/)
+  await bar.getByRole("button", { name: "New message" }).tap()
   await expect(page.getByRole("heading", { name: "New message" })).toBeVisible()
 })
 
@@ -104,16 +196,29 @@ test("Close, Escape and a tap on the page behind close the sheet, and the focus 
   }
 })
 
+test("a second tap while the sheet slides out reaches nothing", async ({ page }) => {
+  await page.addStyleTag({ content: "[role=dialog] { transition-duration: 1.5s !important }" })
+  await page.getByRole("button", { name: /^Folders, / }).tap()
+  await expectOpen(page)
+  const { x, y, width, height } = (await folders(page).getByRole("button", { name: "Close" }).boundingBox())!
+  const tap = () => page.touchscreen.tap(x + width / 2, y + height / 2)
+  await tap()
+  await tap()
+  await expect(folders(page)).toHaveCount(0)
+  await expect(page).not.toHaveURL(/message=/)
+  // The same tap opens the message that lies there once the sheet is gone.
+  await tap()
+  await expect(page).toHaveURL(/message=/)
+})
+
 test("Android's Back closes the sheet and stays on the page", async ({ page }) => {
-  // Android's Back reaches the page as a close request, which this stands in for.
-  await page.addInitScript(`window.CloseWatcher = class extends CloseWatcher {
-    constructor() { super(); window.back = () => this.requestClose() }
-  }`)
-  await page.reload()
+  // Android's Back reaches the page as a close request, and so does Escape on a desktop. The
+  // sheet's own Escape key handler must not see the key, so only the request can close it.
+  await page.evaluate(() => window.addEventListener("keydown", (event) => event.stopImmediatePropagation(), true))
   await page.getByRole("button", { name: /^Folders, / }).tap()
   await expect(folders(page)).toBeVisible()
   const url = page.url()
-  await page.evaluate("back()")
+  await page.keyboard.press("Escape")
   await expect(folders(page)).toHaveCount(0)
   expect(page.url()).toBe(url)
 })

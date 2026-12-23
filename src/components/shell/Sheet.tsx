@@ -1,7 +1,8 @@
 import { Drawer } from "@base-ui/react/drawer"
+import type { BaseUIEvent } from "@base-ui/react/types"
 import { cn } from "cn"
 import { XIcon } from "lucide-react"
-import { type ReactElement, type ReactNode, type RefObject, useRef, useState } from "react"
+import { type ReactElement, type ReactNode, type RefObject, type TouchEvent, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 
@@ -39,18 +40,57 @@ export function Sheet({
 }) {
   const [frame, setFrame] = useState<HTMLDivElement | null>(null)
   const sheet = useRef<HTMLDivElement>(null)
+  // Base UI follows whichever touch comes first in the list, and any that moves or lifts
+  // counts. The finger that starts a swipe keeps it.
+  const finger = useRef<number>(undefined)
+  const ownFingerOnly = (event: BaseUIEvent<TouchEvent>) => {
+    if (!Array.from(event.changedTouches).some((touch) => touch.identifier === finger.current)) event.preventBaseUIHandler()
+  }
 
   return (
-    <Drawer.Root open={open} modal="trap-focus" onOpenChange={(next) => (next ? onOpen?.() : onClose())}>
-      {/* Base UI hides the swipe area from screen readers; here it holds real controls. */}
+    <Drawer.Root
+      // It opens once its frame is there, so a sheet that mounts open slides in too.
+      open={open && frame !== null}
+      modal="trap-focus"
+      onOpenChange={(next) => (next ? onOpen?.() : onClose())}
+    >
+      {/* A swipe that starts on any button in `pull` must bring the sheet up. Base UI starts none
+          over a button and has no option for it. It looks up what is under the finger as the
+          touch starts, so for the length of that one event the bar's own buttons step aside. */}
       {pull && (
-        <Drawer.SwipeArea aria-hidden={undefined} role={undefined}>
-          {pull}
-        </Drawer.SwipeArea>
+        <div
+          onTouchStartCapture={(event) => event.currentTarget.setAttribute("data-touch-start", "")}
+          onTouchStart={(event) => event.currentTarget.removeAttribute("data-touch-start")}
+          className="data-touch-start:[&_:is(a,button)]:pointer-events-none"
+        >
+          {/* Base UI hides the swipe area from screen readers; here it holds real controls,
+              and a mouse only clicks them. */}
+          <Drawer.SwipeArea
+            aria-hidden={undefined}
+            role={undefined}
+            onPointerDown={(event) => event.preventBaseUIHandler()}
+            onTouchStart={(event) => {
+              if (event.touches.length > 1) event.preventBaseUIHandler()
+              else finger.current = event.touches[0].identifier
+            }}
+            onTouchMove={(event) => {
+              ownFingerOnly(event)
+              if (event.touches[0].identifier !== finger.current) event.preventBaseUIHandler()
+            }}
+            onTouchEnd={ownFingerOnly}
+            onTouchCancel={ownFingerOnly}
+          >
+            {pull}
+          </Drawer.SwipeArea>
+        </div>
       )}
       <div ref={setFrame} className="pointer-events-none absolute inset-0 z-30 overflow-clip">
         <Drawer.Portal container={frame}>
-          <Drawer.Backdrop className="pointer-events-auto absolute inset-0 bg-scrim opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />
+          {/* It also covers the page under a dialog, and catches a second tap while the sheet slides out. */}
+          <Drawer.Backdrop
+            forceRender
+            className="pointer-events-auto! absolute inset-0 bg-scrim opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
+          />
           <Drawer.VirtualKeyboardProvider>
             <Drawer.Viewport className="absolute inset-0 flex items-end pb-[var(--drawer-keyboard-inset,0px)]">
               {/* The slide in and out sits in `translate`, apart from the finger's movement in
@@ -60,6 +100,7 @@ export function Sheet({
                 ref={sheet}
                 initialFocus={initialFocus ?? sheet}
                 aria-modal="true"
+                inert={!open}
                 className={cn(
                   "pointer-events-auto flex w-full flex-col rounded-t-xl bg-card pb-[env(safe-area-inset-bottom,0px)] shadow-float outline-none",
                   pull ? "max-h-[65%]" : "max-h-[calc(100%-1rem)]",
@@ -75,7 +116,11 @@ export function Sheet({
                     <XIcon />
                   </Drawer.Close>
                 </div>
-                <Drawer.Content className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-6">{children}</Drawer.Content>
+                {/* The foot fades, so a list that goes on never looks finished. It clears for the keyboard's focus.
+                    A new title brings new content, which starts at its top. */}
+                <Drawer.Content key={title} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-12 not-has-[:focus-visible]:mask-b-from-[calc(100%-3rem)]">
+                  {children}
+                </Drawer.Content>
               </Drawer.Popup>
             </Drawer.Viewport>
           </Drawer.VirtualKeyboardProvider>
