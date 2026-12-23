@@ -43,6 +43,18 @@ test("a long press on a row starts selection", async ({ page }) => {
   await expect(row.getByRole("button", { pressed: true })).toBeVisible()
 })
 
+test("a long press selects one row, although the rows move under the finger", async ({ page }) => {
+  // Such as an app that puts a "Select all" row above the list.
+  await page.addStyleTag({ content: `ul:has([aria-pressed="true"]) { transform: translateY(80px) }` })
+  const box = (await rows(page).nth(1).boundingBox())!
+  await touch(page, [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }], 800)
+  // The click that ends the press comes after it, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByText("1 selected")).toBeVisible()
+  await rows(page).nth(2).getByRole("button").first().tap()
+  await expect(page.getByText("2 selected")).toBeVisible()
+})
+
 test("a long press lets the finger drift", async ({ page }) => {
   const box = (await rows(page).first().boundingBox())!
   const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
