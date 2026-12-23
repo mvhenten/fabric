@@ -37,49 +37,67 @@ export function SwipeableRow({
   actOnRelease?: boolean
   children: ReactNode
 }) {
-  const [swiped, setSwiped] = useState(0)
+  // Where the row rests, and where a finger has it now. A drag that ends early leaves only
+  // the first, so the row goes back.
+  const [rest, setRest] = useState(0)
+  const [drag, setDrag] = useState<number | null>(null)
   const reach = actOnRelease ? Infinity : ACTION_PX
   const within = (x: number) => Math.min(leading ? reach : 0, Math.max(trailing ? -reach : 0, x))
-  const offset = within(swiped)
+  const offset = within(drag ?? rest)
   // An action that goes away, such as in selection mode, closes the row over it for good.
-  if (swiped !== offset) setSwiped(offset)
-  const [dragging, setDragging] = useState(false)
-  // A drag ends in a click on the row; that click must not open it.
+  if (rest !== within(rest)) setRest(within(rest))
+  // Whether this touch can still move the row, and whether it did. A drag ends in a click on
+  // the row; that click must not open it.
+  const live = useRef(false)
   const dragged = useRef(false)
   const zoomed = useSyncExternalStore(subscribeToZoom, isZoomed, () => false)
 
-  // Chromium takes a row let go at speed for a fling, and the next tap within a second then
-  // only stops that fling. So a sideways drag cancels the browser's own handling, but never
-  // that of a second finger, which pinches. React's touch listeners are passive and can't.
   const row = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const element = row.current!
-    const cancel = (event: TouchEvent) => {
-      if (dragged.current && event.touches.length === 1 && event.cancelable) event.preventDefault()
+    // A second finger, wherever it lands, ends the drag. The next one starts with a new touch.
+    const down = (event: PointerEvent) => {
+      live.current = event.isPrimary
+      dragged.current = false
+      if (!event.isPrimary) setDrag(null)
     }
-    element.addEventListener("touchmove", cancel, { passive: false })
-    return () => element.removeEventListener("touchmove", cancel)
+    // Chromium takes a row let go at speed for a fling, and the next tap within a second then
+    // only stops that fling. So a drag cancels the browser's own handling of the touch.
+    // React's touch listeners are passive and can't.
+    const move = (event: TouchEvent) => {
+      if (live.current && dragged.current && event.cancelable) event.preventDefault()
+    }
+    window.addEventListener("pointerdown", down, true)
+    element.addEventListener("touchmove", move, { passive: false })
+    return () => {
+      window.removeEventListener("pointerdown", down, true)
+      element.removeEventListener("touchmove", move)
+    }
   }, [])
 
+  // So does an action that comes or goes under the finger.
+  const canLead = leading !== undefined
+  const canTrail = trailing !== undefined
+  useEffect(() => {
+    live.current = false
+    setDrag(null)
+  }, [canLead, canTrail])
+
   const bind = useDrag(
-    ({ active, tap, event, movement: [mx], memo = offset }) => {
-      if (tap) return memo
+    ({ active, tap, event, movement: [mx] }) => {
+      if (tap || !live.current) return
       dragged.current = true
-      const x = within(memo + mx)
-      setDragging(active)
-      if (actOnRelease) {
-        setSwiped(active ? x : 0)
-        // A touch the browser or the phone takes over, such as for a pinch or Android's Back,
-        // ends in pointercancel. Nobody let go then.
-        if (event.type === "pointerup" && Math.abs(x) >= RELEASE_PX) (x > 0 ? leading : trailing)?.onAct()
-        return memo
-      }
-      setSwiped(active ? x : Math.abs(x) > ACTION_PX / 2 ? Math.sign(x) * ACTION_PX : 0)
-      return memo
+      const x = within(rest + mx)
+      setDrag(active ? x : null)
+      // The browser or the phone takes some touches over, such as for a pinch or Android's
+      // Back. They end in pointercancel: nobody let go.
+      if (event.type !== "pointerup") return
+      if (!actOnRelease) setRest(Math.abs(x) > ACTION_PX / 2 ? Math.sign(x) * ACTION_PX : 0)
+      else if (Math.abs(x) >= RELEASE_PX) (x > 0 ? leading : trailing)?.onAct()
     },
     // Without pointer capture, a tap still clicks the button under the finger. The arrow
     // keys belong to the list.
-    { axis: "x", filterTaps: true, enabled: !zoomed, pointer: { capture: false, keys: false } }
+    { axis: "x", filterTaps: true, enabled: !zoomed && (canLead || canTrail), pointer: { capture: false, keys: false } }
   )
 
   const action = offset > 0 ? leading : offset < 0 ? trailing : undefined
@@ -99,7 +117,7 @@ export function SwipeableRow({
             armed ? "bg-(--c) text-(--fabric-on-accent)" : "tint"
           )}
           onClick={() => {
-            setSwiped(0)
+            setRest(0)
             action.onAct()
           }}
         >
@@ -111,16 +129,13 @@ export function SwipeableRow({
         {...bind()}
         ref={row}
         style={{ transform: `translateX(${offset}px)`, touchAction: zoomed ? "auto" : "pan-y pinch-zoom" }}
-        className={cn(!dragging && "transition-transform duration-200 motion-reduce:transition-none")}
-        onPointerDownCapture={() => {
-          dragged.current = false
-        }}
+        className={cn(drag === null && "transition-transform duration-200 motion-reduce:transition-none")}
         onClickCapture={(event) => {
           if (!dragged.current && offset === 0) return
           dragged.current = false
           event.preventDefault()
           event.stopPropagation()
-          setSwiped(0)
+          setRest(0)
         }}
       >
         {children}

@@ -28,25 +28,53 @@ test.beforeEach(async ({ page }) => {
 const rows = (page: Page) =>
   page.getByRole("region", { name: "Messages" }).getByRole("listitem").filter({ has: page.getByRole("button") })
 
-test("a swipe left on a row reveals its Archive action", async ({ page }) => {
-  const row = rows(page).first()
-  const box = (await row.boundingBox())!
-  await swipe(page, { x: box.x + box.width * 0.8, y: box.y + box.height / 2 }, -160)
-  await expect(page.getByRole("region", { name: "Messages" }).getByRole("button", { name: "Archive" })).toBeVisible()
-})
+// What a swipe uncovers. The toolbar has an Archive button too while messages are selected.
+const archive = (page: Page) =>
+  page.getByRole("region", { name: "Messages" }).getByRole("listitem").getByRole("button", { name: "Archive", exact: true })
 
-test("a row swiped open closes for good once selection starts", async ({ page }) => {
+test("a swipe left on a row reveals its Archive action, until a selection starts", async ({ page }) => {
   const box = (await rows(page).first().boundingBox())!
   const next = (await rows(page).nth(1).boundingBox())!
-  const archive = page.getByRole("region", { name: "Messages" }).getByRole("listitem").getByRole("button", { name: "Archive", exact: true })
   await swipe(page, { x: box.x + box.width * 0.8, y: box.y + box.height / 2 }, -160)
-  await expect(archive).toBeVisible()
+  await expect(archive(page)).toBeVisible()
+
   await touch(page, [{ x: next.x + next.width / 2, y: next.y + next.height / 2 }], 800)
   await expect(page.getByText("1 selected")).toBeVisible()
-  await expect(archive).toBeHidden()
+  await expect(archive(page)).toBeHidden()
   await page.getByRole("button", { name: "Done" }).tap()
   await expect(page.getByText("1 selected")).toBeHidden()
-  await expect(archive).toBeHidden()
+  await expect(archive(page)).toBeHidden()
+})
+
+test("a drag on a row that gets interrupted leaves the row closed", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const at = (dx: number) => ({ x: box.x + box.width * 0.8 + dx, y: box.y + box.height / 2 })
+  const cdp = await page.context().newCDPSession(page)
+  const send = (type: "touchStart" | "touchMove" | "touchEnd" | "touchCancel", ...touchPoints: Point[]) =>
+    cdp.send("Input.dispatchTouchEvent", { type, touchPoints })
+  const drag = async () => {
+    await send("touchStart", at(0))
+    for (let dx = -10; dx >= -70; dx -= 10) await send("touchMove", at(dx))
+    await expect(archive(page)).toBeVisible()
+  }
+
+  await drag()
+  await send("touchCancel")
+  await expect(archive(page)).toBeHidden()
+
+  // The action goes away and comes back under the finger.
+  await drag()
+  await page.getByRole("button", { name: "Select" }).press("Enter")
+  await expect(archive(page)).toBeHidden()
+  await page.getByRole("button", { name: "Done" }).press("Enter")
+  await expect(page.getByRole("button", { name: "Select" })).toBeVisible()
+  await send("touchMove", at(-80))
+  await send("touchEnd")
+  await expect(archive(page)).toBeHidden()
+
+  await drag()
+  await send("touchEnd")
+  await expect(archive(page)).toBeVisible()
 })
 
 test("a long press on a row starts selection", async ({ page }) => {

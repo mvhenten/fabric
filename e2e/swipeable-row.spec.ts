@@ -14,10 +14,18 @@ async function drag(page: Page, dx: number) {
   const box = (await row(page).boundingBox())!
   const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
   const cdp = await page.context().newCDPSession(page)
-  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [from] })
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ ...from, id: 0 }] })
   for (let i = 1; i <= 10; i++)
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: from.x + (dx * i) / 10, y: from.y }] })
-  return { end: (type: "touchEnd" | "touchCancel") => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: [] }) }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: from.x + (dx * i) / 10, y: from.y, id: 0 }] })
+  return {
+    end: (type: "touchEnd" | "touchCancel") => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: [] }),
+    // A second finger lands on the page below the list, and doesn't move.
+    join: () =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x: from.x + dx, y: from.y, id: 0 }, { x: from.x, y: from.y + 400, id: 1 }],
+      }),
+  }
 }
 
 // Playwright's own tap waits first, and misses on a zoomed page.
@@ -59,6 +67,17 @@ for (const [what, dx, end] of [["let go too early", 80, "touchEnd"], ["taken ove
     await expect(page.getByRole("status")).toContainText("Moved to Archive")
   })
 }
+
+test("a row slides back once a second finger joins, and letting go does nothing", async ({ page }) => {
+  const start = await left(page)
+  const fingers = await drag(page, 150)
+  await expect.poll(() => left(page)).toBeGreaterThan(start + 60)
+  await fingers.join()
+  await expect.poll(() => left(page)).toBe(start)
+  await fingers.end("touchEnd")
+  await expect(page.getByRole("status")).toBeEmpty()
+  await expect(row(page)).toBeVisible()
+})
 
 test("a tap on Undo right after a quick swipe counts", async ({ page }) => {
   const finger = await drag(page, 150)
