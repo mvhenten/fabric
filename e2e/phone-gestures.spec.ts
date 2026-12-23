@@ -134,6 +134,20 @@ test("a finger put down while the mouse still holds its long press keeps the row
   await send("touchEnd")
 })
 
+test("the mouse that moves over a row leaves a finger's long press alone", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const y = box.y + box.height / 2
+  await page.mouse.move(box.x + box.width / 2, y)
+  const send = await touchscreen(page)
+  await send("touchStart", { x: box.x + 40, y })
+  await page.mouse.move(box.x + box.width / 2 + 20, y)
+  await expect(page.getByText("1 selected")).toBeVisible()
+  await send("touchEnd")
+  // The click that ends the press comes after it, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByText("1 selected")).toBeVisible()
+})
+
 test("a swipe that starts slowly selects nothing", async ({ page }) => {
   const box = (await rows(page).first().boundingBox())!
   const send = await touchscreen(page)
