@@ -94,7 +94,7 @@ for (const [when, swiped, first, second] of [
     const panned = () => page.evaluate(() => window.visualViewport!.offsetLeft)
     const before = await panned()
     await send("touchStart", 150)
-    for (let to = 140; to >= 10; to -= 10) await send("touchMove", to)
+    for (let to = 148; to >= 10; to -= 2) await send("touchMove", to)
     await send("touchEnd")
     await expect.poll(panned).toBeGreaterThan(before + 20)
     await expect(page.getByRole("status")).toBeEmpty()
