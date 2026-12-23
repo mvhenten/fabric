@@ -15,9 +15,9 @@ const REST_PX = 10
 // Selection mode moves the rows, so the click that ends the press can land on whatever
 // is under the finger by then. It is swallowed wherever it lands, up to the next press.
 // Another finger or the mouse may go down before this pointer lifts. That is no next press,
-// and its click counts, even when it comes after the lift. So does a click from the
-// keyboard, which has pointer id -1. Any other click after the lift is swallowed: Safari on
-// an iPhone can give a finger's click the pointer id of the mouse.
+// and its click counts. After the lift, only a click from the keyboard (pointer id -1) or
+// from a pointer that went down after the press fired counts. Any other is swallowed:
+// Safari on an iPhone can give a finger's click the pointer id of the mouse.
 const swallowReleaseClick = (pointerId: number) => {
   const done = new AbortController()
   let lifted = false

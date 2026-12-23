@@ -194,6 +194,17 @@ test("a key press counts after a long press with a second finger down", async ({
   await expect(page.getByText("2 selected")).toBeVisible()
 })
 
+test("the click that ends a long press is swallowed when it has the mouse's pointer id", async ({ page }) => {
+  // Safari on an iPhone can give a finger's click that id. Chromium never does.
+  await page.evaluate(() =>
+    window.addEventListener("click", (event) => Object.defineProperty(event, "pointerId", { value: 1 }), true)
+  )
+  await touch(page, [await middle(page, 0)], 800)
+  // The click that ends the press comes after it, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByText("1 selected")).toBeVisible()
+})
+
 test("a second finger starts no long press", async ({ page }) => {
   const send = await touchscreen(page)
   const outside = { x: 5, y: 5, id: 0 }
