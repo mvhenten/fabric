@@ -10,10 +10,10 @@ async function finger(page: Page, x: number, y: number) {
   let at = y
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] })
   return {
-    async move(dy: number, stepMs = 16) {
+    async move(dy: number, { steps = 6, stepMs = 16 } = {}) {
       const from = at
-      for (let i = 1; i <= 6; i++) {
-        at = from + (dy * i) / 6
+      for (let i = 1; i <= steps; i++) {
+        at = from + (dy * i) / steps
         await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: at }] })
         await page.waitForTimeout(stepMs)
       }
@@ -61,21 +61,30 @@ test("a swipe up on the tab bar brings the sheet up under the finger", async ({ 
   await expectOpen(page)
 })
 
-test("a short flick on the tab bar opens the sheet", async ({ page }) => {
-  const touch = await tabBar(page)
-  await touch.move(-90, 4)
-  await touch.lift()
-  await expectOpen(page)
-})
+// A quick thumb sends few touch moves, far apart.
+for (const steps of [2, 4, 10])
+  test(`a flick on a button in the tab bar opens the sheet, in ${steps} moves`, async ({ page }) => {
+    const touch = await tabBar(page)
+    await touch.move(-120, { steps, stepMs: 8 })
+    await touch.lift()
+    await expectOpen(page)
+  })
 
-test("a short pull that stops falls back, and a button in the bar still takes a tap", async ({ page }) => {
+test("a short pull that stops falls back, and every button in the bar still takes a tap", async ({ page }) => {
   const touch = await tabBar(page)
   await touch.move(-90)
   await expect(folders(page)).toBeVisible()
   await touch.rest()
   await touch.lift()
   await expect(folders(page)).toHaveCount(0)
-  await page.getByRole("button", { name: "New message" }).tap()
+  // Astro's own toolbar lies over the bar in dev.
+  await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
+  const bar = page.getByRole("navigation", { name: "Sections" })
+  await bar.getByRole("button", { name: "Calendar" }).tap()
+  await expect(page).toHaveURL(/section=calendar/)
+  await bar.getByRole("button", { name: "Mail" }).tap()
+  await expect(page).not.toHaveURL(/section=calendar/)
+  await bar.getByRole("button", { name: "New message" }).tap()
   await expect(page.getByRole("heading", { name: "New message" })).toBeVisible()
 })
 

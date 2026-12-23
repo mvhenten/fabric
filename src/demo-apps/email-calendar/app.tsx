@@ -102,6 +102,7 @@ function App() {
         { label: "Settings", icon: SettingsIcon, href: "/settings/" },
       ]}
       action={section === "mail" ? newMessage : undefined}
+      handle={section === "mail"}
     />
   )
 

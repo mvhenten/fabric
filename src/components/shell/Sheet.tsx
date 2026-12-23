@@ -16,6 +16,7 @@ export function Sheet({
   open,
   onOpen,
   onClose,
+  onClosed,
   pull,
   actions,
   initialFocus,
@@ -26,6 +27,8 @@ export function Sheet({
   /** A swipe up on `pull` opens the sheet. */
   onOpen?: () => void
   onClose: () => void
+  /** The sheet has slid out, so a caller that mounts it per opening can unmount it. */
+  onClosed?: () => void
   /**
    * What a finger swipes up to open the sheet, such as the tab bar. It stays in its place
    * on the page. The sheet then keeps to 65% of the screen, within reach of the thumb.
@@ -41,10 +44,27 @@ export function Sheet({
   const sheet = useRef<HTMLDivElement>(null)
 
   return (
-    <Drawer.Root open={open} modal="trap-focus" onOpenChange={(next) => (next ? onOpen?.() : onClose())}>
+    <Drawer.Root
+      // It opens once its frame is there, so a sheet that mounts open slides in too.
+      open={open && frame !== null}
+      modal="trap-focus"
+      onOpenChange={(next) => (next ? onOpen?.() : onClose())}
+      onOpenChangeComplete={(isOpen) => !isOpen && onClosed?.()}
+    >
       {/* Base UI hides the swipe area from screen readers; here it holds real controls. */}
       {pull && (
-        <Drawer.SwipeArea aria-hidden={undefined} role={undefined}>
+        <Drawer.SwipeArea
+          aria-hidden={undefined}
+          role={undefined}
+          // Base UI starts no swipe while the finger is over a button or a scrolling list, and
+          // `pull` is a bar of buttons under a list. While a finger is down an empty layer
+          // covers both, so the swipe starts with the touch and a quick flick counts. It is
+          // gone before the browser sends the tap, so a tap still reaches its button.
+          onTouchStartCapture={(event) => event.currentTarget.setAttribute("data-touched", "")}
+          onTouchEndCapture={(event) => event.currentTarget.removeAttribute("data-touched")}
+          onTouchCancelCapture={(event) => event.currentTarget.removeAttribute("data-touched")}
+          className="data-touched:after:fixed data-touched:after:inset-0 data-touched:after:z-20"
+        >
           {pull}
         </Drawer.SwipeArea>
       )}
@@ -75,7 +95,10 @@ export function Sheet({
                     <XIcon />
                   </Drawer.Close>
                 </div>
-                <Drawer.Content className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-6">{children}</Drawer.Content>
+                {/* The foot fades, so a list that goes on never looks finished. */}
+                <Drawer.Content className="min-h-0 flex-1 overflow-y-auto overscroll-contain mask-b-from-[calc(100%-3rem)] px-3 pb-12">
+                  {children}
+                </Drawer.Content>
               </Drawer.Popup>
             </Drawer.Viewport>
           </Drawer.VirtualKeyboardProvider>
