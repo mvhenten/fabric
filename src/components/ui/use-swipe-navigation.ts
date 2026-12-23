@@ -31,7 +31,7 @@ export const SWIPE = {
 
 const SETTLE_MS = 200
 // How long the next item may take to open before the old one comes back.
-const OPEN_MS = 500
+const OPEN_MS = 1000
 
 export type SwipeSide = "next" | "previous"
 
@@ -81,6 +81,7 @@ export function useSwipeNavigation({
   const settle = (x: number, done: () => void, leave?: () => void) => {
     const ms = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : SETTLE_MS
     place(x, ms)
+    clearTimeout(settling.current?.timer)
     settling.current = { timer: setTimeout(done, ms), leave }
   }
   // From the let-go of a swipe that opens another item, until one of them stands in place.
