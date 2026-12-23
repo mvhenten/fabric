@@ -166,6 +166,7 @@ for (const [when, swiped, first, second] of [
   ["halfway a swipe", [0, -40, -80, -120], [-120, -120], [-40, 80]],
 ] as const) {
   test(`a pinch ${when} zooms and moves no message, and neither does a pan after it`, async ({ page }) => {
+    const start = await left(page)
     const box = (await row(page).boundingBox())!
     const y = box.y + box.height / 2
     const x = box.x + box.width / 2
@@ -174,6 +175,7 @@ for (const [when, swiped, first, second] of [
       cdp.send("Input.dispatchTouchEvent", { type, touchPoints: xs.map((x, id) => ({ x, y, id })) })
     await send("touchStart", x + swiped[0])
     for (const dx of swiped.slice(1)) await send("touchMove", x + dx)
+    if (swiped.length > 1) await expect.poll(() => left(page)).toBeLessThan(start - 60)
     for (let i = 0; i <= 10; i++) {
       const at = ([from, to]: readonly [number, number]) => x + from + ((to - from) * i) / 10
       await send(i === 0 ? "touchStart" : "touchMove", at(first), at(second))
