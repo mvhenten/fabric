@@ -13,6 +13,7 @@ Put "fail" in the project name and leave the field to see a failed save.
 
 - A page-wide error shows as a banner at the top of the page.
 - A local error shows inside its section or field.
-- We never show success messages. Users trust the system to save.
+- When a user's action works, the screen shows the result and nothing else: no toast, no banner and no "deleted" message (see [rule 23](/rules/ui-tenets/#23-no-success-messages)). Users trust the system to save.
+- A success notification is only for work that ran in the background and took long, and that the app told the user about. It never moves or covers content, and it has no Undo or other buttons. [Delete with friction](/rules/ui-tenets/#13-delete-with-friction) prevents the mistake instead.
 - A saving field looks unsaved for a moment, then returns to normal.
 - When a save fails, the error shows on that field, with a retry.

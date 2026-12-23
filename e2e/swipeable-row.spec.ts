@@ -40,6 +40,14 @@ const middle = async (target: Locator) => {
   return { x: x + width / 2, y: y + height / 2 }
 }
 
+// The message left the list, and the tab of its new folder shows it. The keyboard opens
+// the tab, because Playwright's tap misses on a zoomed page.
+async function expectMoved(page: Page, folder: "Archive" | "Trash") {
+  await expect(row(page)).toBeHidden()
+  await page.getByRole("tab", { name: folder }).press("Enter")
+  await expect(row(page)).toBeVisible()
+}
+
 const left = async (page: Page) => (await page.getByText("Trip photos", { exact: true }).boundingBox())!.x
 
 for (const [dx, folder] of [[150, "Archive"], [-150, "Trash"]] as const) {
@@ -48,14 +56,16 @@ for (const [dx, folder] of [[150, "Archive"], [-150, "Trash"]] as const) {
     const finger = await drag(page, dx)
     // The first few pixels only tell a drag from a tap.
     await expect.poll(async () => Math.abs((await left(page)) - start - dx)).toBeLessThan(5)
-    await expect(page.getByRole("status")).toBeEmpty()
+    await expect(row(page)).toBeVisible()
 
     await finger.end("touchEnd")
-    await expect(page.getByRole("status")).toContainText(`Moved to ${folder}`)
-    await expect(row(page)).toBeHidden()
-
-    await page.getByRole("button", { name: "Undo" }).tap()
+    await expectMoved(page, folder)
     await expect.poll(() => left(page)).toBe(start)
+
+    await row(page).getByRole("button", { name: /^Move to Inbox/ }).tap()
+    await expect(row(page)).toBeHidden()
+    await page.getByRole("tab", { name: "Inbox" }).tap()
+    await expect(row(page)).toBeVisible()
   })
 }
 
@@ -66,10 +76,10 @@ for (const [what, dx, end] of [["let go too early", 80, "touchEnd"], ["taken ove
     await expect.poll(() => left(page)).toBeGreaterThan(start + 60)
     await finger.end(end)
     await expect.poll(() => left(page)).toBe(start)
-    await expect(page.getByRole("status")).toBeEmpty()
+    await expect(row(page)).toBeVisible()
 
     await row(page).getByRole("button", { name: /^Archive/ }).tap()
-    await expect(page.getByRole("status")).toContainText("Moved to Archive")
+    await expectMoved(page, "Archive")
   })
 }
 
@@ -97,11 +107,11 @@ for (const [from, to] of [[235, 200], [240, 205]] as const) {
     expect(furthest).toBeLessThan(start - 20)
     await expect.poll(() => left(page)).toBe(start)
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
-    await expect(page.getByRole("status")).toBeEmpty()
+    await expect(row(page)).toBeVisible()
 
     // The next tap counts.
     await touchTap(page, await middle(row(page).getByRole("button", { name: /^Archive/ })))
-    await expect(page.getByRole("status")).toContainText("Moved to Archive")
+    await expectMoved(page, "Archive")
   })
 }
 
@@ -118,7 +128,7 @@ test("a scroll that starts a little sideways scrolls the page", async ({ page })
   for (let up = 10; up <= 200; up += 10) await send("touchMove", { x: x + 6, y: y + 400 - up })
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100)
   await send("touchEnd")
-  await expect(page.getByRole("status")).toBeEmpty()
+  await expect(row(page)).toBeVisible()
 })
 
 test("a mouse drags no row", async ({ page }) => {
@@ -129,13 +139,13 @@ test("a mouse drags no row", async ({ page }) => {
   await page.mouse.move(x - 150, y, { steps: 5 })
   expect(await left(page)).toBe(start)
   await page.mouse.up()
-  await expect(page.getByRole("status")).toBeEmpty()
+  await expect(row(page)).toBeVisible()
 })
 
 test("a swipe that drifts down still acts", async ({ page }) => {
   const finger = await drag(page, -150, 90)
   await finger.end("touchEnd")
-  await expect(page.getByRole("status")).toContainText("Moved to Trash")
+  await expectMoved(page, "Trash")
 })
 
 test("a row slides back once a second finger joins, and no other input brings the drag back", async ({ page }) => {
@@ -149,14 +159,13 @@ test("a row slides back once a second finger joins, and no other input brings th
   await page.mouse.down()
   await fingers.end("touchEnd")
   await page.mouse.up()
-  await expect(page.getByRole("status")).toBeEmpty()
   await expect(row(page)).toBeVisible()
 })
 
-test("a tap on Undo right after a quick swipe counts", async ({ page }) => {
+test("a tap right after a quick swipe counts", async ({ page }) => {
   const finger = await drag(page, 150)
   await finger.end("touchEnd")
-  await touchTap(page, await middle(page.getByRole("button", { name: "Undo" })))
+  await touchTap(page, await middle(page.getByRole("tab", { name: "Archive" })))
   await expect(row(page)).toBeVisible()
 })
 
@@ -180,7 +189,7 @@ for (const [when, swiped, first, second] of [
     }
     await send("touchEnd")
     await expect.poll(() => page.evaluate(() => window.visualViewport!.scale)).toBeGreaterThan(2)
-    await expect(page.getByRole("status")).toBeEmpty()
+    await expect(row(page)).toBeVisible()
 
     // Touch points on a zoomed page count from the edge of the part in view.
     const panned = () => page.evaluate(() => window.visualViewport!.offsetLeft)
@@ -202,13 +211,13 @@ for (const [when, swiped, first, second] of [
     await send("touchEnd")
     await expect.poll(panned).toBeGreaterThan(before + 20)
     await still()
-    await expect(page.getByRole("status")).toBeEmpty()
+    await expect(row(page)).toBeVisible()
 
     const archive = await row(page).getByRole("button", { name: /^Archive/ }).evaluate((button) => {
       const { x, y, width, height } = button.getBoundingClientRect()
       return { x: x + width / 2 - window.visualViewport!.offsetLeft, y: y + height / 2 - window.visualViewport!.offsetTop }
     })
     await touchTap(page, archive)
-    await expect(page.getByRole("status")).toContainText("Moved to Archive")
+    await expectMoved(page, "Archive")
   })
 }
