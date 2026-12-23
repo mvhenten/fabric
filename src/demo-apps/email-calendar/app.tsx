@@ -5,6 +5,7 @@ import {
   BellIcon,
   CalendarDaysIcon,
   FileTextIcon,
+  FolderIcon,
   InboxIcon,
   LifeBuoyIcon,
   MailIcon,
@@ -93,11 +94,15 @@ function App() {
     onClick: () => open({ kind: "compose", draft: { to: "", subject: "", body: "" } }),
   }
 
+  // On a list of messages the first tab opens the folders. Anywhere else it leads back to the list.
+  const onList = section === "mail" && !params.get("message")
   const tabBar = (
     <TabBar
       className="desktop:hidden"
       tabs={[
-        { label: "Mail", icon: MailIcon, current: section === "mail", onClick: () => goTo({ section: null, message: null }) },
+        onList
+          ? { label: "Folders", icon: FolderIcon, current: true, opens: true }
+          : { label: "Mail", icon: MailIcon, current: section === "mail", onClick: () => goTo({ section: null, message: null }) },
         { label: "Calendar", icon: CalendarDaysIcon, current: section === "calendar", onClick: () => goTo({ section: "calendar", message: null }) },
         { label: "Settings", icon: SettingsIcon, href: "/settings/" },
       ]}
