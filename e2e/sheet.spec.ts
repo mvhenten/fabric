@@ -82,9 +82,9 @@ test("a sheet whose finger rests as it appears waits for the finger", async ({ p
 test("a sheet still shows when what the finger pulled leaves the page", async ({ page }) => {
   await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
   const sections = page.getByRole("navigation", { name: "Sections" })
-  await sections.getByText("Calendar").tap()
+  await sections.getByRole("button", { name: "Calendar" }).tap()
   await expect(page).toHaveURL(/section=calendar/)
-  await sections.getByText("Mail").tap()
+  await sections.getByRole("button", { name: "Mail" }).tap()
   await expect(page).not.toHaveURL(/section=calendar/)
   const touch = await tabBar(page)
   await touch.move(-30, { steps: 1 })
