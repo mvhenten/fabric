@@ -85,27 +85,32 @@ test("a flick in two moves on any button in the tab bar opens the sheet", async 
   }
 })
 
-for (const [where, second] of [
-  ["the list", { x: 200, y: 200 }],
-  ["the bar", { x: 380, y: 800 }],
+for (const [where, point] of [
+  ["the list", async () => ({ x: 200, y: 200, id: 3 })],
+  // A lower identifier than the first finger's: the numbers say nothing about the order.
+  ["the bar", async (page: Page) => {
+    const box = (await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Calendar" }).boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2, id: 1 }
+  }],
 ] as const)
   test(`a second finger on ${where} leaves the pull to the first`, async ({ page }) => {
+    await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
     const { x, y } = await tabBarPoint(page)
+    const second = await point(page)
+    const first = (dy: number) => ({ x, y: y - dy, id: 2 })
     const cdp = await page.context().newCDPSession(page)
     const send = (type: "touchStart" | "touchMove" | "touchEnd", ...touchPoints: { x: number; y: number; id: number }[]) =>
       cdp.send("Input.dispatchTouchEvent", { type, touchPoints })
-    const first = (dy: number) => ({ x, y: y - dy, id: 1 })
     await send("touchStart", first(0))
-    for (const dy of [30, 60, 90]) await send("touchMove", first(dy))
-    const before = await top(page)
-    await send("touchStart", first(90), { ...second, id: 2 })
-    await send("touchMove", first(120), { ...second, id: 2 })
-    await expect.poll(async () => Math.abs(before - 30 - (await top(page)))).toBeLessThan(2)
+    await send("touchStart", first(0), second)
+    for (const dy of [30, 60, 90]) await send("touchMove", first(dy), second)
     // The points of a touchEnd are the fingers that lift.
-    await send("touchEnd", { ...second, id: 2 })
+    await send("touchEnd", second)
+    for (const dy of [100, 110, 120]) await send("touchMove", first(dy))
+    const before = await top(page)
     await send("touchMove", first(200))
-    await expect.poll(async () => Math.abs(before - 110 - (await top(page)))).toBeLessThan(2)
-    await send("touchEnd")
+    await expect.poll(async () => Math.abs(before - 80 - (await top(page)))).toBeLessThan(2)
+    await send("touchEnd", first(200))
     await expectOpen(page)
   })
 
@@ -120,10 +125,11 @@ test("a tab opens the sheet with the keyboard, and a mouse click focuses it", as
   await expect(opener).toBeFocused()
 
   await page.evaluate(() => (document.activeElement as HTMLElement).blur())
-  await opener.click()
-  await expectOpen(page)
-  await page.keyboard.press("Escape")
+  await opener.hover()
+  await page.mouse.down()
   await expect(opener).toBeFocused()
+  await page.mouse.up()
+  await expectOpen(page)
 })
 
 test("a short pull that stops falls back, and every button in the bar still takes a tap", async ({ page }) => {
@@ -172,15 +178,16 @@ test("Close, Escape and a tap on the page behind close the sheet, and the focus 
 test("a second tap while the sheet slides out reaches nothing", async ({ page }) => {
   await page.getByRole("button", { name: /^Folders, / }).tap()
   await expectOpen(page)
-  const { x, y, width, height } = (await folders(page).getByRole("button", { name: "Archive" }).boundingBox())!
-  const point = { x: x + width / 2, y: y + height / 2 }
-  await page.touchscreen.tap(point.x, point.y)
-  const under = await folders(page).evaluate((sheet, { x, y }) => {
-    const hit = document.elementFromPoint(x, y)!
-    return { sheet: sheet.contains(hit), control: hit.closest("a, button") !== null }
-  }, point)
-  expect(under).toEqual({ sheet: false, control: false })
+  const { x, y, width, height } = (await folders(page).getByRole("button", { name: "Sent" }).boundingBox())!
+  const tap = () => page.touchscreen.tap(x + width / 2, y + height / 2)
+  await tap()
+  await tap()
   await expect(folders(page)).toHaveCount(0)
+  await expect(page).toHaveURL(/folder=/)
+  await expect(page).not.toHaveURL(/message=/)
+  // The same tap opens the message that lies there once the sheet is gone.
+  await tap()
+  await expect(page).toHaveURL(/message=/)
 })
 
 test("Android's Back closes the sheet and stays on the page", async ({ page }) => {
