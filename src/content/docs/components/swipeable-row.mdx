@@ -17,7 +17,7 @@ Drag a message right to archive it or left to move it to Trash, then let go. Und
 
 - `leading` is the action of a swipe right, and `trailing` of a swipe left. A side without an action doesn't move.
 - By default a swipe uncovers the action, and a tap on it acts.
-- With `actOnRelease` the swipe is one movement. The row follows the finger, and the action acts when the finger lets go past 96px. From there its colour is full. Below that, the row slides back. Only the distance counts, never the speed.
+- With `actOnRelease` the swipe is one movement. The row follows the finger, and the action acts when the finger lets go past 96px. From there its colour is full. Below that, the row slides back. Only the distance counts, never the speed. A finger that went further up or down than sideways moves nothing, such as a thumb that scrolls in an arc.
 - When the phone takes the touch over halfway, such as for Android's Back, the row slides back and nothing happens.
 - A pinch on a row zooms the page. While the page is zoomed in, a finger pans it and rows don't move.
 

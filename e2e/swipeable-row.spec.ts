@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 test.skip(({ isMobile }) => !isMobile, "phone only")
 
@@ -10,13 +10,13 @@ const row = (page: Page) => page.getByRole("listitem").filter({ hasText: "Trip p
 
 // Real touch input through the Chrome DevTools Protocol. The finger stays down until
 // `end` lifts it or the system takes the touch over.
-async function drag(page: Page, dx: number) {
+async function drag(page: Page, dx: number, dy = 0) {
   const box = (await row(page).boundingBox())!
   const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 }
   const cdp = await page.context().newCDPSession(page)
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ ...from, id: 0 }] })
   for (let i = 1; i <= 10; i++)
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: from.x + (dx * i) / 10, y: from.y, id: 0 }] })
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: from.x + (dx * i) / 10, y: from.y + (dy * i) / 10, id: 0 }] })
   return {
     end: (type: "touchEnd" | "touchCancel") => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: [] }),
     // A second finger lands on the page below the list, and doesn't move.
@@ -33,6 +33,11 @@ async function touchTap(page: Page, point: { x: number; y: number }) {
   const cdp = await page.context().newCDPSession(page)
   await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] })
   await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+}
+
+const middle = async (target: Locator) => {
+  const { x, y, width, height } = (await target.boundingBox())!
+  return { x: x + width / 2, y: y + height / 2 }
 }
 
 const left = async (page: Page) => (await page.getByText("Trip photos", { exact: true }).boundingBox())!.x
@@ -68,6 +73,61 @@ for (const [what, dx, end] of [["let go too early", 80, "touchEnd"], ["taken ove
   })
 }
 
+// A thumb scrolling back up turns around a point near the bottom right corner, so it starts
+// sideways and ends downwards. Both arcs go further down than 96px sideways.
+for (const [from, to] of [[235, 200], [240, 205]] as const) {
+  test(`a scroll that curves from ${from} to ${to} degrees moves no message`, async ({ page }) => {
+    const start = await left(page)
+    const box = (await row(page).boundingBox())!
+    const cdp = await page.context().newCDPSession(page)
+    const at = (degrees: number) => {
+      const [turn, first] = [degrees, from].map((angle) => (angle * Math.PI) / 180)
+      return {
+        x: box.x + box.width / 2 + 330 * (Math.cos(turn) - Math.cos(first)),
+        y: box.y + box.height / 2 + 330 * (Math.sin(turn) - Math.sin(first)),
+      }
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [at(from)] })
+    let furthest = start
+    for (let degrees = from - 1; degrees >= to; degrees--) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [at(degrees)] })
+      furthest = Math.min(furthest, await left(page))
+    }
+    // The row did follow the finger at first.
+    expect(furthest).toBeLessThan(start - 20)
+    await expect.poll(() => left(page)).toBe(start)
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+    await expect(page.getByRole("status")).toBeEmpty()
+
+    // The next tap counts.
+    await touchTap(page, await middle(row(page).getByRole("button", { name: /^Archive/ })))
+    await expect(page.getByRole("status")).toContainText("Moved to Archive")
+  })
+}
+
+for (const [what, dx, dy] of [["further down than sideways", -110, 115], ["back near its place", -40, 0]] as const) {
+  test(`a mouse let go ${what}, without a last move, moves no message`, async ({ page }) => {
+    const start = await left(page)
+    const { x, y } = await middle(row(page))
+    const cdp = await page.context().newCDPSession(page)
+    const mouse = (type: "mousePressed" | "mouseMoved" | "mouseReleased", dx = 0, dy = 0) =>
+      cdp.send("Input.dispatchMouseEvent", { type, x: x + dx, y: y + dy, button: "left", buttons: 1, clickCount: 1 })
+    await mouse("mousePressed")
+    await mouse("mouseMoved", -50, 40)
+    await mouse("mouseMoved", -110, 105)
+    await expect.poll(() => left(page)).toBeLessThan(start - 96)
+    await mouse("mouseReleased", dx, dy)
+    await expect.poll(() => left(page)).toBe(start)
+    await expect(page.getByRole("status")).toBeEmpty()
+  })
+}
+
+test("a swipe that drifts down still acts", async ({ page }) => {
+  const finger = await drag(page, -150, 90)
+  await finger.end("touchEnd")
+  await expect(page.getByRole("status")).toContainText("Moved to Trash")
+})
+
 test("a row slides back once a second finger joins, and no other input brings the drag back", async ({ page }) => {
   const start = await left(page)
   const fingers = await drag(page, 150)
@@ -86,8 +146,7 @@ test("a row slides back once a second finger joins, and no other input brings th
 test("a tap on Undo right after a quick swipe counts", async ({ page }) => {
   const finger = await drag(page, 150)
   await finger.end("touchEnd")
-  const undo = (await page.getByRole("button", { name: "Undo" }).boundingBox())!
-  await touchTap(page, { x: undo.x + undo.width / 2, y: undo.y + undo.height / 2 })
+  await touchTap(page, await middle(page.getByRole("button", { name: "Undo" })))
   await expect(row(page)).toBeVisible()
 })
 

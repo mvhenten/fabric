@@ -66,7 +66,7 @@ export function SwipeableRow({
     // only stops that fling. So a drag cancels the browser's own handling of the touch.
     // React's touch listeners are passive and can't.
     const move = (event: TouchEvent) => {
-      if (mover.current !== null && dragged.current && event.cancelable) event.preventDefault()
+      if (dragged.current && event.cancelable) event.preventDefault()
     }
     window.addEventListener("pointerdown", down, true)
     element.addEventListener("touchmove", move, { passive: false })
@@ -85,14 +85,24 @@ export function SwipeableRow({
   }, [canLead, canTrail])
 
   const bind = useDrag(
-    ({ active, tap, event, movement: [mx] }) => {
-      if (tap || (event as PointerEvent).pointerId !== mover.current) return
+    ({ active, tap, event, initial: [x0, y0] }) => {
+      const { type, pointerId, clientX, clientY } = event as PointerEvent
+      if (tap || pointerId !== mover.current) return
+      // From the event itself: useDrag's own values stay at the last move on release.
+      const dx = clientX - x0
       dragged.current = true
-      const x = within(rest + mx)
+      // A thumb that scrolls draws an arc, which can start sideways. Once it went further up
+      // or down than sideways it is no swipe, and this touch can't move the row again.
+      if (Math.abs(clientY - y0) > Math.abs(dx)) {
+        mover.current = null
+        setDrag(null)
+        return
+      }
+      const x = within(rest + dx)
       setDrag(active ? x : null)
       // The browser or the phone takes some touches over, such as for a pinch or Android's
       // Back. They end in pointercancel: nobody let go.
-      if (event.type !== "pointerup") return
+      if (type !== "pointerup") return
       if (!actOnRelease) setRest(Math.abs(x) > ACTION_PX / 2 ? Math.sign(x) * ACTION_PX : 0)
       else if (Math.abs(x) >= RELEASE_PX) (x > 0 ? leading : trailing)?.onAct()
     },
