@@ -107,12 +107,33 @@ for (const [where, point] of [
     // The points of a touchEnd are the fingers that lift.
     await send("touchEnd", second)
     for (const dy of [100, 110, 120]) await send("touchMove", first(dy))
-    const before = await top(page)
+    // The sheet may still be catching up with the last move.
+    let before = 0
+    await expect.poll(async () => before - (before = await top(page))).toBe(0)
     await send("touchMove", first(200))
     await expect.poll(async () => Math.abs(before - 80 - (await top(page)))).toBeLessThan(2)
     await send("touchEnd", first(200))
     await expectOpen(page)
   })
+
+test("a second finger that moves on the bar after a flick doesn't undo it", async ({ page }) => {
+  await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
+  const { x, y } = await tabBarPoint(page)
+  const box = (await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: "Calendar" }).boundingBox())!
+  const cdp = await page.context().newCDPSession(page)
+  // The first finger keeps the lower identifier: Chromium sorts the touches by it.
+  let timestamp = Date.now() / 1000
+  const send = (type: "touchStart" | "touchMove" | "touchEnd", ...touchPoints: { x: number; y: number; id: number }[]) =>
+    cdp.send("Input.dispatchTouchEvent", { type, touchPoints, timestamp: (timestamp += 0.008) })
+  const first = (dy: number) => ({ x, y: y - dy, id: 1 })
+  const second = (dx: number) => ({ x: box.x + box.width / 2 + dx, y: box.y + box.height / 2, id: 2 })
+  await send("touchStart", first(0))
+  await send("touchStart", first(0), second(0))
+  for (const dy of [60, 120]) await send("touchMove", first(dy), second(0))
+  for (const dx of [5, 10, 15]) await send("touchMove", first(120), second(dx))
+  await send("touchEnd", first(120))
+  await expectOpen(page)
+})
 
 test("a tab opens the sheet with the keyboard, and a mouse click focuses it", async ({ page }) => {
   await page.addStyleTag({ content: "astro-dev-toolbar { display: none }" })
