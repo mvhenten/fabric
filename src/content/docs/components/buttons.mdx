@@ -18,3 +18,5 @@ Choose Delete project and type the project name. The delete button arms only whe
 ## Confirm in place
 
 `ConfirmAction` asks before a one-way action, in place of the button that starts it, with no overlay. It shows what will happen in one sentence. With `confirmText`, the user types that text, such as the item's name, to arm the confirm button (see [rule 13](/rules/ui-tenets/#13-delete-with-friction)). Focus starts on Cancel, or on the text field when there is one. Cancel or Escape brings the button back, with the focus on it. While the action runs, the confirm button shows a spinner. A refusal from the server shows under the buttons, and the confirm button stays there to try again.
+
+An app that has to open the question itself, or to know when it shows, passes `open` and `onOpenChange`. For example, it can first count what the action would delete. `onOpenChange` is called when the user opens or cancels the question. While `open` is set, the app decides whether the question shows, so it also closes it when the action is done.
