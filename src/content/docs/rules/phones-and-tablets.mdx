@@ -14,16 +14,16 @@ The details behind rule 7 of the [UI tenets](/rules/ui-tenets/).
 - Use full-screen pages for navigation and sheets for temporary controls. Open image sets in the [full-screen gallery](/components/gallery/).
 - A floating tab bar sits just above the bottom edge and holds the top-level sections, with a "More" tab for the rest.
 - Sheets come up from the bottom and follow the finger (see [Sheets](#sheets)).
-- Users swipe from the left edge to go back.
-- A page header, on the pages that have one (see [App shell](/components/app-shell/#page-header)), is one compact line, with no subtitle or large title block. The content starts right under it. The edge swipe and the back control take users back.
+- The screen's edges belong to the phone's own back gesture. An app adds no swipe of its own there, and always shows a back control.
+- A page header, on the pages that have one (see [App shell](/components/app-shell/#page-header)), is one compact line, with no subtitle or large title block. The content starts right under it. The back control takes users back.
 - The app's primary action, such as "New message", sits in the tab bar, not in the top bar or a page header.
 - A swipe on a row in a list acts on that row. It reveals one action on each side, such as Archive.
-- A swipe left or right on an open item moves to the next or previous item.
+- A swipe left or right on an open item moves to the next or previous item. The item follows the finger, with the next one coming in beside it. Letting go before 40% of the width puts it back, and a flick always counts. Content wider than the screen scrolls sideways first.
 - Users pull a list down from its top to refresh it.
 - The right-hand panel opens as a full-screen page.
 - A long press starts selection mode in lists and card grids. A Select button starts it too, so it works without touch.
 
-Try the gestures in the [email and calendar demo](/demos/email-calendar/) on a phone: swipe up on the tab bar for the folders, swipe a message row, long-press it, open a message and swipe to the next one, swipe from the left edge to go back, and pull the list down to refresh it.
+Try the gestures in the [email and calendar demo](/demos/email-calendar/) on a phone: swipe up on the tab bar for the folders, swipe a message row, long-press it, open a message and swipe to the next one, and pull the list down to refresh it.
 
 ## Sheets
 
