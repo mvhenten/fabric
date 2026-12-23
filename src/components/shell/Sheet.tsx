@@ -17,6 +17,7 @@ export function Sheet({
   open,
   onOpen,
   onClose,
+  onClosed,
   pull,
   actions,
   initialFocus,
@@ -27,6 +28,8 @@ export function Sheet({
   /** A swipe up on `pull` opens the sheet. */
   onOpen?: () => void
   onClose: () => void
+  /** The sheet has slid out, so a caller that mounts it per opening can unmount it. */
+  onClosed?: () => void
   /**
    * What a finger swipes up to open the sheet, such as the tab bar. It stays in its place
    * on the page. The sheet then keeps to 65% of the screen, within reach of the thumb.
@@ -70,6 +73,7 @@ export function Sheet({
       open={open && frame !== null}
       modal="trap-focus"
       onOpenChange={(next) => (next ? onOpen?.() : onClose())}
+      onOpenChangeComplete={(isOpen) => !isOpen && onClosed?.()}
     >
       {/* A swipe that starts on any button in `pull` must bring the sheet up. Base UI starts none
           over a button and has no option for it. It looks up what is under the finger as the
