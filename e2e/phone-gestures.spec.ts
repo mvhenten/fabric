@@ -107,6 +107,62 @@ test("a long press lets the finger drift", async ({ page }) => {
   await expect(page.getByText("1 selected")).toBeVisible()
 })
 
+test("a long press lets a hand shake", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const at = (dx: number) => ({ x: box.x + box.width / 2 + dx, y: box.y + box.height / 2 })
+  const send = await touchscreen(page)
+  await send("touchStart", at(0))
+  for (let i = 1; i <= 8; i++) {
+    await page.waitForTimeout(150)
+    await send("touchMove", at(i % 2 ? 14 : 0))
+  }
+  await send("touchEnd")
+  await expect(page.getByText("1 selected")).toBeVisible()
+})
+
+test("a finger put down while the mouse still holds its long press keeps the row selected", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await expect(page.getByText("1 selected")).toBeVisible()
+  const send = await touchscreen(page)
+  await send("touchStart", { x: 5, y: 5 })
+  await page.mouse.up()
+  // The click that ends the press comes after it, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByText("1 selected")).toBeVisible()
+  await send("touchEnd")
+})
+
+test("the mouse that moves over a row leaves a finger's long press alone", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const y = box.y + box.height / 2
+  await page.mouse.move(box.x + box.width / 2, y)
+  const send = await touchscreen(page)
+  await send("touchStart", { x: box.x + 40, y })
+  await page.mouse.move(box.x + box.width / 2 + 20, y)
+  await expect(page.getByText("1 selected")).toBeVisible()
+  await send("touchEnd")
+  // The click that ends the press comes after it, so let it land first.
+  await page.waitForTimeout(300)
+  await expect(page.getByText("1 selected")).toBeVisible()
+})
+
+test("a swipe that starts slowly selects nothing", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const send = await touchscreen(page)
+  const from = { x: box.x + box.width * 0.8, y: box.y + box.height / 2 }
+  await send("touchStart", from)
+  // About 1.2 seconds, and still under 36px after half a second.
+  for (let i = 1; i <= 20; i++) {
+    await page.waitForTimeout(60)
+    await send("touchMove", { x: from.x - 160 * (i / 20) ** 2, y: from.y })
+  }
+  await send("touchEnd")
+  await expect(archive(page)).toBeVisible()
+  await expect(page.getByText("1 selected")).toBeHidden()
+})
+
 for (const where of ["on an open message", "below a short one"] as const) {
   test(`the first tap right after a quick swipe ${where} counts`, async ({ page }) => {
     await rows(page).first().getByRole("button").click()
