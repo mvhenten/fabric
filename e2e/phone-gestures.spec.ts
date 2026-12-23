@@ -38,7 +38,7 @@ test("a swipe left on a row reveals its Archive action", async ({ page }) => {
 test("a row swiped open closes for good once selection starts", async ({ page }) => {
   const box = (await rows(page).first().boundingBox())!
   const next = (await rows(page).nth(1).boundingBox())!
-  const archive = page.getByRole("region", { name: "Messages" }).getByRole("button", { name: "Archive", exact: true })
+  const archive = page.getByRole("region", { name: "Messages" }).getByRole("listitem").getByRole("button", { name: "Archive", exact: true })
   await swipe(page, { x: box.x + box.width * 0.8, y: box.y + box.height / 2 }, -160)
   await expect(archive).toBeVisible()
   await touch(page, [{ x: next.x + next.width / 2, y: next.y + next.height / 2 }], 800)

@@ -1,7 +1,7 @@
 "use client"
 
 import { useDrag } from "@use-gesture/react"
-import { type ComponentType, type ReactNode, useRef, useState, useSyncExternalStore } from "react"
+import { type ComponentType, type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 import { isZoomed, subscribeToZoom } from "@/components/ui/use-swipe-navigation"
 import { cn } from "cn"
@@ -47,6 +47,19 @@ export function SwipeableRow({
   // A drag ends in a click on the row; that click must not open it.
   const dragged = useRef(false)
   const zoomed = useSyncExternalStore(subscribeToZoom, isZoomed, () => false)
+
+  // Chromium takes a row let go at speed for a fling, and the next tap within a second then
+  // only stops that fling. So a sideways drag cancels the browser's own handling, but never
+  // that of a second finger, which pinches. React's touch listeners are passive and can't.
+  const row = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const element = row.current!
+    const cancel = (event: TouchEvent) => {
+      if (dragged.current && event.touches.length === 1 && event.cancelable) event.preventDefault()
+    }
+    element.addEventListener("touchmove", cancel, { passive: false })
+    return () => element.removeEventListener("touchmove", cancel)
+  }, [])
 
   const bind = useDrag(
     ({ active, tap, event, movement: [mx], memo = offset }) => {
@@ -96,6 +109,7 @@ export function SwipeableRow({
       )}
       <div
         {...bind()}
+        ref={row}
         style={{ transform: `translateX(${offset}px)`, touchAction: zoomed ? "auto" : "pan-y pinch-zoom" }}
         className={cn(!dragging && "transition-transform duration-200 motion-reduce:transition-none")}
         onPointerDownCapture={() => {
