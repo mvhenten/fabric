@@ -1,8 +1,9 @@
 "use client"
 
 import { useDrag } from "@use-gesture/react"
-import { type ComponentType, type ReactNode, useRef, useState } from "react"
+import { type ComponentType, type ReactNode, useRef, useState, useSyncExternalStore } from "react"
 
+import { isZoomed, subscribeToZoom } from "@/components/ui/use-swipe-navigation"
 import { cn } from "cn"
 
 // How wide a revealed action is.
@@ -37,27 +38,27 @@ export function SwipeableRow({
   children: ReactNode
 }) {
   const [swiped, setSwiped] = useState(0)
-  // An action that goes away, such as in selection mode, closes the row over it.
   const reach = actOnRelease ? Infinity : ACTION_PX
   const within = (x: number) => Math.min(leading ? reach : 0, Math.max(trailing ? -reach : 0, x))
   const offset = within(swiped)
+  // An action that goes away, such as in selection mode, closes the row over it for good.
+  if (swiped !== offset) setSwiped(offset)
   const [dragging, setDragging] = useState(false)
   // A drag ends in a click on the row; that click must not open it.
   const dragged = useRef(false)
+  const zoomed = useSyncExternalStore(subscribeToZoom, isZoomed, () => false)
 
   const bind = useDrag(
     ({ active, tap, event, movement: [mx], memo = offset }) => {
-      if (tap) {
-        dragged.current = false
-        return memo
-      }
+      if (tap) return memo
       dragged.current = true
       const x = within(memo + mx)
       setDragging(active)
       if (actOnRelease) {
         setSwiped(active ? x : 0)
-        // The system takes some touches over halfway, such as for Android's Back. Nobody let go then.
-        if (!active && event.type !== "pointercancel" && Math.abs(x) >= RELEASE_PX) (x > 0 ? leading : trailing)?.onAct()
+        // A touch the browser or the phone takes over, such as for a pinch or Android's Back,
+        // ends in pointercancel. Nobody let go then.
+        if (event.type === "pointerup" && Math.abs(x) >= RELEASE_PX) (x > 0 ? leading : trailing)?.onAct()
         return memo
       }
       setSwiped(active ? x : Math.abs(x) > ACTION_PX / 2 ? Math.sign(x) * ACTION_PX : 0)
@@ -65,7 +66,7 @@ export function SwipeableRow({
     },
     // Without pointer capture, a tap still clicks the button under the finger. The arrow
     // keys belong to the list.
-    { axis: "x", filterTaps: true, pointer: { capture: false, keys: false } }
+    { axis: "x", filterTaps: true, enabled: !zoomed, pointer: { capture: false, keys: false } }
   )
 
   const action = offset > 0 ? leading : offset < 0 ? trailing : undefined
@@ -95,8 +96,11 @@ export function SwipeableRow({
       )}
       <div
         {...bind()}
-        style={{ transform: `translateX(${offset}px)`, touchAction: "pan-y" }}
+        style={{ transform: `translateX(${offset}px)`, touchAction: zoomed ? "auto" : "pan-y pinch-zoom" }}
         className={cn(!dragging && "transition-transform duration-200 motion-reduce:transition-none")}
+        onPointerDownCapture={() => {
+          dragged.current = false
+        }}
         onClickCapture={(event) => {
           if (!dragged.current && offset === 0) return
           dragged.current = false

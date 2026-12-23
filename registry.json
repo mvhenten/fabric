@@ -173,6 +173,9 @@
         "@use-gesture/react",
         "cn"
       ],
+      "registryDependencies": [
+        "https://fabric.technischepartij.nl/r/use-swipe-navigation.json"
+      ],
       "files": [
         {
           "path": "src/components/ui/swipeable-row.tsx",

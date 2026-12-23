@@ -52,3 +52,32 @@ for (const [what, dx, end] of [["let go too early", 80, "touchEnd"], ["taken ove
     await expect(page.getByRole("status")).toContainText("Moved to Archive")
   })
 }
+
+for (const [when, first] of [["with two fingers at once", 0], ["that starts halfway a swipe", -120]] as const) {
+  test(`a pinch ${when} zooms and moves no message, and neither does a pan after it`, async ({ page }) => {
+    const box = (await row(page).boundingBox())!
+    const y = box.y + box.height / 2
+    const x = box.x + box.width / 2
+    const cdp = await page.context().newCDPSession(page)
+    const send = (type: "touchStart" | "touchMove" | "touchEnd", ...xs: number[]) =>
+      cdp.send("Input.dispatchTouchEvent", { type, touchPoints: xs.map((x, id) => ({ x, y, id })) })
+    await send("touchStart", x)
+    for (let dx = 0; dx > first; dx -= 10) await send("touchMove", x + dx)
+    await send("touchStart", x + first, x + 20)
+    for (let apart = 0; apart <= 130; apart += 10) await send("touchMove", x + Math.max(first - apart, -180), x + 20 + apart)
+    await send("touchEnd")
+    await expect.poll(() => page.evaluate(() => window.visualViewport!.scale)).toBeGreaterThan(1.5)
+    await expect(page.getByRole("status")).toBeEmpty()
+
+    const panned = () => page.evaluate(() => window.visualViewport!.offsetLeft)
+    const before = await panned()
+    await send("touchStart", x + 100)
+    for (let dx = 100; dx >= -60; dx -= 10) await send("touchMove", x + dx)
+    await send("touchEnd")
+    await expect.poll(panned).toBeGreaterThan(before + 20)
+    await expect(page.getByRole("status")).toBeEmpty()
+
+    await row(page).getByRole("button", { name: /^Archive/ }).tap()
+    await expect(page.getByRole("status")).toContainText("Moved to Archive")
+  })
+}

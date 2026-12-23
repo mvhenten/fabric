@@ -35,6 +35,20 @@ test("a swipe left on a row reveals its Archive action", async ({ page }) => {
   await expect(page.getByRole("region", { name: "Messages" }).getByRole("button", { name: "Archive" })).toBeVisible()
 })
 
+test("a row swiped open closes for good once selection starts", async ({ page }) => {
+  const box = (await rows(page).first().boundingBox())!
+  const next = (await rows(page).nth(1).boundingBox())!
+  const archive = page.getByRole("region", { name: "Messages" }).getByRole("button", { name: "Archive", exact: true })
+  await swipe(page, { x: box.x + box.width * 0.8, y: box.y + box.height / 2 }, -160)
+  await expect(archive).toBeVisible()
+  await touch(page, [{ x: next.x + next.width / 2, y: next.y + next.height / 2 }], 800)
+  await expect(page.getByText("1 selected")).toBeVisible()
+  await expect(archive).toBeHidden()
+  await page.getByRole("button", { name: "Done" }).tap()
+  await expect(page.getByText("1 selected")).toBeHidden()
+  await expect(archive).toBeHidden()
+})
+
 test("a long press on a row starts selection", async ({ page }) => {
   const row = rows(page).first()
   const box = (await row.boundingBox())!
