@@ -314,6 +314,9 @@ export async function fetchMessage(id: string) {
   return message
 }
 
+// A calendar knows a colleague by first name only.
+export const mailFrom = (name: string) => messages.find((m) => m.from.name === name || m.from.name.startsWith(`${name} `))
+
 export async function fetchUnreadCounts() {
   await wait(120)
   return Object.fromEntries(FOLDERS.map((f) => [f.id, messages.filter((m) => m.folder === f.id && m.unread).length]))

@@ -23,7 +23,7 @@ import { navigate } from "../agent-sandbox-runtime/parts"
 import { Gallery } from "../gallery"
 import { describe, money } from "./bot"
 import { type Brief, type Facet, type Home, type HomeQuery, checks, fetchHomes, gallery, met, photoUrl, total, useVotes } from "./data"
-import { BudgetPill, Score, VoteButtons, drive } from "./parts"
+import { BudgetPill, Score, VoteButtons, drive, SiteLink } from "./parts"
 
 const FACETS: Array<{ facet: Facet; label: string }> = [
   { facet: "site", label: "Site" },
@@ -257,7 +257,9 @@ export function Homes({ params, brief, onPlan }: { params: URLSearchParams; brie
                             {home.name}
                           </button>
                         </TableCell>
-                        <TableCell>{home.site}</TableCell>
+                        <TableCell>
+                          <SiteLink site={home.site} />
+                        </TableCell>
                         <TableCell>{home.region}</TableCell>
                         <TableCell className="tabular-nums">{money(total(home, brief))}</TableCell>
                         <TableCell className="tabular-nums">{home.sleeps}</TableCell>

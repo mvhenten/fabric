@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 
 import { RightPanel } from "../right-hand-panel"
 import { PEOPLE, PRIORITIES, STAGES, type Task, formatDate } from "./data"
+import { PersonLink } from "./person-link"
 
 // One section of the panel: a title, an optional one-line description and its own edit button.
 // It opens read-only; in edit mode each field saves on its own.
@@ -120,9 +121,20 @@ function ScheduleFields({ task, onSave }: { task: Task; onSave: (patch: Partial<
 
 // The selected task in the right-hand panel. It opens read-only, with an
 // edit button per section.
-export function TaskPanel({ task, onSave, onClose }: { task: Task; onSave: (patch: Partial<Task>) => void; onClose: () => void }) {
+export function TaskPanel({
+  task,
+  view,
+  onSave,
+  onClose,
+}: {
+  task: Task
+  view: string
+  onSave: (patch: Partial<Task>) => void
+  onClose: () => void
+}) {
+  const assignee = <PersonLink name={task.assignee} view={view} />
   return (
-    <RightPanel title={task.title} description={`${task.stage} · ${task.assignee}`} onClose={onClose}>
+    <RightPanel title={task.title} description={<>{task.stage} · {assignee}</>} onClose={onClose}>
       <Section
         key={`about-${task.id}`}
         title="About"
@@ -156,7 +168,7 @@ export function TaskPanel({ task, onSave, onClose }: { task: Task; onSave: (patc
           <>
             <Row name="Stage">{task.stage}</Row>
             <Row name="Priority">{task.priority}</Row>
-            <Row name="Assignee">{task.assignee}</Row>
+            <Row name="Assignee">{assignee}</Row>
           </>
         }
         edit={

@@ -7,6 +7,7 @@ import { CopyLabel } from "@/components/ui/copy-value"
 import { Input } from "@/components/ui/input"
 import { cn } from "cn"
 
+import { ItemLink } from "../item-link"
 import { Section, navigate } from "../agent-sandbox-runtime/parts"
 import { listAnd, money } from "./bot"
 import { type Brief, HOMES, MEMBERS, YOU, found, photoUrl, score, total, useVotes } from "./data"
@@ -89,8 +90,8 @@ export function Group({ brief, selected }: { brief: Brief; selected: string | nu
                     <AvatarFallback>{member.name[0]}</AvatarFallback>
                   </Avatar>
                   <span className="w-12">{member.name}</span>
-                  <span className={cn("min-w-0 truncate", favourite ? "text-muted-foreground" : "text-faint")}>
-                    {favourite ? favourite.name : "No favourite yet"}
+                  <span className={cn("min-w-0 truncate", !favourite && "text-faint")}>
+                    {favourite ? <ItemLink href={`?section=group&home=${favourite.id}`}>{favourite.name}</ItemLink> : "No favourite yet"}
                   </span>
                 </li>
               )

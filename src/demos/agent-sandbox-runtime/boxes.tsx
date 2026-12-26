@@ -28,6 +28,7 @@ import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/compon
 import { cn } from "cn"
 
 import { type Box, type BoxFacet, type BoxQuery, fetchBoxes } from "./data"
+import { BoxesLink, HostLink } from "./links"
 import { StatePill, ago, navigate, number } from "./parts"
 
 const features = tableFeatures({ columnVisibilityFeature, rowSortingFeature, rowPaginationFeature })
@@ -36,10 +37,10 @@ const columns: ColumnDef<typeof features, Box>[] = [
   { accessorKey: "id", header: "Box", cell: (info) => <span className="font-mono text-xs">{info.getValue() as string}</span> },
   { accessorKey: "session", header: "Session" },
   { accessorKey: "state", header: "State", cell: (info) => <StatePill state={info.getValue() as Box["state"]} /> },
-  { accessorKey: "repo", header: "Repository" },
-  { accessorKey: "persona", header: "Persona" },
+  { accessorKey: "repo", header: "Repository", cell: (info) => <BoxesLink of={info.row.original.repo} /> },
+  { accessorKey: "persona", header: "Persona", cell: (info) => <BoxesLink of={info.row.original.persona} /> },
   { accessorKey: "harness", header: "Harness" },
-  { accessorKey: "host", header: "Host" },
+  { accessorKey: "host", header: "Host", cell: (info) => <HostLink id={info.row.original.host} /> },
   {
     accessorKey: "memoryUsed",
     header: "Memory",

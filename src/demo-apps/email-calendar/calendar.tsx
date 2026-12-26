@@ -1,5 +1,5 @@
 import { CalendarDaysIcon } from "lucide-react"
-import type { Dispatch, SetStateAction } from "react"
+import { type Dispatch, Fragment, type SetStateAction } from "react"
 
 import { EventCalendar } from "@/components/reui/event-calendar/event-calendar"
 import { EventCalendarContent } from "@/components/reui/event-calendar/event-calendar-content"
@@ -10,6 +10,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 
 import { PanelSection, RightPanel } from "../../demos/right-hand-panel"
 import { CALENDARS, type CalendarId, type EventData } from "./data"
+import { PersonLink } from "./person-link"
 import type { useUrlState } from "./url-state"
 
 type Events = CalendarEvent<EventData>[]
@@ -123,7 +124,15 @@ function EventPanel({
           <h3 className="font-label">People</h3>
           <p className="text-xs text-faint">Who is invited besides you.</p>
         </div>
-        <p className="text-sm">{data.people.length ? data.people.join(", ") : "Only you."}</p>
+        <p className="text-sm">
+          {data.people.length === 0 && "Only you."}
+          {data.people.map((name, i) => (
+            <Fragment key={name}>
+              {i > 0 && ", "}
+              <PersonLink name={name} />
+            </Fragment>
+          ))}
+        </p>
       </section>
     </RightPanel>
   )

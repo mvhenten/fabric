@@ -5,24 +5,27 @@ import { cn } from "cn"
 
 import { RightPanel } from "../right-hand-panel"
 import type { Task } from "./data"
+import { PersonLink } from "./person-link"
 
-type Note = { id: string; day: string; type: string; text: string; taskIds: string[] }
+type Note = { id: string; day: string; type: string; who?: string; text: string; taskIds: string[] }
 
 // Notifications group by day, then by type. Repeats merge into one card that names
 // how many tasks it covers.
 const NOTES: Note[] = [
-  { id: "n1", day: "Today", type: "Mentions", text: "Chen Wei mentioned you on Design the home page.", taskIds: ["task-6"] },
-  { id: "n2", day: "Today", type: "Moves", text: "Bram de Vries moved 2 tasks to Review.", taskIds: ["task-5", "task-9"] },
+  { id: "n1", day: "Today", type: "Mentions", who: "Chen Wei", text: "mentioned you on Design the home page.", taskIds: ["task-6"] },
+  { id: "n2", day: "Today", type: "Moves", who: "Bram de Vries", text: "moved 2 tasks to Review.", taskIds: ["task-5", "task-9"] },
   { id: "n3", day: "Yesterday", type: "Due soon", text: "Crop the hero images is due in 4 days.", taskIds: ["task-11"] },
-  { id: "n4", day: "Yesterday", type: "Comments", text: "Dana Kowalski replied on Write the home page copy.", taskIds: ["task-10"] },
+  { id: "n4", day: "Yesterday", type: "Comments", who: "Dana Kowalski", text: "replied on Write the home page copy.", taskIds: ["task-10"] },
 ]
 
 export function NotificationsPanel({
   tasks,
+  view,
   onOpen,
   onClose,
 }: {
   tasks: Task[]
+  view: string
   onOpen: (id: string) => void
   onClose: () => void
 }) {
@@ -51,7 +54,9 @@ export function NotificationsPanel({
                       key={note.id}
                       className={cn("grid gap-2 rounded-lg border bg-card p-3 text-sm shadow-soft", read.has(note.id) && "opacity-60")}
                     >
-                      <p>{note.text}</p>
+                      <p>
+                        {note.who && <PersonLink name={note.who} view={view} />} {note.text}
+                      </p>
                       <div className="flex flex-wrap gap-2">
                         {note.taskIds
                           .map((id) => tasks.find((task) => task.id === id))

@@ -114,6 +114,18 @@ export default function TaskBoardApp() {
   const [collapsed, setCollapsed] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(() => window.matchMedia("(min-width: 72rem)").matches)
 
+  // A followed link and Back both change the address, and the app shows what it holds.
+  useEffect(() => {
+    const move = () => {
+      const next = readUrl()
+      setView(next.view)
+      setQuery(next.query)
+      setPanel(next.task ? { kind: "task", id: next.task } : null)
+    }
+    window.addEventListener("popstate", move)
+    return () => window.removeEventListener("popstate", move)
+  }, [])
+
   const selectedId = panel?.kind === "task" ? panel.id : null
   const selected = tasks.find((task) => task.id === selectedId)
   useEffect(() => writeUrl(view, query, selected ? selected.id : null), [view, query, selected])
@@ -356,9 +368,9 @@ export default function TaskBoardApp() {
         />
 
         {/* Only one right-hand panel is open at a time. */}
-        {selected && <TaskPanel key={selected.id} task={selected} onSave={save} onClose={() => setPanel(null)} />}
+        {selected && <TaskPanel key={selected.id} task={selected} view={view} onSave={save} onClose={() => setPanel(null)} />}
         {panel?.kind === "notifications" && (
-          <NotificationsPanel tasks={tasks} onOpen={open} onClose={() => setPanel(null)} />
+          <NotificationsPanel tasks={tasks} view={view} onOpen={open} onClose={() => setPanel(null)} />
         )}
         {creating && <NewTaskWizard onCreate={create} onExit={() => setCreating(false)} />}
       </div>

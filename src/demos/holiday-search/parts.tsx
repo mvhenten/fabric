@@ -3,6 +3,7 @@ import { CircleCheckIcon, CircleHelpIcon, CircleXIcon, StarIcon, ThumbsDownIcon,
 import { Button } from "@/components/ui/button"
 import { cn } from "cn"
 
+import { ItemLink } from "../item-link"
 import { type Brief, type Home, YOU, score, star, total, useVotes, vote } from "./data"
 import { money } from "./bot"
 
@@ -78,5 +79,10 @@ export function BudgetPill({ home, brief }: { home: Home; brief: Brief }) {
     </span>
   )
 }
+
+// A listing site has no page here, so it links to its homes.
+export const SiteLink = ({ site }: { site: string }) => (
+  <ItemLink href={`?${new URLSearchParams({ section: "homes", site })}`}>{site}</ItemLink>
+)
 
 export const drive = (minutes: number) => `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}`
