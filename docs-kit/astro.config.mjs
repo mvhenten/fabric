@@ -10,6 +10,8 @@ export default defineConfig({
     starlight({
       title: "Kettle",
       customCss: ["./src/styles/global.css"],
+      // Code blocks take the scroll bars in tokens.css.
+      expressiveCode: { useThemedScrollbars: false },
       components: {
         Header: "./src/components/shell/Header.astro",
         MobileMenuFooter: "./src/components/shell/MobileMenuFooter.astro",

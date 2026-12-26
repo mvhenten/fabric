@@ -100,15 +100,6 @@ h1#_top {
   font-weight: 400;
 }
 
-/* Code blocks bring their own scroll bar colours; they take Fabric's instead. */
-:root .expressive-code pre::-webkit-scrollbar-thumb {
-  border-width: 2px;
-  background-color: var(--color-scrollbar);
-}
-:root .expressive-code pre::-webkit-scrollbar-thumb:hover {
-  background-color: var(--fabric-dim);
-}
-
 /* The app shell. The page's section list sits left of the content, so there is no
    mobile table of contents bar to make room for (see No decorative separators). */
 :root {
