@@ -1,6 +1,7 @@
 import { ArrowLeftIcon, CircleIcon, CircleAlertIcon, CircleDotIcon, CirclePauseIcon, CircleStopIcon, MessageCircleQuestionIcon, CircleCheckIcon } from "lucide-react"
 import { type ReactNode, createContext, useContext } from "react"
 
+import { ThreeColumn } from "@/components/shell/ThreeColumn"
 import { Button } from "@/components/ui/button"
 import { cn } from "cn"
 
@@ -65,40 +66,43 @@ export function StateLabel({ state, className }: { state: string; className?: st
   )
 }
 
-// The list and the selected item side by side (Three-column layout). On a narrow
-// screen the list shows alone, and the item opens as its own page with a way back.
-export function ThreeColumn({
+// A section's list beside its selected item. Alone on a phone, the item has a way back.
+export function ListAndItem({
+  title,
+  name,
   list,
   item,
-  selected,
-  back,
+  empty,
   onBack,
 }: {
+  title: string
+  name: string
   list: ReactNode
-  item: ReactNode
-  selected: boolean
-  back: string
+  item: ReactNode | null
+  empty: ReactNode
   onBack: () => void
 }) {
   return (
-    <div className="flex h-full min-h-0">
-      <section
-        className={cn(
-          "min-h-0 w-full flex-col gap-3 overflow-y-auto px-4 pt-2 pb-24 @md:pt-5 @3xl:flex @3xl:w-80 @3xl:shrink-0 @3xl:pb-6 @md:px-6",
-          selected ? "hidden" : "flex"
-        )}
-      >
-        {list}
-      </section>
-      <section className={cn("min-h-0 min-w-0 flex-1 flex-col @3xl:flex", selected ? "flex" : "hidden")}>
-        <div className="px-4 pt-3 @3xl:hidden">
-          <Button variant="ghost" size="sm" onClick={onBack}>
-            <ArrowLeftIcon /> {back}
-          </Button>
-        </div>
-        {item}
-      </section>
-    </div>
+    <ThreeColumn
+      listTitle={title}
+      name={name}
+      defaultListWidth={320}
+      minListWidth={240}
+      list={<div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2 pb-24 desktop:pb-6">{list}</div>}
+      item={
+        item && (
+          <div className="flex h-full min-h-0 flex-col">
+            <div className="px-4 pt-3 desktop:hidden">
+              <Button variant="ghost" size="sm" onClick={onBack}>
+                <ArrowLeftIcon /> {title}
+              </Button>
+            </div>
+            {item}
+          </div>
+        )
+      }
+      empty={<div className="flex h-full">{empty}</div>}
+    />
   )
 }
 

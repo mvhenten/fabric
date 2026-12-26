@@ -39,7 +39,9 @@ const app = `${Astro.url.pathname.replace(/\/?$/, "/")}app/`;
     height: calc(100dvh - 12rem);
     min-height: 32rem;
     margin-top: 1rem;
-    border: 1px solid var(--fabric-line);
+    /* Outside the box, so the app gets the full 1024px that its desktop layout needs. */
+    border: 0;
+    outline: 1px solid var(--fabric-line);
     border-radius: 15px;
   }
 </style>
