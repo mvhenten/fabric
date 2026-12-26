@@ -29,14 +29,18 @@ type Resize = {
 export function resizable(handle: HTMLElement, { name, edge, min, max, width, apply }: Resize): () => void {
   const sign = edge === "end" ? 1 : -1;
   const clamp = (w: number) => Math.round(Math.min(Math.max(w, min), Math.max(min, max())));
+  const announce = (w: number) => {
+    handle.setAttribute("aria-valuemax", String(clamp(Infinity)));
+    handle.setAttribute("aria-valuenow", String(w));
+  };
   const set = (w: number) => {
     apply(w);
-    handle.setAttribute("aria-valuenow", String(w));
+    announce(w);
   };
   const save = () => localStorage.setItem(`fabric-${name}-width`, String(clamp(width())));
 
   handle.setAttribute("aria-valuemin", String(min));
-  handle.setAttribute("aria-valuenow", String(Math.round(width())));
+  announce(Math.round(width()));
 
   let release = () => {};
   const down = (event: PointerEvent) => {
