@@ -22,13 +22,14 @@ import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/compon
 import { cn } from "cn"
 
 import { PAGE_SIZE, type Task, type TaskQuery, formatDate } from "./data"
+import { PersonLink } from "./person-link"
 
 const features = tableFeatures({ columnVisibilityFeature, rowSortingFeature })
 
 const columns: ColumnDef<typeof features, Task>[] = [
   { accessorKey: "title", header: "Task" },
   { accessorKey: "stage", header: "Stage" },
-  { accessorKey: "assignee", header: "Assignee" },
+  { accessorKey: "assignee", header: "Assignee", cell: (info) => <PersonLink name={info.row.original.assignee} view="list" /> },
   { accessorKey: "priority", header: "Priority" },
   { accessorKey: "start", header: "Start", cell: (info) => formatDate(info.getValue() as Date) },
   { accessorKey: "due", header: "Due", cell: (info) => formatDate(info.getValue() as Date) },

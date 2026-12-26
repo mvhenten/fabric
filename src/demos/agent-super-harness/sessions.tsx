@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { cn } from "cn"
 
 import { PanelSection } from "../right-hand-panel"
+import { CrewLink, PersonaLink, RepositoryLink, SessionLink } from "./links"
 import { type Session, type SessionState, ago, money, number } from "./data"
 import { Facts, ListRow, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
 
@@ -145,9 +146,9 @@ function SessionView({ session }: { session: Session }) {
         </PageHeader>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
           <StateLabel state={session.state} />
-          <span>{session.repo}</span>
+          <RepositoryLink repo={session.repo} />
           <span className="font-mono text-xs">{session.branch}</span>
-          <span>{session.persona} on {session.model}</span>
+          <span><PersonaLink persona={session.persona} /> on {session.model}</span>
         </p>
         {session.state === "Failed" && failureShown && (
           <Alert variant="destructive">
@@ -177,6 +178,8 @@ function SessionView({ session }: { session: Session }) {
 }
 
 function Transcript({ session }: { session: Session }) {
+  const { crews } = useHarness()
+  const crew = crews.find((c) => c.id === session.crew)
   return (
     <MessageScrollerProvider autoScroll>
       <MessageScroller className="min-h-0 flex-1">
@@ -187,7 +190,8 @@ function Transcript({ session }: { session: Session }) {
                 <Message align={line.from === "you" ? "end" : "start"}>
                   <MessageContent>
                     <MessageHeader className="gap-2">
-                      {SPEAKER[line.from]} <span className="font-normal text-faint">{ago(line.ago)}</span>
+                      {line.from === "foreman" && crew ? <SessionLink id={crew.foreman}>Foreman</SessionLink> : SPEAKER[line.from]}{" "}
+                      <span className="font-normal text-faint">{ago(line.ago)}</span>
                     </MessageHeader>
                     <Bubble variant={line.from === "you" ? "default" : line.from === "tool" ? "outline" : line.from === "foreman" ? "tinted" : "muted"}>
                       <BubbleContent className={cn(line.from === "tool" && "font-mono text-xs whitespace-pre-wrap")}>{line.text}</BubbleContent>
@@ -278,7 +282,7 @@ function Composer({ session }: { session: Session }) {
 // The right-hand panel for one session: read-only first, an edit button per section,
 // and the actions that act on the session.
 export function SessionPanel({ session }: { session: Session }) {
-  const { crews, setSessions, setLink, openPanel, go } = useHarness()
+  const { crews, setSessions, setLink, openPanel } = useHarness()
   const update = useUpdate(session.id)
   const crew = crews.find((c) => c.id === session.crew)
   const [confirm, setConfirm] = useState("")
@@ -329,16 +333,10 @@ export function SessionPanel({ session }: { session: Session }) {
       <ReadSection title="Where it works" description="The repository, branch and crew of this session.">
         <Facts
           facts={{
-            Repository: session.repo,
+            Repository: <RepositoryLink repo={session.repo} />,
             Branch: <span className="font-mono text-xs">{session.branch}</span>,
-            Persona: session.persona,
-            Crew: crew ? (
-              <Button variant="link" size="sm" className="h-auto p-0" onClick={() => go("crews", { crew: crew.id })}>
-                {crew.name}
-              </Button>
-            ) : (
-              "None"
-            ),
+            Persona: <PersonaLink persona={session.persona} />,
+            Crew: crew ? <CrewLink crew={crew} /> : "None",
           }}
         />
       </ReadSection>

@@ -22,7 +22,7 @@ export function RightPanel({
   children,
 }: {
   title: string
-  description?: string
+  description?: ReactNode
   width?: "third" | "two-thirds"
   collapsible?: boolean
   onClose: () => void

@@ -26,6 +26,7 @@ import {
   setBoxState,
   takeSnapshot,
 } from "./data"
+import { BoxesLink, HostLink } from "./links"
 import { Facts, Section, StatePill, ago, clock, dateTime, navigate, number, percent } from "./parts"
 
 const TABS = ["overview", "snapshots", "logs"] as const
@@ -41,7 +42,7 @@ export function BoxPanel({ id, tab, onClose }: { id: string; tab: string | null;
   return (
     <RightPanel
       title={data?.session ?? id}
-      description={data ? `${data.id} · ${data.repo}` : undefined}
+      description={data && <>{data.id} · <BoxesLink of={data.repo} /></>}
       width="two-thirds"
       onClose={onClose}
     >
@@ -84,7 +85,7 @@ export function BoxPanel({ id, tab, onClose }: { id: string; tab: string | null;
 // Why a box can't take an action right now, or null when it can.
 function blocked(box: Box) {
   const host = HOSTS.find((h) => h.id === box.host)!
-  if (host.state === "Unreachable") return `${host.id} is not answering, so this box can't take commands.`
+  if (host.state === "Unreachable") return <><HostLink id={host.id} /> is not answering, so this box can't take commands.</>
   if (box.state === "Starting") return "The box is still starting."
   return null
 }
@@ -127,8 +128,8 @@ function Overview({ box, onDestroyed }: { box: Box; onDestroyed: () => void }) {
           items={[
             ["State", <StatePill key="s" state={box.state} />],
             ["Task", box.session],
-            ["Repository", box.repo],
-            ["Persona", box.persona],
+            ["Repository", <BoxesLink key="r" of={box.repo} />],
+            ["Persona", <BoxesLink key="p" of={box.persona} />],
             ["Harness", `${box.harness}, ${box.model}`],
             ["Turns", number(box.turns)],
           ]}
@@ -143,17 +144,7 @@ function Overview({ box, onDestroyed }: { box: Box; onDestroyed: () => void }) {
           items={[
             ["CPUs", `${box.cpus} vCPU`],
             ["Disk", `${box.diskGb} GB`],
-            [
-              "Host",
-              <button
-                key="h"
-                type="button"
-                className="text-link hover:underline"
-                onClick={() => navigate({ section: "hosts", host: box.host }, true, true)}
-              >
-                {box.host}
-              </button>,
-            ],
+            ["Host", <HostLink key="h" id={box.host} />],
           ]}
         />
       </Section>

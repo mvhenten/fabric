@@ -16,6 +16,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { Progress } from "@/components/ui/progress"
 
 import { PanelSection } from "../right-hand-panel"
+import { CrewLink, RepositoryLink } from "./links"
 import type { Crew, Task, TaskStatus } from "./data"
 import { Facts, ListRow, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
 
@@ -145,7 +146,7 @@ export function CrewPanel({ crew }: { crew: Crew }) {
         <Facts
           facts={{
             State: <StateLabel state={crew.state} />,
-            Repository: crew.repo,
+            Repository: <RepositoryLink repo={crew.repo} />,
             Ends: crew.expires,
             Progress: `${done} of ${total} tasks done`,
           }}
@@ -206,7 +207,7 @@ export function TaskPanel({ crew, task }: { crew: Crew; task: Task }) {
         }
       />
       <ReadSection title="Progress">
-        <Facts facts={{ Column: <StateLabel state={column} />, "Pull request": task.pr ? `#${task.pr}` : "Not yet", Crew: crew.name }} />
+        <Facts facts={{ Column: <StateLabel state={column} />, "Pull request": task.pr ? `#${task.pr}` : "Not yet", Crew: <CrewLink crew={crew} /> }} />
       </ReadSection>
       <ReadSection title="Actions" description="Open the session that works on this task.">
         <Button

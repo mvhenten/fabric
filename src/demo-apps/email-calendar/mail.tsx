@@ -19,7 +19,7 @@ import {
   Trash2Icon,
   XIcon,
 } from "lucide-react"
-import { useState } from "react"
+import { Fragment, useState } from "react"
 
 import type { CalendarEvent } from "@/components/reui/event-calendar/event-calendar-types"
 import { ThreeColumn } from "@/components/shell/ThreeColumn"
@@ -55,6 +55,7 @@ import {
   sendMessage,
   updateMessage,
 } from "./data"
+import { PersonLink } from "./person-link"
 import type { useUrlState } from "./url-state"
 
 type UrlState = ReturnType<typeof useUrlState>
@@ -566,9 +567,17 @@ function OpenMessage({ id, navigate, events, onCompose }: OpenMessageProps) {
           <Avatar><AvatarFallback>{initials(m.from.name)}</AvatarFallback></Avatar>
           <div className="min-w-0 flex-1 text-sm">
             <p className="font-medium">
-              {m.from.name} <span className="font-normal text-muted-foreground">&lt;{m.from.email}&gt;</span>
+              <PersonLink name={m.from.name} /> <span className="font-normal text-muted-foreground">&lt;{m.from.email}&gt;</span>
             </p>
-            <p className="text-muted-foreground">To {m.to.map((p) => p.name).join(", ")}</p>
+            <p className="text-muted-foreground">
+              To{" "}
+              {m.to.map((p, i) => (
+                <Fragment key={p.email}>
+                  {i > 0 && ", "}
+                  <PersonLink name={p.name} />
+                </Fragment>
+              ))}
+            </p>
           </div>
           <time className="hidden shrink-0 text-xs text-faint sm:block" dateTime={m.received.toISOString()}>{longDate(m.received)}</time>
         </div>

@@ -31,9 +31,11 @@ import { cn } from "cn"
 
 import { RightPanel } from "../right-hand-panel"
 import { CrewPanel, CrewsSection, TaskPanel } from "./crews"
-import { CREWS, type Crew, SESSIONS, type Session, TURNS } from "./data"
+import { CREWS, type Crew, PERSONAS, SESSIONS, type Session, TURNS } from "./data"
+import { CrewLink, RepositoryLink } from "./links"
 import { OverviewSection } from "./overview"
 import { HarnessContext, type Panel, type Section, useHarness } from "./parts"
+import { PersonaPanel } from "./personas"
 import { SessionPanel, SessionsSection } from "./sessions"
 import { TurnPanel, TurnsSection } from "./turns"
 
@@ -48,16 +50,25 @@ const client = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false } },
 })
 
-// The link holds what the user sees. Open panels never go in it.
-function useLink() {
+// The link holds what the user sees, the selected persona included. Other open panels never go in it.
+function useLink(onMove: () => void) {
   const [link, setLinkState] = useState(() => new URLSearchParams(window.location.search))
-  const setLink = (patch: Record<string, string | null>) => {
-    const next = new URLSearchParams(link)
+  // A followed link and Back both change the address; the panel over the old page closes.
+  useEffect(() => {
+    const move = () => {
+      setLinkState(new URLSearchParams(window.location.search))
+      onMove()
+    }
+    window.addEventListener("popstate", move)
+    return () => window.removeEventListener("popstate", move)
+  }, [])
+  const setLink = (patch: Record<string, string | null>, push = false) => {
+    const next = new URLSearchParams(window.location.search)
     for (const [key, value] of Object.entries(patch)) {
       if (value === null || value === "") next.delete(key)
       else next.set(key, value)
     }
-    window.history.replaceState(null, "", next.size ? `?${next}` : window.location.pathname)
+    window.history[push ? "pushState" : "replaceState"](null, "", next.size ? `?${next}` : window.location.pathname)
     setLinkState(next)
   }
   return [link, setLink] as const
@@ -85,13 +96,19 @@ function useLiveTranscripts(setSessions: (update: (all: Session[]) => Session[])
 export default function AgentSuperHarness() {
   const [sessions, setSessions] = useState<Session[]>(SESSIONS)
   const [crews, setCrews] = useState<Crew[]>(CREWS)
-  const [link, setLink] = useLink()
-  const [panel, openPanel] = useState<Panel | null>(null)
+  const [panel, setPanel] = useState<Panel | null>(null)
+  const [link, setLink] = useLink(() => setPanel(null))
   const [collapsed, setCollapsed] = useState(false)
   const [read, setRead] = useState<Set<string>>(new Set())
   useLiveTranscripts(setSessions)
   const section = (link.get("section") as Section | null) ?? "sessions"
-  const go = (next: Section, patch: Record<string, string | null> = {}) => setLink({ section: next === "sessions" ? null : next, ...patch })
+  const go = (next: Section, patch: Record<string, string | null> = {}) => setLink({ section: next === "sessions" ? null : next, persona: null, ...patch })
+  // Only one panel is open at a time, so another panel takes the persona's place.
+  const openPanel = (next: Panel | null) => {
+    setPanel(next)
+    if (next) setLink({ persona: null })
+  }
+  const persona = Object.keys(PERSONAS).find((name) => name === link.get("persona")) as keyof typeof PERSONAS | undefined
   const notices = noticesFor(sessions)
   const unread = notices.filter((n) => !read.has(n.id)).length
   const harness = { sessions, setSessions, crews, setCrews, link, setLink, go, panel, openPanel }
@@ -193,6 +210,11 @@ export default function AgentSuperHarness() {
               tabs={SECTIONS.map((item) => ({ ...item, current: item.id === section, onClick: () => go(item.id) }))}
             />
             {panel && <OpenPanel panel={panel} notices={notices} read={read} setRead={setRead} />}
+            {persona && (
+              <RightPanel title={persona} description="Persona" onClose={() => setLink({ persona: null }, true)}>
+                <PersonaPanel persona={persona} />
+              </RightPanel>
+            )}
           </div>
         </TooltipProvider>
       </HarnessContext.Provider>
@@ -267,7 +289,7 @@ function OpenPanel({
     const session = sessions.find((s) => s.id === panel.id)
     if (session === undefined) return null
     return (
-      <RightPanel title={session.title} description={`${session.repo} · ${session.id}`} onClose={close}>
+      <RightPanel title={session.title} description={<><RepositoryLink repo={session.repo} /> · {session.id}</>} onClose={close}>
         <SessionPanel key={session.id} session={session} />
       </RightPanel>
     )
@@ -282,14 +304,14 @@ function OpenPanel({
   if (crew === undefined) return null
   if (panel.kind === "crew")
     return (
-      <RightPanel title={crew.name} description={crew.repo} onClose={close}>
+      <RightPanel title={crew.name} description={<RepositoryLink repo={crew.repo} />} onClose={close}>
         <CrewPanel crew={crew} />
       </RightPanel>
     )
   const task = [...crew.tasks.Open, ...crew.tasks.Blocked, ...crew.tasks.Done].find((t) => t.id === panel.task)
   if (task === undefined) return null
   return (
-    <RightPanel title={task.title} description={crew.name} onClose={close}>
+    <RightPanel title={task.title} description={<CrewLink crew={crew} />} onClose={close}>
       <TaskPanel crew={crew} task={task} />
     </RightPanel>
   )

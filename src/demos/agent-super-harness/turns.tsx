@@ -26,6 +26,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 
 import { type Turn, ago, fetchTurns, money, number } from "./data"
+import { SessionLink } from "./links"
 import { Facts, ReadSection, StateLabel, useHarness } from "./parts"
 
 const features = tableFeatures({ columnVisibilityFeature, rowSortingFeature, rowPaginationFeature })
@@ -34,7 +35,11 @@ const PAGE_SIZE = 12
 const columns: ColumnDef<typeof features, Turn>[] = [
   { accessorKey: "id", header: "Turn", cell: (info) => <span className="font-mono text-xs">#{info.getValue() as number}</span> },
   { accessorKey: "prompt", header: "Prompt" },
-  { accessorKey: "sessionTitle", header: "Session" },
+  {
+    accessorKey: "sessionTitle",
+    header: "Session",
+    cell: (info) => <SessionLink id={info.row.original.session}>{info.row.original.sessionTitle}</SessionLink>,
+  },
   { accessorKey: "state", header: "State", cell: (info) => <StateLabel state={info.getValue() as string} /> },
   { accessorKey: "model", header: "Model" },
   { accessorKey: "started", header: "Started", cell: (info) => ago(info.getValue() as number) },

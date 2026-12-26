@@ -10,7 +10,7 @@ export type Session = {
   title: string
   repo: string
   branch: string
-  persona: string
+  persona: keyof typeof PERSONAS
   model: string
   box: string
   state: SessionState
@@ -37,6 +37,15 @@ export type Crew = {
   state: "Running" | "Paused" | "Done"
   expires: string
   tasks: Record<TaskStatus, Task[]>
+}
+
+// The personas a session can run as, and what each one does.
+export const PERSONAS = {
+  Builder: "Takes one task, changes the code, runs the tests and opens one pull request.",
+  Reviewer: "Reads a pull request against the task and the design rules, and posts one review.",
+  Foreman: "Splits a goal into tasks, starts a session for each one and follows them until they merge.",
+  Writer: "Writes and updates documentation in plain steps.",
+  Investigator: "Finds the cause of a problem and reports it. Changes nothing.",
 }
 
 export const MODELS = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]

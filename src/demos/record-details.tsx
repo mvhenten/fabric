@@ -20,6 +20,14 @@ export default function RecordDetailsSample() {
         <DescriptionList
           items={[
             { label: "Started by", value: "A merge to main" },
+            {
+              label: "Host",
+              value: (
+                <a className="text-link hover:underline" href="/demos/agent-sandbox-runtime/app/?section=hosts&host=ams-metal-01">
+                  ams-metal-01
+                </a>
+              ),
+            },
             { label: "Started", value: "22 Dec, 09:41" },
             { label: "Commit", value: <span className="font-mono text-[13px]">main @ 3f9a1c2</span> },
             { label: "Branch", value: <span className="font-mono text-[13px]">release/2026-12-very-long-branch-name-that-wraps</span> },

@@ -1,6 +1,6 @@
 ---
 title: "UI tenets and rules"
-description: "The guiding principle (if you don't need it, don't add it), the five foundational tenets and the 23 UI rules every interface follows."
+description: "The guiding principle (if you don't need it, don't add it), the five foundational tenets and the 24 UI rules every interface follows."
 sidebar:
   order: 1
 ---
@@ -19,7 +19,7 @@ These tenets, rules, layouts and components apply to every UI we build on shadcn
 2. **Editing is safe and calm.** Users change data without fear of losing work or making a mistake. Rules 3, 4, 5, 13 and 23.
 3. **Fit the flow to the task.** Simple tasks stay light, and complex tasks get guidance. Rules 6, 11, 16, 20 and 21.
 4. **Build for every person and device.** The UI works for everyone, on every screen and input. Rules 7, 9, 10 and 18.
-5. **Keep things clear and easy to find.** Users find, share and understand what they see. Rules 2, 8, 17 and 19.
+5. **Keep things clear and easy to find.** Users find, share and understand what they see. Rules 2, 8, 17, 19 and 24.
 
 ## Rules
 
@@ -159,3 +159,15 @@ A success notification is only for work that ran in the background and took long
 Notifications never stack on a phone. Clearing an inbox there must never fill the screen with Undo buttons.
 
 Errors keep their action (rule 1). The [notifications panel](/components/notifications/) behind the bell is a list the user opens, and its cards keep their actions.
+
+### 24. A reference is a link
+
+When the screen mentions another item of the app, the text links to it. An item that shows its owner links the owner's name to that person. Users never search for something they can already see.
+
+- The link opens the item itself. An item with no page or panel links to the list of what belongs to it, such as a person's tasks.
+- It is a real link with its own address, so users can open it in a new tab or copy it (rule 8).
+- It looks like a link before the user points at it.
+- In a table, a reference in a cell is a link, and the rest of the row opens the row's item.
+- One way in is enough. A reference stays plain text inside a card or list row that is itself one link, and next to a button that opens the same item.
+
+Text with nothing to open in the app, such as a model or a date, stays plain.
