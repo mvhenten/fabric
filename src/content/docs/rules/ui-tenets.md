@@ -162,7 +162,7 @@ Errors keep their action (rule 1). The [notifications panel](/components/notific
 
 ### 24. A reference is a link
 
-When the screen mentions another item of the app, the text links to it. A session that shows "Foreman" as its persona links that word to the Foreman persona. Users never search for something they can already see.
+When the screen mentions another item of the app, the text links to it. An item that shows its owner links the owner's name to that person. Users never search for something they can already see.
 
 - The link opens the item itself. An item with no page or panel links to the list of what belongs to it, such as a person's tasks.
 - It is a real link with its own address, so users can open it in a new tab or copy it (rule 8).
