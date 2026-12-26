@@ -2,6 +2,31 @@ import { expect, test } from "@playwright/test"
 
 const APP = "/demos/email-calendar/app/"
 
+// A finger lands beside the thin edge, and the list still follows it. The edge starts
+// where the list ends, so it never covers the list's scroll bar.
+test.describe("a tablet held sideways", () => {
+  test.use({ viewport: { width: 1180, height: 820 }, isMobile: true, hasTouch: true })
+
+  test("a finger resizes the session list, and the width holds after a reload", async ({ page }) => {
+    await page.goto("/demos/agent-super-harness/app/?session=s-7f3a")
+    const list = page.getByRole("region", { name: "Sessions" })
+    const before = (await list.boundingBox())!
+    const edge = (await page.getByRole("separator", { name: "Resize Sessions" }).boundingBox())!
+    expect(edge.x).toBe(before.x + before.width)
+
+    const cdp = await page.context().newCDPSession(page)
+    const x = edge.x + edge.width + 16
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: 400 }] })
+    for (let i = 1; i <= 6; i++)
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + i * 10, y: 400 }] })
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+    await expect.poll(async () => (await list.boundingBox())!.width).toBe(before.width + 60)
+
+    await page.reload()
+    await expect.poll(async () => (await list.boundingBox())!.width).toBe(before.width + 60)
+  })
+})
+
 // On a wide screen the message list is a pane: it resizes and collapses, and both hold
 // after a reload.
 test.describe("desktop", () => {

@@ -85,6 +85,12 @@ Corner radius grows with size on a 5/7/11/15 scale. Nothing is rounder than 15px
 
 `shadow-soft` sits under cards, `shadow-lift` under raised cards, and `shadow-float` under panels and menus. `shadow-float` is a pair of small black shadows with little blur, and it reads the same in both modes.
 
+## Scroll bars
+
+`tokens.css` colours every scroll bar, so a component adds no scroll bar styles of its own. The thumb is `--fabric-faint` at 80% over the surface (`bg-scrollbar`), and there is no track. It keeps at least 3:1 contrast with the base, card and muted surfaces, in every theme and both modes.
+
+With a mouse, the bar is 10px wide with a rounded thumb and no arrow buttons, and the thumb darkens on hover. Firefox and touch screens keep their own bar and take the colour. Don't set `scrollbar-width` or `scrollbar-color` on an element, such as with `scrollbar-thin`: Chrome then draws its own bar there, arrow buttons included. `no-scrollbar` is fine for a list that hides its bar. shadcn/ui's ScrollArea draws its own thumb; give that thumb `bg-scrollbar`.
+
 ## Themes
 
 Fabric is the default theme. Theme and mode are separate settings, so every theme has a light and a dark version.
