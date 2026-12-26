@@ -30,9 +30,12 @@ import AgentSuperHarness from "../../../demos/agent-super-harness/app";
   :where(ol, ul) {
     list-style: none;
   }
-  :where(a) {
-    color: inherit;
-    text-decoration: inherit;
+  /* In the base layer, so a link's own colour still wins. */
+  @layer base {
+    a {
+      color: inherit;
+      text-decoration: inherit;
+    }
   }
   :where(fieldset) {
     min-width: 0;
