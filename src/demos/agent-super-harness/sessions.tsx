@@ -23,7 +23,7 @@ import { cn } from "cn"
 import { PanelSection } from "../right-hand-panel"
 import { CrewLink, PersonaLink, RepositoryLink, SessionLink } from "./links"
 import { type Session, type SessionState, ago, money, number } from "./data"
-import { Facts, ListRow, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
+import { Facts, ListAndItem, ListRow, ReadSection, StateLabel, useHarness } from "./parts"
 
 const FILTERS: Array<SessionState | "All"> = ["All", "Running", "Needs you", "Failed", "Idle", "Stopped"]
 const SPEAKER = { you: "You", agent: "Agent", tool: "Tool", foreman: "Foreman" }
@@ -40,9 +40,9 @@ export function SessionsSection() {
   const selected = sessions.find((s) => s.id === link.get("session"))
   const count = (state: string) => sessions.filter((s) => state === "All" || s.state === state).length
   return (
-    <ThreeColumn
-      selected={selected !== undefined}
-      back="Sessions"
+    <ListAndItem
+      title="Sessions"
+      name="harness-sessions"
       onBack={() => setLink({ session: null })}
       list={
         <>
@@ -89,7 +89,8 @@ export function SessionsSection() {
           )}
         </>
       }
-      item={selected ? <SessionView key={selected.id} session={selected} /> : <NothingSelected />}
+      item={selected ? <SessionView key={selected.id} session={selected} /> : null}
+      empty={<NothingSelected />}
     />
   )
 }

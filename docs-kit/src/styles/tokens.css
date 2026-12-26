@@ -345,6 +345,7 @@
   --color-live: var(--fabric-live);
   --color-field: color-mix(in srgb, var(--fabric-surface2) 40%, var(--fabric-surface));
   --color-scrim: var(--fabric-scrim);
+  --color-scrollbar: color-mix(in srgb, var(--fabric-faint) 80%, var(--fabric-surface));
 
   --shadow-soft:
     0 1px 2px color-mix(in srgb, var(--fabric-ink) 4%, transparent),
@@ -372,6 +373,44 @@
 @utility safe-area-frame {
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
     env(safe-area-inset-left, 0px);
+}
+
+/* Every scroll bar: a slim rounded thumb and no track. A touch screen and Firefox keep
+   their own bar and take the colour. Elsewhere the bar is drawn here, because only that
+   drops the arrow buttons; a scrollbar-width or scrollbar-color on an element undoes it. */
+@layer base {
+  * {
+    scrollbar-color: var(--color-scrollbar) transparent;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+    }
+  }
+  @media (pointer: fine) {
+    @supports selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-color: auto;
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        min-width: 40px;
+        min-height: 40px;
+        border: 2px solid transparent;
+        border-radius: 5px;
+        background: var(--color-scrollbar) padding-box;
+      }
+      ::-webkit-scrollbar-thumb:is(:hover, :active) {
+        background-color: var(--fabric-dim);
+      }
+      ::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+    }
+  }
 }
 
 /* Cuts motion to nothing when the system asks for reduced motion. */

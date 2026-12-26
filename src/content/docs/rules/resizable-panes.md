@@ -15,6 +15,8 @@ Every pane beside the content collapses and resizes: the left sidebar, the secti
 
 - Each pane has a collapse toggle. The left sidebar collapses to its icon strip. The section list collapses to a narrow strip with only its toggle. The right-hand panel collapses to a strip at the right edge, with buttons to expand or close it.
 - Users drag an open pane's inner edge to resize it. Show a thin accent line on hover and during the drag.
+- The edge of a list sits beside the list's scroll bar, never over it.
+- A finger can't hover, so on a touch screen a list's edge shows a small grip. The area that takes the finger is 44px wide.
 - The edge is a focusable separator with an accessible name, such as "Resize sidebar". The left and right arrow keys resize it in small steps.
 - Each pane has a minimum and a maximum width, so content always fits.
 - A collapsed pane has no drag edge. Expanding it brings back the width the user chose.

@@ -77,6 +77,8 @@ export function ThreeColumn({
           </Button>
         </div>
         <div className={cn("flex min-h-0 flex-1 flex-col", collapsed && "desktop:hidden")}>{list}</div>
+        {/* The edge sits beside the list, clear of its scroll bar. A touch screen can't hover to
+            find it, so there it shows a grip and takes a finger's width. */}
         {!collapsed && (
           <div
             ref={handle}
@@ -84,8 +86,10 @@ export function ThreeColumn({
             aria-orientation="vertical"
             aria-label={`Resize ${listTitle}`}
             tabIndex={0}
-            className="pane-handle -right-1 hidden desktop:block"
-          />
+            className="pane-handle left-full hidden before:absolute before:inset-y-0 before:-left-3 desktop:block pointer-coarse:before:w-11"
+          >
+            <span className="absolute top-1/2 left-1 hidden h-10 w-1 -translate-y-1/2 rounded-full bg-scrollbar pointer-coarse:block" />
+          </div>
         )}
       </section>
       <div

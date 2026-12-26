@@ -30,7 +30,7 @@ export function BoardView({ tasks, selectedId, onOpen, onChange }: ViewProps) {
     })
   return (
     <Kanban value={columns} onValueChange={move} getItemValue={(task) => task.id} className="min-h-0 flex-1">
-      <KanbanBoard className="grid h-full grid-cols-[repeat(5,minmax(13rem,1fr))] gap-4 overflow-x-auto pb-4 sm:grid-cols-[repeat(5,minmax(13rem,1fr))]">
+      <KanbanBoard className="grid h-full grid-cols-[repeat(5,minmax(14rem,1fr))] gap-4 overflow-x-auto pb-4 sm:grid-cols-[repeat(5,minmax(14rem,1fr))]">
         {STAGES.map((stage) => (
           <KanbanColumn key={stage} value={stage} className="flex min-h-0 flex-col rounded-lg bg-muted/50 p-3">
             <div className="mb-3 flex items-center gap-2 px-1">

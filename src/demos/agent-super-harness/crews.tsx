@@ -18,7 +18,7 @@ import { Progress } from "@/components/ui/progress"
 import { PanelSection } from "../right-hand-panel"
 import { CrewLink, RepositoryLink } from "./links"
 import type { Crew, Task, TaskStatus } from "./data"
-import { Facts, ListRow, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
+import { Facts, ListAndItem, ListRow, ReadSection, StateLabel, useHarness } from "./parts"
 
 const COLUMNS: TaskStatus[] = ["Open", "Blocked", "Done"]
 
@@ -33,9 +33,9 @@ export function CrewsSection() {
   const { crews, link, setLink } = useHarness()
   const selected = crews.find((c) => c.id === link.get("crew"))
   return (
-    <ThreeColumn
-      selected={selected !== undefined}
-      back="Crews"
+    <ListAndItem
+      title="Crews"
+      name="harness-crews"
       onBack={() => setLink({ crew: null })}
       list={
         <>
@@ -59,20 +59,17 @@ export function CrewsSection() {
           </ul>
         </>
       }
-      item={
-        selected ? (
-          <CrewBoard crew={selected} />
-        ) : (
-          <Empty className="m-auto border-0">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <UsersIcon />
-              </EmptyMedia>
-              <EmptyTitle>Pick a crew</EmptyTitle>
-              <EmptyDescription>Its tasks show here as Open, Blocked and Done.</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        )
+      item={selected ? <CrewBoard crew={selected} /> : null}
+      empty={
+        <Empty className="m-auto border-0">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <UsersIcon />
+            </EmptyMedia>
+            <EmptyTitle>Pick a crew</EmptyTitle>
+            <EmptyDescription>Its tasks show here as Open, Blocked and Done.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       }
     />
   )
