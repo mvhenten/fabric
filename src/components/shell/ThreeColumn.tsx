@@ -86,7 +86,7 @@ export function ThreeColumn({
             aria-orientation="vertical"
             aria-label={`Resize ${listTitle}`}
             tabIndex={0}
-            className="pane-handle left-full hidden before:absolute before:inset-y-0 before:left-0 desktop:block pointer-coarse:before:w-6"
+            className="pane-handle left-full hidden before:absolute before:inset-y-0 before:-left-3 desktop:block pointer-coarse:before:w-11"
           >
             <span className="absolute top-1/2 left-1 hidden h-10 w-1 -translate-y-1/2 rounded-full bg-scrollbar pointer-coarse:block" />
           </div>
