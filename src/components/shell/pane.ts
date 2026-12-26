@@ -40,7 +40,9 @@ export function resizable(handle: HTMLElement, { name, edge, min, max, width, ap
   const save = () => localStorage.setItem(`fabric-${name}-width`, String(clamp(width())));
 
   handle.setAttribute("aria-valuemin", String(min));
-  announce(Math.round(width()));
+  // Again on focus: the window may have changed size since.
+  const measure = () => announce(Math.round(width()));
+  measure();
 
   let release = () => {};
   const down = (event: PointerEvent) => {
@@ -77,9 +79,11 @@ export function resizable(handle: HTMLElement, { name, edge, min, max, width, ap
   };
   handle.addEventListener("pointerdown", down);
   handle.addEventListener("keydown", key);
+  handle.addEventListener("focus", measure);
   return () => {
     release();
     handle.removeEventListener("pointerdown", down);
     handle.removeEventListener("keydown", key);
+    handle.removeEventListener("focus", measure);
   };
 }
