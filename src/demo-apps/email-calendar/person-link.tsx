@@ -6,5 +6,5 @@ import { mailFrom } from "./data"
 export function PersonLink({ name }: { name: string }) {
   const message = mailFrom(name)
   if (message === undefined) return name
-  return <ItemLink href={`?${new URLSearchParams({ folder: message.folder, q: message.from.email })}`}>{name}</ItemLink>
+  return <ItemLink to={{ folder: message.folder, q: message.from.email }}>{name}</ItemLink>
 }

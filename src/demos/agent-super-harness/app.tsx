@@ -32,7 +32,7 @@ import { cn } from "cn"
 import { RightPanel } from "../right-hand-panel"
 import { CrewPanel, CrewsSection, TaskPanel } from "./crews"
 import { CREWS, type Crew, PERSONAS, SESSIONS, type Session, TURNS } from "./data"
-import { CrewLink, RepositoryLink, SessionLink } from "./links"
+import { CrewLink, RepositoryLink } from "./links"
 import { OverviewSection } from "./overview"
 import { HarnessContext, type Panel, type Section, useHarness } from "./parts"
 import { PersonaPanel } from "./personas"
@@ -62,13 +62,13 @@ function useLink(onMove: () => void) {
     window.addEventListener("popstate", move)
     return () => window.removeEventListener("popstate", move)
   }, [])
-  const setLink = (patch: Record<string, string | null>) => {
+  const setLink = (patch: Record<string, string | null>, push = false) => {
     const next = new URLSearchParams(window.location.search)
     for (const [key, value] of Object.entries(patch)) {
       if (value === null || value === "") next.delete(key)
       else next.set(key, value)
     }
-    window.history.replaceState(null, "", next.size ? `?${next}` : window.location.pathname)
+    window.history[push ? "pushState" : "replaceState"](null, "", next.size ? `?${next}` : window.location.pathname)
     setLinkState(next)
   }
   return [link, setLink] as const
@@ -211,7 +211,7 @@ export default function AgentSuperHarness() {
             />
             {panel && <OpenPanel panel={panel} notices={notices} read={read} setRead={setRead} />}
             {persona && (
-              <RightPanel title={persona} description="Persona" onClose={() => setLink({ persona: null })}>
+              <RightPanel title={persona} description="Persona" onClose={() => setLink({ persona: null }, true)}>
                 <PersonaPanel persona={persona} />
               </RightPanel>
             )}
@@ -296,7 +296,7 @@ function OpenPanel({
   }
   if (panel.kind === "turn")
     return (
-      <RightPanel title={`Turn #${panel.turn.id}`} description={<SessionLink id={panel.turn.session}>{panel.turn.sessionTitle}</SessionLink>} onClose={close}>
+      <RightPanel title={`Turn #${panel.turn.id}`} description={panel.turn.sessionTitle} onClose={close}>
         <TurnPanel turn={panel.turn} />
       </RightPanel>
     )

@@ -3,6 +3,7 @@ import { CircleCheckIcon, CircleHelpIcon, CircleXIcon, StarIcon, ThumbsDownIcon,
 import { Button } from "@/components/ui/button"
 import { cn } from "cn"
 
+import { useUrl } from "../agent-sandbox-runtime/parts"
 import { ItemLink } from "../item-link"
 import { type Brief, type Home, YOU, score, star, total, useVotes, vote } from "./data"
 import { money } from "./bot"
@@ -80,9 +81,10 @@ export function BudgetPill({ home, brief }: { home: Home; brief: Brief }) {
   )
 }
 
-// A listing site has no page here, so it links to its homes.
-export const SiteLink = ({ site }: { site: string }) => (
-  <ItemLink href={`?${new URLSearchParams({ section: "homes", site })}`}>{site}</ItemLink>
-)
+// A listing site has no page here, so it links to its homes, in the view the user is on.
+export function SiteLink({ site }: { site: string }) {
+  const view = useUrl().get("view")
+  return <ItemLink to={{ section: "homes", ...(view && { view }), site }}>{site}</ItemLink>
+}
 
 export const drive = (minutes: number) => `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")}`

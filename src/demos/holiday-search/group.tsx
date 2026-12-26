@@ -91,7 +91,7 @@ export function Group({ brief, selected }: { brief: Brief; selected: string | nu
                   </Avatar>
                   <span className="w-12">{member.name}</span>
                   <span className={cn("min-w-0 truncate", !favourite && "text-faint")}>
-                    {favourite ? <ItemLink href={`?section=group&home=${favourite.id}`}>{favourite.name}</ItemLink> : "No favourite yet"}
+                    {favourite ? <ItemLink to={{ section: "group", home: favourite.id }}>{favourite.name}</ItemLink> : "No favourite yet"}
                   </span>
                 </li>
               )
