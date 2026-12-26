@@ -21,8 +21,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { cn } from "cn"
 
 import { PanelSection } from "../right-hand-panel"
-import { type Session, type SessionState, ago, money, number } from "./data"
 import { CrewLink, PersonaLink, RepositoryLink, SessionLink } from "./links"
+import { type Session, type SessionState, ago, money, number } from "./data"
 import { Facts, ListRow, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
 
 const FILTERS: Array<SessionState | "All"> = ["All", "Running", "Needs you", "Failed", "Idle", "Stopped"]

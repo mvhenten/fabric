@@ -16,8 +16,8 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { Progress } from "@/components/ui/progress"
 
 import { PanelSection } from "../right-hand-panel"
-import type { Crew, Task, TaskStatus } from "./data"
 import { CrewLink, RepositoryLink } from "./links"
+import type { Crew, Task, TaskStatus } from "./data"
 import { Facts, ListRow, ReadSection, StateLabel, ThreeColumn, useHarness } from "./parts"
 
 const COLUMNS: TaskStatus[] = ["Open", "Blocked", "Done"]
