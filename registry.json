@@ -338,6 +338,38 @@
       ]
     },
     {
+      "name": "markdown",
+      "type": "registry:ui",
+      "description": "Untrusted Markdown text, such as an agent's answer: no HTML, no unsafe links, and images as links.",
+      "dependencies": [
+        "react-markdown",
+        "remark-breaks",
+        "remark-gfm",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/markdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fold",
+      "type": "registry:ui",
+      "description": "The first lines of a long text, with a button that shows all of it and folds it again.",
+      "dependencies": [
+        "lucide-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/fold.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "card-table",
       "type": "registry:ui",
       "description": "A table on a wide screen and a stack of cards on a phone.",
