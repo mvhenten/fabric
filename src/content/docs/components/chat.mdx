@@ -12,3 +12,37 @@ import Chat from "../../../demos/chat";
 Use Message, Bubble and Message Scroller from shadcn/ui for conversations. Use the [Notifications](/components/notifications/) panel for alerts and updates.
 
 Add them with `npx shadcn@latest add message bubble message-scroller`.
+
+## Markdown
+
+`Markdown` draws the text of an agent or a user inside a `BubbleContent`: headings, lists, tables, code and links. It takes the text as its only child.
+
+```tsx
+<Bubble variant="muted">
+  <BubbleContent>
+    <Markdown>{answer}</Markdown>
+  </BubbleContent>
+</Bubble>
+```
+
+- A wide table or code block scrolls inside itself, never the page.
+- HTML shows as plain text.
+- Only web and mail links open, in a new tab. Any other address, such as a script or a path, leaves only the text of the link.
+- An image shows as a link, so a text never makes the browser load something by itself.
+
+## Fold
+
+`Fold` shows the first lines of a long text, with a button that shows all of it and folds it again. Text that fits shows whole, without a button.
+
+```tsx
+<Fold lines={8} more="Show the whole prompt">
+  <Markdown>{prompt}</Markdown>
+</Fold>
+```
+
+- `lines` counts lines of the text around it. Headings, tables and the space between paragraphs count for their height.
+- `more` and `less` are the words on the button. They start as "Show all" and "Show less".
+- Fold a long prompt or description. Never fold an agent's answer, because that is what the user came to read.
+- Tab opens the fold when it reaches a link in the hidden part.
+
+Both come from Fabric's registry (see [Preferred stack](/building/stack/)): `npx shadcn@latest add @fabric/markdown @fabric/fold`.
