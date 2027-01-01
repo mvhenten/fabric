@@ -36,7 +36,13 @@ export function RightPanel({
             <h2 className="text-lg font-title">{title}</h2>
             {description && <p className="text-sm text-muted-foreground">{description}</p>}
           </div>
-          <Button variant="ghost" size="icon" aria-label="Close" onClick={onClose}>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Close"
+            className="-m-1.5 size-11 desktop:m-0 desktop:size-8"
+            onClick={onClose}
+          >
             <XIcon />
           </Button>
         </header>

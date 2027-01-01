@@ -35,3 +35,17 @@ test("the theme switches to dark and stays", async ({ page }) => {
   await page.reload()
   await expect(page.locator("html")).toHaveClass(/dark/)
 })
+
+test("the close button takes a thumb on a phone and keeps its size on desktop", async ({ page, isMobile }) => {
+  await page.goto("/projects")
+  await page.getByRole("button", { name: /Search cleanup/ }).click()
+  const panel = page.getByRole("complementary", { name: "Search cleanup" })
+  const close = page.getByRole("button", { name: "Close", exact: true })
+  const box = (await close.boundingBox())!
+  const size = isMobile ? 44 : 32
+  expect([box.width, box.height]).toEqual([size, size])
+  // the cross stays where it was, so the button only grows toward the panel's edge
+  const header = (await close.locator("xpath=..").boundingBox())!
+  expect(Math.round(header.x + header.width - (box.x + box.width / 2))).toBe(16)
+  await expect(panel).toBeVisible()
+})
